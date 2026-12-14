@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="goldRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0A8"/>
+      <stop offset="35%" stop-color="#FFD400"/>
+      <stop offset="70%" stop-color="#D49B00"/>
+      <stop offset="100%" stop-color="#FFF0A8"/>
+    </linearGradient>
+    <linearGradient id="goldFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE666"/>
+      <stop offset="55%" stop-color="#FFD400"/>
+      <stop offset="100%" stop-color="#B88200"/>
+    </linearGradient>
+    <radialGradient id="badgeBg" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#2B2924"/>
+      <stop offset="65%" stop-color="#141311"/>
+      <stop offset="100%" stop-color="#070706"/>
+    </radialGradient>
+    <filter id="drop" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.75"/>
+    </filter>
+  </defs>
+
+  <!-- Outer double gold ring -->
+  <circle cx="200" cy="200" r="186" fill="url(#badgeBg)" stroke="url(#goldRing)" stroke-width="10"/>
+  <circle cx="200" cy="200" r="171" fill="none" stroke="url(#goldRing)" stroke-width="2.5" opacity="0.85"/>
+
+  <!-- Subtle road perspective lines behind car -->
+  <path d="M90 236 L172 184 L228 184 L310 236 Z" fill="#1F1D19" opacity="0.8"/>
+  <line x1="200" y1="186" x2="200" y2="232" stroke="#FFD400" stroke-width="3" stroke-dasharray="10 8" opacity="0.45"/>
+
+  <!-- Classic muscle-car silhouette in metallic gold -->
+  <g transform="translate(52, 76) scale(1.18)" filter="url(#drop)">
+    <!-- Body shell -->
+    <path d="M36 92 L52 68 L84 48 L158 46 L202 68 L226 74 L232 94 L218 102 L44 102 Z"
+          fill="url(#goldFill)" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+    <!-- Windshield & side glass -->
+    <path d="M88 53 L152 52 L176 68 L74 68 Z" fill="#141311" stroke="#FFD400" stroke-width="2"/>
+    <!-- Hood cowl scoop -->
+    <path d="M120 66 L154 64 L164 72 L114 72 Z" fill="#FFF0A8" stroke="#111" stroke-width="2"/>
+    <!-- Grille & quad headlights -->
+    <rect x="44" y="75" width="76" height="16" rx="3" fill="#111" stroke="url(#goldRing)" stroke-width="2"/>
+    <circle cx="55" cy="83" r="4.5" fill="#FFF4BF"/>
+    <circle cx="67" cy="83" r="4.5" fill="#FFF4BF"/>
+    <circle cx="101" cy="83" r="4.5" fill="#FFF4BF"/>
+    <circle cx="113" cy="83" r="4.5" fill="#FFF4BF"/>
+    <!-- Front bumper -->
+    <rect x="38" y="92" width="90" height="7" rx="3" fill="#FFF0A8" stroke="#111" stroke-width="2"/>
+    <!-- Wheels -->
+    <circle cx="152" cy="100" r="17" fill="#111" stroke="url(#goldRing)" stroke-width="3.5"/>
+    <circle cx="152" cy="100" r="8" fill="#D49B00"/>
+    <circle cx="206" cy="95" r="14" fill="#111" stroke="url(#goldRing)" stroke-width="3"/>
+    <circle cx="206" cy="95" r="6" fill="#D49B00"/>
+  </g>
+
+  <!-- Bold extruded RARE wordmark -->
+  <g filter="url(#drop)">
+    <text x="200" y="284" text-anchor="middle"
+          font-family="'Arial Black', Impact, sans-serif"
+          font-weight="900" font-size="88" letter-spacing="4"
+          paint-order="stroke fill"
+          fill="#FFD400" stroke="#090909" stroke-width="10">RARE</text>
+  </g>
+
+  <!-- Bottom subtitle ribbon inside ring -->
+  <text x="200" y="324" text-anchor="middle"
+        font-family="'Montserrat', sans-serif"
+        font-weight="800" font-size="22" letter-spacing="4.5"
+        fill="#FAF7F0" opacity="0.92">CAR STORYS</text>
+</svg>

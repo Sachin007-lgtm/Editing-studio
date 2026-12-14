@@ -1,0 +1,77 @@
+<template data-composition-id="a1-wins" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#00A19B; } .dim { color:rgba(236,228,204,.6); }
+.ov { position:absolute; inset:0; pointer-events:none; }
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:0; height:520px; background:linear-gradient(to top, rgba(10,10,8,.85), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:1000px; background:linear-gradient(to right, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:980px; background:linear-gradient(to left, rgba(10,10,8,.9), rgba(10,10,8,0)); }
+.box { position:absolute; background:rgba(10,10,8,.86); border-left:6px solid #FCCE20; padding:22px 30px 24px; opacity:0; }
+.pill { display:inline-block; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:8px 14px; }
+
+.big { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:150px; line-height:.9; color:#ECE4CC; opacity:0; }
+.mid { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:110px; line-height:.92; color:#ECE4CC; opacity:0; }
+.box .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.26em; color:#FCCE20; text-transform:uppercase; }
+.box .v { font-family:"Bebas Neue"; font-size:84px; line-height:.95; color:#ECE4CC; margin-top:6px; }
+.box .s { font-family:"Barlow"; font-weight:500; font-size:28px; color:rgba(236,228,204,.85); margin-top:8px; max-width:720px; }
+.qwrap { position:absolute; inset:0; background:#0A0A08; }
+.qph { position:absolute; left:120px; top:170px; width:620px; height:740px; overflow:hidden; border:1px solid rgba(236,228,204,.3); }
+.qph img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.qtx { position:absolute; left:830px; top:300px; width:900px; }
+.qtx .who { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#00A19B; text-transform:uppercase; margin-bottom:26px; }
+.qtx .q { font-family:"EB Garamond", serif; font-style:italic; font-size:66px; line-height:1.18; color:#ECE4CC; }
+.qtx .q .w { opacity:0; }
+.gridbg { position:absolute; inset:0; background:#0A0A08; background-image:linear-gradient(rgba(252,206,32,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(252,206,32,.05) 1px, transparent 1px); background-size:60px 60px; }
+.htitle { position:absolute; left:120px; top:150px; }
+.htitle .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#FCCE20; }
+.htitle .t { font-family:"Bebas Neue"; font-size:100px; color:#ECE4CC; line-height:.95; margin-top:6px; }
+</style>
+<div id="root" data-composition-id="a1-wins" data-width="1920" data-height="1080" data-duration="6.6">
+
+<div class="gridbg"></div>
+<div class="htitle" id="wt"><div class="k">2022 · WINS PER RACE</div><div class="t">TWO TITLES, ONE SEASON</div></div>
+<div id="wr1" style="position:absolute; left:120px; top:400px; opacity:0;">
+  <div class="lab" style="font-size:26px;">Italian F4</div>
+  <div style="display:flex; flex-wrap:wrap; width:1260px; margin-top:16px;"><i id="wa0" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wa1" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wa2" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wa3" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wa4" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wa5" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wa6" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wa7" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wa8" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wa9" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wa10" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wa11" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wa12" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wa13" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:rgba(236,228,204,.12); opacity:0;"></i><i id="wa14" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:rgba(236,228,204,.12); opacity:0;"></i><i id="wa15" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:rgba(236,228,204,.12); opacity:0;"></i><i id="wa16" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:rgba(236,228,204,.12); opacity:0;"></i><i id="wa17" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:rgba(236,228,204,.12); opacity:0;"></i><i id="wa18" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:rgba(236,228,204,.12); opacity:0;"></i><i id="wa19" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:rgba(236,228,204,.12); opacity:0;"></i></div>
+  <div style="position:absolute; left:1300px; top:20px; white-space:nowrap;" class="bebas"><span class="gold" style="font-size:120px;">13</span><span style="font-size:60px;"> / 20</span></div>
+</div>
+<div id="wr2" style="position:absolute; left:120px; top:640px; opacity:0;">
+  <div class="lab" style="font-size:26px;">German F4</div>
+  <div style="display:flex; flex-wrap:wrap; width:1260px; margin-top:16px;"><i id="wb0" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wb1" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wb2" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wb3" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wb4" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wb5" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wb6" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wb7" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wb8" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:#FCCE20; opacity:0;"></i><i id="wb9" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:rgba(236,228,204,.12); opacity:0;"></i><i id="wb10" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:rgba(236,228,204,.12); opacity:0;"></i><i id="wb11" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:rgba(236,228,204,.12); opacity:0;"></i><i id="wb12" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:rgba(236,228,204,.12); opacity:0;"></i><i id="wb13" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:rgba(236,228,204,.12); opacity:0;"></i><i id="wb14" style="display:block; width:52px; height:52px; margin:0 10px 10px 0; background:rgba(236,228,204,.12); opacity:0;"></i></div>
+  <div style="position:absolute; left:1300px; top:20px; white-space:nowrap;" class="bebas"><span class="gold" style="font-size:120px;">9</span><span style="font-size:60px;"> / 15</span></div>
+</div>
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  const wipe = (sel, at, d = 0.5) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.inOut", transformOrigin: "left center" }, at);
+
+  rise("#wt", 0.0, 24);
+  tl.to("#wr1", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 0.3);
+  tl.to("#wr1 i", { opacity: 1, duration: 0.12, stagger: 0.07 }, 0.35);
+  tl.to("#wr2", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 2.9);
+  tl.to("#wr2 i", { opacity: 1, duration: 0.12, stagger: 0.08 }, 2.95);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["a1-wins"] = tl;
+  })();
+</script>
+</template>

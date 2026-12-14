@@ -1,0 +1,210 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #5c3a4c 0%, #2b1b24 88%);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .route-bg {
+      position: absolute;
+      left: 0;
+      top: 340px;
+      width: 1920px;
+      height: 400px;
+      z-index: 2;
+    }
+
+    .kinetic-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+    }
+
+    .kinetic-line {
+      position: absolute;
+      font-size: 78px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-align: center;
+      line-height: 1.18;
+      padding: 0 180px;
+      opacity: 0;
+    }
+
+    .kinetic-line span {
+      color: #f5a623;
+    }
+
+    .lockup-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      margin-bottom: 16px;
+      opacity: 0;
+    }
+
+    .brand-logo {
+      width: 124px;
+      height: 124px;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-size: 92px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+    }
+
+    .brand-sub {
+      font-size: 32px;
+      font-weight: 500;
+      color: #e0d0d8;
+      margin-bottom: 42px;
+      opacity: 0;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      background: #f5a623;
+      color: #1e1319;
+      padding: 20px 44px;
+      border-radius: 999px;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+    }
+
+    .cta-domain {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 32px;
+      font-weight: 700;
+      background: #2b1b24;
+      color: #ffffff;
+      padding: 8px 20px;
+      border-radius: 999px;
+    }
+
+    .studio-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 58px;
+      height: 58px;
+      z-index: 15;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div data-hf-id="hf-qt8f" id="root" data-composition-id="s7-finale" data-width="1920" data-height="1080">
+    <svg data-hf-id="hf-lcjs" class="route-bg" viewBox="0 0 1920 400" fill="none" data-layout-ignore>
+      <path data-hf-id="hf-ywl9"
+        d="M -60 280 Q 480 40 960 210 T 1980 120"
+        stroke="rgba(255,255,255,0.14)"
+        stroke-width="5"
+        stroke-dasharray="14 14"
+      />
+      <path data-hf-id="hf-yct9"
+        id="s7-route-line"
+        d="M -60 280 Q 480 40 960 210 T 1980 120"
+        stroke="#e08a1e"
+        stroke-width="6"
+        stroke-linecap="round"
+        stroke-dasharray="2400"
+        stroke-dashoffset="2400"
+      />
+    </svg>
+
+    <div data-hf-id="hf-j72u" class="kinetic-wrap">
+      <div data-hf-id="hf-9b68" id="s7-k1" class="kinetic-line">
+        Stop chasing spreadsheets.<br data-hf-id="hf-x5px" />No <span data-hf-id="hf-ef2m">stalled trucks.</span>
+      </div>
+      <div data-hf-id="hf-54jw" id="s7-k2" class="kinetic-line">
+        Dispatch smarter.<br data-hf-id="hf-rsrt" /><span data-hf-id="hf-k1vk" id="s7-k2b" style="color: #ffffff; opacity: 0; display: inline-block;">Keep every route <span data-hf-id="hf-fego" style="color: #f5a623;">moving.</span></span>
+      </div>
+    </div>
+
+    <div data-hf-id="hf-44tb" class="lockup-stage">
+      <div data-hf-id="hf-ykn4" id="s7-brand" class="brand-row">
+        <img data-hf-id="hf-dkir" class="brand-logo" src="assets/images/veyora-logo.png" alt="Veyora logo" />
+        <div data-hf-id="hf-gkc9" class="brand-name">Veyora</div>
+      </div>
+
+      <div data-hf-id="hf-wy6k" id="s7-sub" class="brand-sub">
+        Smart Transport Operations Platform
+      </div>
+
+      <div data-hf-id="hf-hooo" id="s7-cta" class="cta-btn">
+        <span data-hf-id="hf-nnkh" class="cta-domain">veyora-ai.me</span>
+        <span data-hf-id="hf-k1pq">Book a Live Demo</span>
+      </div>
+    </div>
+
+    <svg data-hf-id="hf-5bmf" id="s7-cursor" class="studio-cursor" viewBox="0 0 48 48" fill="none" data-layout-ignore>
+      <path data-hf-id="hf-gzxv"
+        d="M10 6L38 22L24 26L18 40L10 6Z"
+        fill="#ffffff"
+        stroke="#1e1319"
+        stroke-width="3"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#s7-route-line",
+      { strokeDashoffset: 2400, opacity: 1 },
+      { strokeDashoffset: 0, opacity: 0.42, duration: 8.0, ease: "power2.inOut" },
+      0.1
+    );
+
+    tl.fromTo("#s7-k1", { opacity: 0.45, filter: "blur(5px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "power4.out" }, 0);
+    tl.fromTo("#s7-k1", { opacity: 1 }, { opacity: 0, filter: "blur(6px)", duration: 0.22, ease: "power2.in", immediateRender: false }, 3.68);
+
+    tl.fromTo("#s7-k2", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.32, ease: "power4.out" }, 3.95);
+    tl.fromTo("#s7-k2b", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 5.65);
+    tl.fromTo("#s7-k2", { opacity: 1 }, { opacity: 0, filter: "blur(6px)", duration: 0.22, ease: "power2.in", immediateRender: false }, 7.90);
+
+    tl.fromTo("#s7-brand", { opacity: 0, filter: "blur(6px)", scale: 0.94 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.4, ease: "power4.out" }, 8.15);
+    tl.fromTo("#s7-sub", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 8.40);
+
+    tl.fromTo("#s7-cta", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power4.out" }, 9.45);
+
+    tl.fromTo(
+      "#s7-cursor",
+      { opacity: 0, x: 1340, y: 900 },
+      { opacity: 1, x: 1030, y: 684, duration: 0.52, ease: "power3.out" },
+      11.5
+    );
+    tl.fromTo("#s7-cta", { scale: 1 }, { scale: 0.96, duration: 0.08, ease: "power2.in", immediateRender: false }, 12.15);
+    tl.fromTo("#s7-cta", { scale: 0.96 }, { scale: 1, duration: 0.2, ease: "power3.out", immediateRender: false }, 12.23);
+    tl.fromTo("#s7-cursor", { opacity: 1 }, { opacity: 0, duration: 0.3, immediateRender: false }, 13.0);
+
+    window.__timelines["s7-finale"] = tl;
+  </script>
+</template>

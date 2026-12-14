@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin:0; padding:0; box-sizing:border-box; }
+      html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:#2b1b24; }
+      body { font-family:"Inter", sans-serif; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="100.0" data-width="1920" data-height="1080">
+      <div id="hook" class="clip" data-composition-id="hook" data-composition-src="compositions/hook.html"
+        data-start="0" data-duration="11.4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1;"></div>
+      <div id="demo" class="clip" data-composition-id="demo" data-composition-src="compositions/demo.html"
+        data-start="11.4" data-duration="83.8" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1;"></div>
+      <div id="endcard" class="clip" data-composition-id="endcard" data-composition-src="compositions/endcard.html"
+        data-start="95.2" data-duration="4.8" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1;"></div>
+
+      <audio id="vo" src="assets/voiceovers/vo_norm.wav" data-start="0" data-duration="98.5" data-track-index="2" data-volume="1"></audio>
+      <audio id="bgm" src="assets/audio/bgm.mp3" data-start="0" data-duration="100.0" data-track-index="3" data-volume="0.13" data-fade-in="0.5" data-fade-out="3"></audio>
+      <audio id="sx-t1" src="assets/sfx/sfx-tick-a.wav" data-start="2.12" data-duration="0.17" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sx-t2" src="assets/sfx/sfx-tick-b.wav" data-start="3.02" data-duration="0.17" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sx-t3" src="assets/sfx/sfx-tick-c.wav" data-start="3.8" data-duration="0.18" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sx-t4" src="assets/sfx/sfx-tick-a.wav" data-start="4.68" data-duration="0.17" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sx-t5" src="assets/sfx/sfx-pop-land.wav" data-start="5.96" data-duration="0.28" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="sx-t6" src="assets/sfx/sfx-pop-land.wav" data-start="7.02" data-duration="0.28" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="sx-t7" src="assets/sfx/sfx-pop-land.wav" data-start="7.64" data-duration="0.28" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="sx-suck" src="assets/sfx/sfx-whoosh-swap.wav" data-start="8.4" data-duration="0.64" data-track-index="5" data-volume="0.5"></audio>
+      <audio id="sx-logo" src="assets/sfx/sfx-impact.wav" data-start="9.05" data-duration="0.42" data-track-index="5" data-volume="0.55"></audio>
+      <audio id="sx-open" src="assets/sfx/sfx-whoosh-in.wav" data-start="11.35" data-duration="0.44" data-track-index="5" data-volume="0.5"></audio>
+      <audio id="sx-close" src="assets/sfx/sfx-whoosh-soft.mp3" data-start="94.55" data-duration="1.0" data-track-index="5" data-volume="0.45"></audio>
+      <audio id="sx-chime" src="assets/sfx/sfx-chime-soft.mp3" data-start="97.9" data-duration="0.72" data-track-index="5" data-volume="0.5"></audio>
+      <audio id="sx-cut0" src="assets/sfx/sfx-click.wav" data-start="15.55" data-duration="0.37" data-track-index="5" data-volume="0.28"></audio>
+      <audio id="sx-cut1" src="assets/sfx/sfx-click.wav" data-start="26.25" data-duration="0.37" data-track-index="5" data-volume="0.28"></audio>
+      <audio id="sx-cut2" src="assets/sfx/sfx-click.wav" data-start="34.55" data-duration="0.37" data-track-index="5" data-volume="0.28"></audio>
+      <audio id="sx-cut3" src="assets/sfx/sfx-click.wav" data-start="45.85" data-duration="0.37" data-track-index="5" data-volume="0.28"></audio>
+      <audio id="sx-cut4" src="assets/sfx/sfx-click.wav" data-start="57.65" data-duration="0.37" data-track-index="5" data-volume="0.28"></audio>
+      <audio id="sx-cut5" src="assets/sfx/sfx-click.wav" data-start="63.15" data-duration="0.37" data-track-index="5" data-volume="0.28"></audio>
+      <audio id="sx-cut6" src="assets/sfx/sfx-click.wav" data-start="69.85" data-duration="0.37" data-track-index="5" data-volume="0.28"></audio>
+      <audio id="sx-cut7" src="assets/sfx/sfx-click.wav" data-start="75.05" data-duration="0.37" data-track-index="5" data-volume="0.28"></audio>
+      <audio id="sx-cut8" src="assets/sfx/sfx-click.wav" data-start="83.35" data-duration="0.37" data-track-index="5" data-volume="0.28"></audio>
+      <audio id="sx-cut9" src="assets/sfx/sfx-click.wav" data-start="86.95" data-duration="0.37" data-track-index="5" data-volume="0.28"></audio>
+      <audio id="sx-cut10" src="assets/sfx/sfx-click.wav" data-start="91.25" data-duration="0.37" data-track-index="5" data-volume="0.28"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

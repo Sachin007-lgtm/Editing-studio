@@ -1,0 +1,414 @@
+{
+ "note": "seg-01 local slots",
+ "clips": [
+  {
+   "id": "d01_eye",
+   "src": "75g-CHdWTTQ",
+   "src_in": 7.2,
+   "slot": [
+    0,
+    4.6
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d02_kid_gift",
+   "src": "75g-CHdWTTQ",
+   "src_in": 15.2,
+   "slot": [
+    4.6,
+    9.6
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d03_father_cap",
+   "src": "75g-CHdWTTQ",
+   "src_in": 31.2,
+   "slot": [
+    9.6,
+    13.4
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d04_akm_door",
+   "src": "75g-CHdWTTQ",
+   "src_in": 107.2,
+   "slot": [
+    13.4,
+    17.0
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d05_marco",
+   "src": "75g-CHdWTTQ",
+   "src_in": 39.2,
+   "slot": [
+    17.0,
+    20.9
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d06_kart_race",
+   "src": "75g-CHdWTTQ",
+   "src_in": 63.2,
+   "slot": [
+    30.3,
+    34.0
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d07_kid_kart",
+   "src": "75g-CHdWTTQ",
+   "src_in": 47.7,
+   "slot": [
+    34.0,
+    36.6
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d08_paddock_tyres",
+   "src": "75g-CHdWTTQ",
+   "src_in": 123.2,
+   "slot": [
+    36.6,
+    39.6
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d09_paddock_wall",
+   "src": "75g-CHdWTTQ",
+   "src_in": 131.2,
+   "slot": [
+    39.6,
+    42.9
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d10_lambo_seat",
+   "src": "75g-CHdWTTQ",
+   "src_in": 79.2,
+   "slot": [
+    42.9,
+    46.0
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d11_akm_car_kid",
+   "src": "75g-CHdWTTQ",
+   "src_in": 108.8,
+   "slot": [
+    46.0,
+    50.0
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d12_kimi_dad_phone",
+   "src": "75g-CHdWTTQ",
+   "src_in": 114.2,
+   "slot": [
+    50.0,
+    54.0
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d13_kid_suit",
+   "src": "75g-CHdWTTQ",
+   "src_in": 51.2,
+   "slot": [
+    60.6,
+    63.4
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d14_amg_kart",
+   "src": "75g-CHdWTTQ",
+   "src_in": 59.2,
+   "slot": [
+    63.4,
+    66.4
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d15_onboard_f4",
+   "src": "75g-CHdWTTQ",
+   "src_in": 91.2,
+   "slot": [
+    66.4,
+    71.2
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d16_onboard_f4b",
+   "src": "75g-CHdWTTQ",
+   "src_in": 95.2,
+   "slot": [
+    85.0,
+    90.0
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d17_grid_spa",
+   "src": "75g-CHdWTTQ",
+   "src_in": 99.2,
+   "slot": [
+    90.0,
+    95.0
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d18_wet_car",
+   "src": "75g-CHdWTTQ",
+   "src_in": 135.2,
+   "slot": [
+    101.6,
+    105.7
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d19_qatar_straight",
+   "src": "75g-CHdWTTQ",
+   "src_in": 139.2,
+   "slot": [
+    105.7,
+    108.8
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d20_celebrate",
+   "src": "75g-CHdWTTQ",
+   "src_in": 143.2,
+   "slot": [
+    108.8,
+    111.8
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d21_phone_call",
+   "src": "75g-CHdWTTQ",
+   "src_in": 167.2,
+   "slot": [
+    111.8,
+    116.2
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d22_prema_f2",
+   "src": "rcpw6vxmVVg",
+   "src_in": 146.3,
+   "slot": [
+    122.9,
+    126.0
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d23_monaco_pair",
+   "src": "75g-CHdWTTQ",
+   "src_in": 159.2,
+   "slot": [
+    126.0,
+    129.0
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d24_monaco_pair2",
+   "src": "75g-CHdWTTQ",
+   "src_in": 163.2,
+   "slot": [
+    129.0,
+    131.2
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d25_fist",
+   "src": "rcpw6vxmVVg",
+   "src_in": 125.3,
+   "slot": [
+    131.2,
+    132.8
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d26_silverstone",
+   "src": "rcpw6vxmVVg",
+   "src_in": 123.5,
+   "slot": [
+    132.8,
+    135.3
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d27_hungary",
+   "src": "rcpw6vxmVVg",
+   "src_in": 149.3,
+   "slot": [
+    135.3,
+    137.2
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d28_eau_rouge",
+   "src": "rcpw6vxmVVg",
+   "src_in": 132.70000000000002,
+   "slot": [
+    137.2,
+    139.8
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d29_onboard_ant",
+   "src": "rcpw6vxmVVg",
+   "src_in": 134.3,
+   "slot": [
+    139.8,
+    142.0
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d30_side_by_side",
+   "src": "rcpw6vxmVVg",
+   "src_in": 137.3,
+   "slot": [
+    142.0,
+    143.8
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d31_headset",
+   "src": "75g-CHdWTTQ",
+   "src_in": 191.2,
+   "slot": [
+    146.8,
+    149.0
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d32_monza_aerial",
+   "src": "75g-CHdWTTQ",
+   "src_in": 219.2,
+   "slot": [
+    149.0,
+    151.7
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d33_get_in",
+   "src": "75g-CHdWTTQ",
+   "src_in": 223.2,
+   "slot": [
+    151.7,
+    156.4
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d34_onboard_monza",
+   "src": "75g-CHdWTTQ",
+   "src_in": 231.2,
+   "slot": [
+    156.4,
+    159.7
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d35_crash",
+   "src": "75g-CHdWTTQ",
+   "src_in": 258.2,
+   "slot": [
+    159.7,
+    162.6
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d36_announce",
+   "src": "75g-CHdWTTQ",
+   "src_in": 276.8,
+   "slot": [
+    162.6,
+    165.8
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d37_presser",
+   "src": "75g-CHdWTTQ",
+   "src_in": 287.2,
+   "slot": [
+    165.8,
+    168.8
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d38_lewis_red",
+   "src": "8LUn5MfOm4Q",
+   "src_in": 109.0,
+   "slot": [
+    168.8,
+    170.6
+   ]
+  },
+  {
+   "id": "d39_lewis_arms",
+   "src": "rcpw6vxmVVg",
+   "src_in": 29.3,
+   "slot": [
+    170.6,
+    173.3
+   ],
+   "crop": "1475:830:222:112"
+  },
+  {
+   "id": "d40_kimi_merc",
+   "src": "75g-CHdWTTQ",
+   "src_in": 283.2,
+   "slot": [
+    173.3,
+    177.0
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "d41_helmet_eye",
+   "src": "75g-CHdWTTQ",
+   "src_in": 211.2,
+   "slot": [
+    177.0,
+    179.44
+   ],
+   "crop": "1742:980:89:100"
+  }
+ ]
+}

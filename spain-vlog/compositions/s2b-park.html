@@ -1,0 +1,115 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #141210;
+    }
+    video.clip {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      object-fit: cover;
+    }
+    .bottom-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 600px;
+      background: linear-gradient(to top, rgba(16, 13, 11, 0.72) 0%, rgba(16, 13, 11, 0.28) 58%, transparent 100%);
+      pointer-events: none;
+      z-index: 6;
+    }
+    .scene-pill {
+      position: absolute;
+      top: 74px;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .scene-pill-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(20, 26, 22, 0.86);
+      border: 1.5px solid rgba(167, 243, 208, 0.25);
+      padding: 14px 28px;
+      border-radius: 999px;
+    }
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #34d399;
+      flex-shrink: 0;
+    }
+    .pill-text {
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #faf5ed;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2b-park" data-width="1080" data-height="1920">
+    <video
+      id="v12"
+      class="clip"
+      src="assets/clips/c12_8324a.mp4"
+      data-start="0"
+      data-duration="5.9"
+      data-track-index="0"
+      data-has-audio="true"
+      playsinline
+      style="z-index: 1;"
+    ></video>
+    <video
+      id="v13"
+      class="clip"
+      src="assets/clips/c13_8326.mp4"
+      data-start="5.9"
+      data-duration="11.8"
+      data-track-index="0"
+      data-has-audio="true"
+      playsinline
+      style="z-index: 2;"
+    ></video>
+    <video
+      id="v14"
+      class="clip"
+      src="assets/clips/c14_8327.mp4"
+      data-start="17.7"
+      data-duration="17.9"
+      data-track-index="0"
+      data-has-audio="true"
+      playsinline
+      style="z-index: 3;"
+    ></video>
+
+    <div class="bottom-scrim" data-layout-ignore></div>
+
+    <div class="scene-pill" data-layout-ignore>
+      <div class="scene-pill-inner">
+        <span class="dot"></span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#A7F3D0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+        <span class="pill-text">En el parque · At the Park</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s2b-park"] = gsap.timeline({ paused: true });
+  </script>
+</template>

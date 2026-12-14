@@ -1,0 +1,87 @@
+<template data-composition-id="a6-end" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#00A19B; } .dim { color:rgba(236,228,204,.6); }
+.ov { position:absolute; inset:0; pointer-events:none; }
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:0; height:520px; background:linear-gradient(to top, rgba(10,10,8,.85), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:1000px; background:linear-gradient(to right, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:980px; background:linear-gradient(to left, rgba(10,10,8,.9), rgba(10,10,8,0)); }
+.box { position:absolute; background:rgba(10,10,8,.86); border-left:6px solid #FCCE20; padding:22px 30px 24px; opacity:0; }
+.pill { display:inline-block; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:8px 14px; }
+
+.big { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:150px; line-height:.9; color:#ECE4CC; opacity:0; }
+.mid { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:110px; line-height:.92; color:#ECE4CC; opacity:0; }
+.box .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.26em; color:#FCCE20; text-transform:uppercase; }
+.box .v { font-family:"Bebas Neue"; font-size:84px; line-height:.95; color:#ECE4CC; margin-top:6px; }
+.box .s { font-family:"Barlow"; font-weight:500; font-size:28px; color:rgba(236,228,204,.85); margin-top:8px; max-width:720px; }
+.qwrap { position:absolute; inset:0; background:#0A0A08; }
+.qph { position:absolute; left:120px; top:170px; width:620px; height:740px; overflow:hidden; border:1px solid rgba(236,228,204,.3); }
+.qph img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.qtx { position:absolute; left:830px; top:300px; width:900px; }
+.qtx .who { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#00A19B; text-transform:uppercase; margin-bottom:26px; }
+.qtx .q { font-family:"EB Garamond", serif; font-style:italic; font-size:66px; line-height:1.18; color:#ECE4CC; }
+.qtx .q .w { opacity:0; }
+.gridbg { position:absolute; inset:0; background:#0A0A08; background-image:linear-gradient(rgba(252,206,32,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(252,206,32,.05) 1px, transparent 1px); background-size:60px 60px; }
+.htitle { position:absolute; left:120px; top:150px; }
+.htitle .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#FCCE20; }
+.htitle .t { font-family:"Bebas Neue"; font-size:100px; color:#ECE4CC; line-height:.95; margin-top:6px; }
+
+.sq { width:150px; height:150px; display:flex; align-items:center; justify-content:center; font-family:"Bebas Neue"; font-size:84px; }
+.cap { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.24em; text-transform:uppercase; }
+.chip { font-family:"Bebas Neue"; font-size:56px; padding:10px 24px; line-height:1; }
+</style>
+<div id="root" data-composition-id="a6-end" data-width="1920" data-height="1080" data-duration="14.13">
+<video id="f05_cockpit" class="clip full" src="assets/clips/f05_cockpit.mp4" data-start="0.0" data-duration="4.0" muted playsinline preload="auto" style="z-index:1;"></video>
+<div class="ov" style="z-index:6;"><div class="scrim"></div>
+  <div id="q1" class="mid">WHICH RAISES<br/>ONE QUESTION.</div>
+  <div id="q2" class="big">CAN ANYONE <span class="gold">STOP HIM?</span></div></div>
+<div class="gridbg" id="nx" style="opacity:0; z-index:8;">
+  <div style="position:absolute; left:160px; top:300px;">
+    <div class="cap gold">Next film</div>
+    <div id="n1" class="bebas" style="font-size:120px; line-height:.95; margin-top:18px; opacity:0;">THE SEASON F1'S NEW RULES<br/><span class="gold">TURNED UPSIDE DOWN</span></div>
+  </div>
+  <div id="n2" style="position:absolute; left:160px; bottom:120px; opacity:0;">
+    <div style="position:relative; height:200px;">
+<div id="ewm" style="position:absolute; left:0px; top:0px; width:453.6px; height:189.0px;">
+  <div id="ewm_bar" style="position:absolute; left:0; top:0; width:6.3px; height:184.8px; background:#FCCE20; border-radius:1.3px; transform-origin:top;"></div>
+  <div id="ewm_t1" style="position:absolute; left:26.0px; top:-11.8px; font-family:'Bebas Neue'; font-size:110.0px; line-height:1; color:#ECE4CC; letter-spacing:.005em; text-shadow:3.4px 3.4px 0 #4A3300; white-space:nowrap;">PARC FERMÉ</div>
+  <div id="ewm_t2" style="position:absolute; left:26.0px; top:99.1px; font-family:'Bebas Neue'; font-size:53.8px; line-height:1; color:#FCCE20; letter-spacing:.52em; white-space:nowrap;">FILMS</div>
+  <div id="ewm_ln" style="position:absolute; left:258.3px; top:126.8px; width:183.5px; height:1.7px; background:#FCCE20; transform-origin:left;"></div>
+  <div id="ewm_tg" style="position:absolute; left:26.9px; top:171.4px; font-family:'Barlow'; font-weight:500; font-size:13.0px; letter-spacing:.3em; color:#9A917A; white-space:nowrap;">FORMULA 1 STORIES, TOLD LIKE FILMS</div>
+</div></div>
+  </div>
+</div>
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  const wipe = (sel, at, d = 0.5) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.inOut", transformOrigin: "left center" }, at);
+  rise("#q1", 0.1, 30);
+  out("#q1", 1.96, 0.12);
+  rise("#q2", 2.2, 30);
+  out("#q2", 3.86, 0.12);
+  tl.to("#nx", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 4.0); rise("#n1", 4.2, 30); rise("#n2", 10.9, 20);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["a6-end"] = tl;
+  })();
+</script>
+</template>

@@ -1,0 +1,80 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #141f19;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 88px;
+      gap: 28px;
+    }
+    .park-bar {
+      width: 112px;
+      height: 10px;
+      background: #34d399;
+      transform-origin: left center;
+    }
+    .kicker {
+      font-family: "Outfit", sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #34d399;
+    }
+    .title {
+      font-family: "Outfit", sans-serif;
+      font-size: 92px;
+      font-weight: 800;
+      line-height: 1.04;
+      color: #faf5ed;
+      letter-spacing: -0.025em;
+    }
+    .sub {
+      font-family: "Poppins", sans-serif;
+      font-size: 38px;
+      font-weight: 500;
+      color: #a7f3d0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2-bridge" data-width="1080" data-height="1920">
+    <div id="br-bar" class="park-bar"></div>
+    <div id="br-kicker" class="kicker">DOMINGO · SUNDAY</div>
+    <h2 id="br-title" class="title">En el parque</h2>
+    <p id="br-sub" class="sub">Meeting at the Park</p>
+
+    <audio
+      id="br-sfx"
+      class="clip"
+      src="assets/sfx/sfx-whoosh-swap.wav"
+      data-start="0.02"
+      data-duration="0.6"
+      data-volume="0.34"
+      data-track-index="1"
+    ></audio>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Keep green chapter card visible from frame 0 (no empty gap), crisp animate bar & subtitle
+    tl.fromTo("#br-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.26, ease: "power3.out" }, 0);
+    tl.fromTo(
+      "#br-title",
+      { x: -24, opacity: 0.78 },
+      { x: 0, opacity: 1, duration: 0.22, ease: "power4.out" },
+      0
+    );
+    tl.fromTo(
+      "#br-sub",
+      { opacity: 0.4, y: 10 },
+      { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" },
+      0.06
+    );
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s2-bridge"] = tl;
+  </script>
+</template>

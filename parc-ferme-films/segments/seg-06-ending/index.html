@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape"
+  data-composition-variables='[{"id":"color-ground","type":"color","label":"Ground","default":"#0A0A08"},{"id":"color-gold","type":"color","label":"PFF Gold","default":"#FCCE20"},{"id":"color-cream","type":"color","label":"Cream","default":"#ECE4CC"},{"id":"color-accent","type":"color","label":"Story accent","default":"#00A19B"}]'>
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
+<script src="assets/lib/gsap.min.js"></script>
+
+<style>* { margin:0; padding:0; box-sizing:border-box; } html,body { width:1920px; height:1080px; overflow:hidden; background:#0A0A08; } #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="65.13" data-width="1920" data-height="1080">
+<div id="h-a6-open" class="clip" data-composition-id="a6-open" data-composition-src="compositions/a6-open.html" data-start="0" data-duration="18.9" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1; transform:translateX(0px);"></div>
+<div id="h-a6-split" class="clip" data-composition-id="a6-split" data-composition-src="compositions/a6-split.html" data-start="18.9" data-duration="20.6" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2; transform:translateX(0px);"></div>
+<div id="h-a6-end" class="clip" data-composition-id="a6-end" data-composition-src="compositions/a6-end.html" data-start="39.5" data-duration="14.13" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:3; transform:translateX(0px);"></div>
+<div id="h-a6-credits" class="clip" data-composition-id="a6-credits" data-composition-src="compositions/a6-credits.html" data-start="53.63" data-duration="3.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:4; transform:translateX(0px);"></div>
+<div id="h-a6-subscribe" class="clip" data-composition-id="a6-subscribe" data-composition-src="compositions/a6-subscribe.html" data-start="57.13" data-duration="8.0" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:5; transform:translateX(0px);"></div>
+<div id="h-frame-a" class="clip" data-composition-id="frame-a" data-composition-src="compositions/frame-a.html" data-start="0" data-duration="65.13" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:500;"></div>
+<audio id="vo" class="clip" src="assets/audio/vo.wav" data-start="0" data-duration="65.13" data-volume="1.0" data-track-index="3"></audio>
+<audio id="bgm" class="clip" src="assets/audio/bgm.wav" data-start="0" data-duration="65.13" data-volume="0.13" data-track-index="4"></audio>
+</div>
+<script>window.__timelines = window.__timelines || {}; window.__timelines["main"] = gsap.timeline({ paused: true });</script>
+</body></html>

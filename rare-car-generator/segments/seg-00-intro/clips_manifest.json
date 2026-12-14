@@ -1,0 +1,100 @@
+[
+  {
+    "source_local": "rare-car-generator/work/raw_clips/darl_glidden_interview.mp4",
+    "start": 0.0,
+    "duration": 9.5,
+    "out": "rare-car-generator/segments/seg-00-intro/assets/clips/clip_darl_pan.mp4",
+    "crop": true
+  },
+  {
+    "source_local": "rare-car-generator/work/raw_clips/darl_glidden_interview.mp4",
+    "start": 10.5,
+    "duration": 8.0,
+    "out": "rare-car-generator/segments/seg-00-intro/assets/clips/clip_glidden_talk.mp4",
+    "crop": true
+  },
+  {
+    "source_local": "rare-car-generator/work/raw_clips/darl_glidden_interview.mp4",
+    "start": 18.0,
+    "duration": 6.0,
+    "out": "rare-car-generator/segments/seg-00-intro/assets/clips/clip_glidden_199_gfx.mp4",
+    "crop": true
+  },
+  {
+    "source_local": "rare-car-generator/work/raw_clips/darl_glidden_interview.mp4",
+    "start": 33.8,
+    "duration": 6.5,
+    "out": "rare-car-generator/segments/seg-00-intro/assets/clips/clip_glidden_darl_launch.mp4",
+    "crop": true
+  },
+  {
+    "source_local": "rare-car-generator/work/raw_clips/darl_smith_kuhlmann.mp4",
+    "start": 133.5,
+    "duration": 7.0,
+    "out": "rare-car-generator/segments/seg-00-intro/assets/clips/clip_kuhlmann_face.mp4",
+    "crop": true
+  },
+  {
+    "source_local": "rare-car-generator/work/raw_clips/darl_smith_kuhlmann.mp4",
+    "start": 141.2,
+    "duration": 6.2,
+    "out": "rare-car-generator/segments/seg-00-intro/assets/clips/clip_kuhlmann_camaro.mp4",
+    "crop": true
+  },
+  {
+    "source_local": "rare-car-generator/work/raw_clips/darl_kuhlmann_intro.mp4",
+    "start": 69.0,
+    "duration": 7.0,
+    "out": "rare-car-generator/segments/seg-00-intro/assets/clips/clip_kuhlmann_pits.mp4",
+    "crop": true
+  },
+  {
+    "source_local": "rare-car-generator/work/raw_clips/darl_kuhlmann_intro.mp4",
+    "start": 5.8,
+    "duration": 6.0,
+    "out": "rare-car-generator/segments/seg-00-intro/assets/clips/clip_darl_ihra_title.mp4",
+    "crop": true
+  },
+  {
+    "source_local": "rare-car-generator/work/raw_clips/darl_smith_kuhlmann.mp4",
+    "start": 41.2,
+    "duration": 9.5,
+    "out": "rare-car-generator/segments/seg-00-intro/assets/clips/clip_darl_race_finish.mp4",
+    "crop": true
+  },
+  {
+    "source_local": "rare-car-generator/work/raw_clips/darl_smith_kuhlmann.mp4",
+    "start": 106.0,
+    "duration": 6.0,
+    "out": "rare-car-generator/segments/seg-00-intro/assets/clips/clip_darl_crowds.mp4",
+    "crop": true
+  },
+  {
+    "source_local": "rare-car-generator/work/raw_clips/darl_smith_kuhlmann.mp4",
+    "start": 56.0,
+    "duration": 4.2,
+    "out": "rare-car-generator/segments/seg-00-intro/assets/clips/clip_darl_scoreboard.mp4",
+    "crop": true
+  },
+  {
+    "source_local": "rare-car-generator/work/raw_clips/glidden_87_gator.mp4",
+    "start": 69.5,
+    "duration": 5.5,
+    "out": "rare-car-generator/segments/seg-00-intro/assets/clips/clip_gator_tree.mp4",
+    "crop": true
+  },
+  {
+    "source_local": "rare-car-generator/work/raw_clips/glidden_87_gator.mp4",
+    "start": 25.5,
+    "duration": 5.5,
+    "out": "rare-car-generator/segments/seg-00-intro/assets/clips/clip_gator_crew.mp4",
+    "crop": true
+  },
+  {
+    "source_local": "rare-car-generator/work/raw_clips/darl_open.mp4",
+    "start": 16.0,
+    "duration": 4.0,
+    "out": "rare-car-generator/segments/seg-00-intro/assets/clips/clip_darl_topfuel.mp4",
+    "crop": true
+  }
+]

@@ -1,0 +1,183 @@
+<template>
+  <style>
+    #captions-root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .caption-stage {
+      position: absolute;
+      left: 56px;
+      right: 56px;
+      top: 1435px;
+      height: 295px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .caption-group {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .caption-card {
+      width: 100%;
+      max-width: 960px;
+      background: rgba(20, 17, 15, 0.88);
+      border: 1.5px solid rgba(250, 245, 237, 0.18);
+      border-radius: 24px;
+      padding: 20px 30px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .speaker-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .speaker-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+    .speaker-sachin .speaker-dot {
+      background: #f59e0b;
+    }
+    .speaker-shruti .speaker-dot {
+      background: #2dd4bf;
+    }
+    .speaker-both .speaker-dot {
+      background: #e05a3f;
+    }
+    .speaker-name {
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .speaker-sachin .speaker-name {
+      color: #fbbf24;
+    }
+    .speaker-shruti .speaker-name {
+      color: #5eead4;
+    }
+    .speaker-both .speaker-name {
+      color: #fdba74;
+    }
+    .line-es {
+      font-family: "Outfit", sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.18;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+    .line-en {
+      font-family: "Poppins", sans-serif;
+      font-size: 31px;
+      font-weight: 500;
+      line-height: 1.24;
+      color: #fde68a;
+    }
+  </style>
+
+  <div id="captions-root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="stage" class="caption-stage"></div>
+  </div>
+
+  <script>
+    const CUES = [
+      // Scene 1 — La llamada (starts at 2.600s)
+      { s: 2.60, e: 4.86, who: "sachin", label: "Sachin", es: "¡Hola, Shruti! ¿Qué tal?", en: "Hi, Shruti! How are you?" },
+      { s: 4.90, e: 7.79, who: "shruti", label: "Shruti", es: "¡Hola, Sachin! Muy bien. ¿Y tú?", en: "Hi, Sachin! Very good. And you?" },
+      { s: 7.84, e: 10.79, who: "sachin", label: "Sachin", es: "Estoy bien. ¿Qué vas a hacer el domingo?", en: "I am fine. What are you going to do on Sunday?" },
+      { s: 10.84, e: 12.99, who: "shruti", label: "Shruti", es: "No tengo planes. ¿Por qué?", en: "I don't have any plans. Why?" },
+      { s: 13.04, e: 15.32, who: "sachin", label: "Sachin", es: "¿Quieres salir conmigo?", en: "Do you want to go out with me?" },
+      { s: 15.37, e: 18.29, who: "shruti", label: "Shruti", es: "¡Sí, claro! ¿Dónde nos encontramos?", en: "Yes, of course! Where shall we meet?" },
+      { s: 18.34, e: 20.66, who: "sachin", label: "Sachin", es: "¡En el parque! ¡Hasta luego!", en: "At the park! See you later!" },
+      { s: 20.71, e: 22.39, who: "shruti", label: "Shruti", es: "¡Hasta luego!", en: "See you later!" },
+
+      // Scene 2 — En el parque (starts at 24.033s; cue waits 0.38s for actors to enter frame)
+      { s: 24.42, e: 26.92, who: "both", label: "Shruti & Sachin", es: "¡Hola! — ¡Hola!", en: "Hi! — Hi!" },
+      { s: 26.97, e: 28.46, who: "shruti", label: "Shruti", es: "¿Cómo estás?", en: "How are you?" },
+      { s: 28.56, e: 30.46, who: "sachin", label: "Sachin", es: "Estoy muy bien. ¿Y tú?", en: "I am very good. And you?" },
+      { s: 30.52, e: 34.28, who: "shruti", label: "Shruti", es: "Estoy bien. ¡Estoy muy emocionada por hoy!", en: "I am fine. I am very excited about today!" },
+      { s: 34.33, e: 37.12, who: "sachin", label: "Sachin", es: "¡Genial! ¿Qué quieres hacer hoy?", en: "Great! What do you want to do today?" },
+      { s: 37.17, e: 38.98, who: "shruti", label: "Shruti", es: "Primero, quiero ir de compras.", en: "First, I want to go shopping." },
+      { s: 39.03, e: 41.02, who: "shruti", label: "Shruti", es: "Después, podemos ir al cine.", en: "After that, we can go to the cinema." },
+      { s: 41.07, e: 42.90, who: "sachin", label: "Sachin", es: "¡Otra vez de compras!", en: "Shopping again!" },
+      { s: 42.95, e: 46.92, who: "sachin", label: "Sachin", es: "No me gusta ir de compras. Prefiero jugar al fútbol.", en: "I don't like shopping. I prefer playing football." },
+      { s: 47.40, e: 50.10, who: "shruti", label: "Shruti", es: "A mí no me gusta mucho el fútbol.", en: "I don't like football very much." },
+      { s: 50.15, e: 53.30, who: "shruti", label: "Shruti", es: "Me gusta ver películas y escuchar música.", en: "I like watching movies and listening to music." },
+      { s: 53.75, e: 58.70, who: "sachin", label: "Sachin", es: "¡Vale! Podemos ir al cine y después comer pizza.", en: "Okay! We can go to the cinema and then eat pizza." },
+      { s: 58.77, e: 60.64, who: "shruti", label: "Shruti", es: "¡Me encanta la pizza!", en: "I love pizza!" },
+      { s: 60.69, e: 62.76, who: "shruti", label: "Shruti", es: "También quiero tomar un café.", en: "I also want to have a coffee." },
+      { s: 63.12, e: 66.55, who: "sachin", label: "Sachin", es: "¡Perfecto! ¿A qué hora vamos al cine?", en: "Perfect! What time shall we go to the cinema?" },
+      { s: 66.88, e: 69.25, who: "shruti", label: "Shruti", es: "A las cuatro de la tarde.", en: "At four in the afternoon." },
+      { s: 69.92, e: 72.90, who: "sachin", label: "Sachin", es: "¡Muy bien! ¡Vamos a divertirnos!", en: "Very good! Let's have fun!" },
+      { s: 73.15, e: 74.95, who: "shruti", label: "Shruti", es: "¡Sí! ¡Vamos!", en: "Yes! Let's go!" }
+    ];
+
+    const stage = document.getElementById("stage");
+    const tl = gsap.timeline({ paused: true });
+
+    CUES.forEach((cue, idx) => {
+      const group = document.createElement("div");
+      group.className = "caption-group";
+      group.id = "cue-" + idx;
+
+      const card = document.createElement("div");
+      card.className = "caption-card speaker-" + cue.who;
+      card.setAttribute("data-layout-allow-safe-zone", "");
+
+      const spRow = document.createElement("div");
+      spRow.className = "speaker-row";
+      const dot = document.createElement("span");
+      dot.className = "speaker-dot";
+      const nameEl = document.createElement("span");
+      nameEl.className = "speaker-name";
+      nameEl.textContent = cue.label;
+      spRow.appendChild(dot);
+      spRow.appendChild(nameEl);
+
+      const esEl = document.createElement("div");
+      esEl.className = "line-es";
+      esEl.textContent = cue.es;
+
+      const enEl = document.createElement("div");
+      enEl.className = "line-en";
+      enEl.textContent = cue.en;
+
+      card.appendChild(spRow);
+      card.appendChild(esEl);
+      card.appendChild(enEl);
+      group.appendChild(card);
+      stage.appendChild(group);
+
+      tl.set(group, { opacity: 0, visibility: "hidden", y: 12 }, 0);
+      tl.to(
+        group,
+        { opacity: 1, visibility: "visible", y: 0, duration: 0.12, ease: "power3.out" },
+        cue.s
+      );
+      tl.to(
+        group,
+        { opacity: 0, y: -4, duration: 0.09, ease: "power2.in" },
+        Math.max(cue.s + 0.14, cue.e - 0.09)
+      );
+      tl.set(group, { opacity: 0, visibility: "hidden" }, cue.e);
+    });
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

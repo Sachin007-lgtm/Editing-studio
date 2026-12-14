@@ -1,0 +1,201 @@
+<!doctype html>
+<html
+  lang="es"
+  data-resolution="portrait"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Background","default":"#1C1917"},
+    {"id":"color-ink","type":"color","label":"Text","default":"#FAF5ED"},
+    {"id":"color-accent","type":"color","label":"Accent","default":"#E05A3F"},
+    {"id":"color-gold","type":"color","label":"Highlight Gold","default":"#FBBF24"},
+    {"id":"color-park","type":"color","label":"Park Accent","default":"#34D399"},
+    {"id":"font-display","type":"string","label":"Display font","default":"Outfit"},
+    {"id":"font-body","type":"string","label":"Body font","default":"Poppins"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #1c1917;
+        --color-ink: #faf5ed;
+        --color-accent: #e05a3f;
+        --color-gold: #fbbf24;
+        --color-park: #34d399;
+        --font-display: "Outfit", sans-serif;
+        --font-body: "Poppins", sans-serif;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--color-ground);
+        font-family: var(--font-body);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--color-ground);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="79"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Lane 0: Opening Title, Scene 1 Phone Call, Bridge, Scene 2 Park Meetup, Outro -->
+      <div
+        id="s0-intro"
+        class="clip"
+        data-composition-id="s0-intro"
+        data-composition-src="compositions/s0-intro.html"
+        data-start="0"
+        data-duration="2.6"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 1;"
+      ></div>
+
+      <div
+        id="s1a-phone"
+        class="clip"
+        data-composition-id="s1a-phone"
+        data-composition-src="compositions/s1a-phone.html"
+        data-start="2.6"
+        data-duration="8.233"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2;"
+      ></div>
+
+      <div
+        id="s1b-phone"
+        class="clip"
+        data-composition-id="s1b-phone"
+        data-composition-src="compositions/s1b-phone.html"
+        data-start="10.833"
+        data-duration="7.5"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 3;"
+      ></div>
+
+      <div
+        id="s1c-phone"
+        class="clip"
+        data-composition-id="s1c-phone"
+        data-composition-src="compositions/s1c-phone.html"
+        data-start="18.333"
+        data-duration="4.1"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 4;"
+      ></div>
+
+      <div
+        id="s2-bridge"
+        class="clip"
+        data-composition-id="s2-bridge"
+        data-composition-src="compositions/s2-bridge.html"
+        data-start="22.433"
+        data-duration="1.6"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 5;"
+      ></div>
+
+      <div
+        id="s2a-park"
+        class="clip"
+        data-composition-id="s2a-park"
+        data-composition-src="compositions/s2a-park.html"
+        data-start="24.033"
+        data-duration="17.033"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 6;"
+      ></div>
+
+      <div
+        id="s2b-park"
+        class="clip"
+        data-composition-id="s2b-park"
+        data-composition-src="compositions/s2b-park.html"
+        data-start="41.066"
+        data-duration="35.6"
+        data-track-index="0"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 7;"
+      ></div>
+
+      <div
+        id="s3-outro"
+        class="clip"
+        data-composition-id="s3-outro"
+        data-composition-src="compositions/s3-outro.html"
+        data-start="76.666"
+        data-duration="2.334"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 8;"
+      ></div>
+
+      <!-- Lane 1: Bilingual Spanish + English Subtitles -->
+      <div
+        id="captions"
+        class="clip"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="79"
+        data-track-index="1"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 25;"
+      ></div>
+
+      <!-- Lane 2: Warm Spanish Acoustic Background Guitar (Pre-shaped with Speech Ducking) -->
+      <audio
+        id="bgm"
+        class="clip"
+        src="assets/audio/bgm-ducked.wav"
+        data-start="0"
+        data-duration="79"
+        data-volume="0.24"
+        data-track-index="2"
+      ></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

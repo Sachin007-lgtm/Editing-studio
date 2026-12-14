@@ -1,0 +1,44 @@
+{
+  "seg-00-cold-open": {
+    "ok": false,
+    "errors": 0,
+    "warnings": 0,
+    "err_details": []
+  },
+  "seg-01-voice": {
+    "ok": false,
+    "errors": 0,
+    "warnings": 0,
+    "err_details": []
+  },
+  "seg-02-arguments": {
+    "ok": false,
+    "errors": 0,
+    "warnings": 0,
+    "err_details": []
+  },
+  "seg-03-peak": {
+    "ok": false,
+    "errors": 0,
+    "warnings": 0,
+    "err_details": []
+  },
+  "seg-04-crack": {
+    "ok": false,
+    "errors": 0,
+    "warnings": 0,
+    "err_details": []
+  },
+  "seg-05-last-race": {
+    "ok": false,
+    "errors": 0,
+    "warnings": 0,
+    "err_details": []
+  },
+  "seg-06-ending": {
+    "ok": false,
+    "errors": 0,
+    "warnings": 0,
+    "err_details": []
+  }
+}

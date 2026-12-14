@@ -1,0 +1,128 @@
+<template data-composition-id="s06-housekeeping-speed" data-width="1920" data-height="1080">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0a0a0c;
+    }
+    .full-media {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .speed-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(8, 8, 10, 0.45);
+      opacity: 0;
+      z-index: 20;
+    }
+    .unver-wrap {
+      position: relative;
+      display: inline-block;
+      padding: 6px 24px;
+      font-family: "Archivo Black", "Montserrat", sans-serif;
+      font-size: 76px;
+      color: #ff5545;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.96);
+      opacity: 0;
+    }
+    .unver-strike {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 10px;
+      margin-top: -5px;
+      background: #ff5545;
+      transform-origin: left center;
+      border-radius: 4px;
+    }
+    .top-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 220px;
+      background: linear-gradient(to bottom, rgba(6, 6, 8, 0.78) 0%, rgba(6, 6, 8, 0.25) 58%, transparent 100%);
+      z-index: 18;
+      pointer-events: none;
+    }
+    .top-tag {
+      position: absolute;
+      left: 112px;
+      top: 72px;
+      z-index: 24;
+      font-family: "Archivo Black", "Montserrat", sans-serif;
+      font-size: 40px;
+      color: #ffd400;
+      letter-spacing: 0.05em;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+    .rise-199 {
+      position: absolute;
+      right: 112px;
+      top: 72px;
+      z-index: 25;
+      font-family: "Archivo Black", "Montserrat", sans-serif;
+      font-size: 56px;
+      color: #ffd400;
+      letter-spacing: 0.04em;
+      text-shadow: 0 5px 22px rgba(0, 0, 0, 0.98);
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s06-housekeeping-speed" data-width="1920" data-height="1080">
+    <!-- 0.00-4.30s: Glidden Thunderbird Staging (clip=5.00s) -->
+    <video id="vid-stage-tbird" class="clip full-media" src="assets/clips/clip_glidden_stage_tbird.mp4" data-start="0" data-duration="4.30" muted playsinline preload="auto" style="z-index:2;"></video>
+    <!-- 4.30-8.40s: Pro Stock Run (clip=7.97s) -->
+    <video id="vid-speed-run" class="clip full-media" src="assets/clips/clip_prostock_run1.mp4" data-start="4.30" data-duration="4.10" muted playsinline preload="auto" style="z-index:3;"></video>
+
+    <!-- Spoken triggers: "two decimal(2.92) places" -> "I couldn't find(4.78)" -->
+    <div id="speed-stage" class="clip speed-stage" data-start="2.75" data-duration="5.65">
+      <div id="unver-wrap" class="unver-wrap">
+        199.XX
+        <div id="unver-strike" class="unver-strike"></div>
+      </div>
+    </div>
+
+    <!-- 8.40-13.80s: 1987 ESPN Broadcast ("television commentary(8.46)... says 199(10.50)") -->
+    <video id="vid-glidden-199" class="clip full-media" src="assets/clips/clip_glidden_199_gfx.mp4" data-start="8.40" data-duration="5.40" muted playsinline preload="auto" style="z-index:5;"></video>
+    <div id="ovr-espn" class="clip" data-start="8.40" data-duration="5.40" style="position:absolute; inset:0; z-index:15;">
+      <div class="top-scrim" data-layout-ignore></div>
+      <div id="lbl-199-tv" class="top-tag">1987 TV COMMENTARY</div>
+      <div id="lbl-199-num" class="rise-199">199 MPH</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // "two(2.92) decimal places" -> 199.XX rises right at 2.88s; "couldn't find(4.78)" -> strike draws at 4.78s
+    tl.fromTo("#speed-stage", { opacity: 0 }, { opacity: 1, duration: 0.30, ease: "power2.out" }, 2.82);
+    tl.fromTo("#unver-wrap", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 2.88);
+    tl.fromTo("#unver-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.38, ease: "power2.inOut" }, 4.78);
+    tl.to("#speed-stage", { opacity: 0, y: -12, duration: 0.35, ease: "power2.inOut" }, 7.95);
+
+    // "television(8.46) commentary" -> top-left tag rises at 8.46s; "says 199.(10.50)" -> 199 MPH rises right at 10.45s!
+    tl.fromTo("#vid-glidden-199", { scale: 1 }, { scale: 1.03, duration: 5.00, ease: "sine.inOut" }, 8.50);
+    tl.fromTo("#lbl-199-tv", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 8.46);
+    tl.fromTo("#lbl-199-num", { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 10.45);
+    tl.to("#lbl-199-tv", { opacity: 0, duration: 0.30, ease: "power2.inOut" }, 13.35);
+    tl.to("#lbl-199-num", { opacity: 0, duration: 0.30, ease: "power2.inOut" }, 13.35);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s06-housekeeping-speed"] = tl;
+  </script>
+</template>

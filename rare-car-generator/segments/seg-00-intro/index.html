@@ -1,0 +1,136 @@
+<!doctype html>
+<html
+  lang="en"
+  data-resolution="landscape"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Film Ground","default":"#0A0A0C"},
+    {"id":"color-gold","type":"color","label":"Rare Gold","default":"#FFD400"},
+    {"id":"color-ink","type":"color","label":"Newsprint Cream","default":"#FAF5E8"},
+    {"id":"color-danger","type":"color","label":"Correction Crimson","default":"#E03E2D"},
+    {"id":"font-display","type":"string","label":"Display Font","default":"Archivo Black"},
+    {"id":"font-ui","type":"string","label":"UI Font","default":"Montserrat"},
+    {"id":"font-mono","type":"string","label":"Dossier Mono","default":"IBM Plex Mono"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --color-ground: #0a0a0c;
+        --color-gold: #ffd400;
+        --color-ink: #faf5e8;
+        --color-danger: #e03e2d;
+        --font-display: "Archivo Black", "Montserrat", sans-serif;
+        --font-ui: "Montserrat", sans-serif;
+        --font-mono: "IBM Plex Mono", monospace;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+        font-family: var(--font-ui);
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="153.82"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Lane 0: 8 Sub-Compositions Synced 1:1 to vo_intro.wav -->
+      <div id="s01-cold-open-hook" class="clip" data-composition-id="s01-cold-open-hook" data-composition-src="compositions/s01-cold-open-hook.html" data-start="0" data-duration="17.28" data-track-index="0" data-width="1920" data-height="1080" style="z-index: 1;"></div>
+      <div id="s02-kuhlmann-upset" class="clip" data-composition-id="s02-kuhlmann-upset" data-composition-src="compositions/s02-kuhlmann-upset.html" data-start="17.28" data-duration="17.34" data-track-index="0" data-width="1920" data-height="1080" style="z-index: 2;"></div>
+      <div id="s03-twist-reversal" class="clip" data-composition-id="s03-twist-reversal" data-composition-src="compositions/s03-twist-reversal.html" data-start="34.62" data-duration="15.98" data-track-index="0" data-width="1920" data-height="1080" style="z-index: 3;"></div>
+      <div id="s04-three-questions" class="clip" data-composition-id="s04-three-questions" data-composition-src="compositions/s04-three-questions.html" data-start="50.60" data-duration="26.40" data-track-index="0" data-width="1920" data-height="1080" style="z-index: 4;"></div>
+      <div id="s05-housekeeping-ihra" class="clip" data-composition-id="s05-housekeeping-ihra" data-composition-src="compositions/s05-housekeeping-ihra.html" data-start="77.00" data-duration="18.60" data-track-index="0" data-width="1920" data-height="1080" style="z-index: 5;"></div>
+      <div id="s06-housekeeping-speed" class="clip" data-composition-id="s06-housekeeping-speed" data-composition-src="compositions/s06-housekeeping-speed.html" data-start="95.60" data-duration="13.80" data-track-index="0" data-width="1920" data-height="1080" style="z-index: 6;"></div>
+      <div id="s07-atlanta-perspective" class="clip" data-composition-id="s07-atlanta-perspective" data-composition-src="compositions/s07-atlanta-perspective.html" data-start="109.40" data-duration="16.60" data-track-index="0" data-width="1920" data-height="1080" style="z-index: 7;"></div>
+      <div id="s08-rewind-cta-sting" class="clip" data-composition-id="s08-rewind-cta-sting" data-composition-src="compositions/s08-rewind-cta-sting.html" data-start="126.00" data-duration="27.82" data-track-index="0" data-width="1920" data-height="1080" style="z-index: 8;"></div>
+
+      <!-- Authentic User-Supplied Black Overlay (WjZBOfNbRT0): screen blend keeps pure blacks transparent while adding analog dust & film scratches -->
+      <video
+        id="overlay-wjzb"
+        class="clip"
+        src="assets/clips/overlay_wjzb.mp4"
+        data-start="0"
+        data-duration="153.82"
+        data-track-index="1"
+        data-layout-ignore
+        muted
+        playsinline
+        preload="auto"
+        style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; mix-blend-mode: screen; opacity: 0.72; z-index: 89; pointer-events: none;"
+      ></video>
+
+      <!-- Persistent 16mm Film Matte & Corner RARE Watermark -->
+      <img
+        id="film-matte-16mm"
+        class="clip"
+        src="assets/images/film-frame-16mm.png"
+        data-start="0"
+        data-duration="153.82"
+        data-track-index="5"
+        data-layout-ignore
+        style="position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 90; pointer-events: none;"
+      />
+      <img
+        id="rare-corner-watermark"
+        class="clip"
+        src="assets/images/rare-emblem.svg"
+        data-start="0"
+        data-duration="151.40"
+        data-track-index="6"
+        data-layout-ignore
+        style="position: absolute; right: 68px; bottom: 44px; width: 78px; height: 78px; opacity: 0.44; z-index: 95; pointer-events: none;"
+      />
+
+      <!-- Lane 2: Normalized Narration Voiceover (-16 LUFS, 0.00 -> 153.82s) -->
+      <audio
+        id="vo-intro"
+        class="clip"
+        src="assets/audio/vo_intro.wav"
+        data-start="0"
+        data-duration="153.82"
+        data-volume="1.0"
+        data-track-index="2"
+      ></audio>
+
+      <!-- Lane 3: Single Client-Provided BGM (0 SFX across entire project) -->
+      <audio
+        id="bgm-client"
+        class="clip"
+        src="assets/audio/bgm-client-intro.wav"
+        data-start="0"
+        data-duration="153.82"
+        data-volume="0.22"
+        data-track-index="3"
+      ></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

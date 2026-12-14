@@ -1,0 +1,23 @@
+{
+ "h01_gravel25": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 551.2,
+  "src_in": 555.24,
+  "speed": 0.915,
+  "how": "near+4s-slow"
+ },
+ "h02_onboard": {
+  "src": "FxOsiO6o4Wg",
+  "src_in_orig": 452.3,
+  "src_in": 453.34,
+  "speed": 1.0,
+  "how": "span2"
+ },
+ "h03_interview25": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 507.2,
+  "src_in": 508.3,
+  "speed": 1.0,
+  "how": "span2"
+ }
+}

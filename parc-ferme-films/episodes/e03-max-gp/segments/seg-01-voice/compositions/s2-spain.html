@@ -1,0 +1,206 @@
+<template data-composition-id="s2-spain" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#00A19B; } .dim { color:rgba(236,228,204,.6); }
+.ov { position:absolute; inset:0; pointer-events:none; }
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:0; height:520px; background:linear-gradient(to top, rgba(10,10,8,.85), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:1000px; background:linear-gradient(to right, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:980px; background:linear-gradient(to left, rgba(10,10,8,.9), rgba(10,10,8,0)); }
+.box { position:absolute; background:rgba(10,10,8,.86); border-left:6px solid #FCCE20; padding:22px 30px 24px; opacity:0; }
+.pill { display:inline-block; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:8px 14px; }
+
+.big { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:150px; line-height:.9; color:#ECE4CC; opacity:0; }
+.mid { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:110px; line-height:.92; color:#ECE4CC; opacity:0; }
+.box .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.26em; color:#FCCE20; text-transform:uppercase; }
+.box .v { font-family:"Bebas Neue"; font-size:84px; line-height:.95; color:#ECE4CC; margin-top:6px; }
+.box .s { font-family:"Barlow"; font-weight:500; font-size:28px; color:rgba(236,228,204,.85); margin-top:8px; max-width:720px; }
+.qwrap { position:absolute; inset:0; background:#0A0A08; }
+.qph { position:absolute; left:120px; top:170px; width:620px; height:740px; overflow:hidden; border:1px solid rgba(236,228,204,.3); }
+.qph img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.qtx { position:absolute; left:830px; top:300px; width:900px; }
+.qtx .who { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#00A19B; text-transform:uppercase; margin-bottom:26px; }
+.qtx .q { font-family:"EB Garamond", serif; font-style:italic; font-size:66px; line-height:1.18; color:#ECE4CC; }
+.qtx .q .w { opacity:0; }
+.gridbg { position:absolute; inset:0; background:#0A0A08; background-image:linear-gradient(rgba(252,206,32,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(252,206,32,.05) 1px, transparent 1px); background-size:60px 60px; }
+.htitle { position:absolute; left:120px; top:150px; }
+.htitle .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#FCCE20; }
+.htitle .t { font-family:"Bebas Neue"; font-size:100px; color:#ECE4CC; line-height:.95; margin-top:6px; }
+
+.sq { width:150px; height:150px; display:flex; align-items:center; justify-content:center; font-family:"Bebas Neue"; font-size:84px; }
+.cap { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.24em; text-transform:uppercase; }
+.chip { font-family:"Bebas Neue"; font-size:56px; padding:10px 24px; line-height:1; }
+
+.g-bg { position:absolute; inset:0; background:#0A0A08; background-image:linear-gradient(rgba(252,206,32,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(252,206,32,.045) 1px, transparent 1px); background-size:60px 60px; }
+.g-ring { position:absolute; border-radius:50%; border:2px solid rgba(252,206,32,.09); }
+.sl { transform:skewX(-7deg); transform-origin:left bottom; display:inline-block; }
+.pn-k { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.3em; color:#FCCE20; text-transform:uppercase; }
+.pn-h { font-family:"Bebas Neue"; font-size:170px; line-height:.86; color:#ECE4CC; white-space:nowrap; }
+.pn-s { font-family:"Barlow"; font-weight:500; font-size:32px; color:rgba(236,228,204,.78); margin-top:14px; max-width:760px; line-height:1.25; }
+.pn-box { position:absolute; left:1000px; top:230px; width:800px; height:450px; overflow:hidden; background:#000; border:2px solid rgba(252,206,32,.8); }
+.pn-box img, .pn-box video { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.pn-cap { position:absolute; left:1000px; top:698px; width:800px; text-align:right; font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.2em; color:rgba(236,228,204,.7); text-transform:uppercase; }
+.tr { position:absolute; left:120px; right:120px; top:860px; height:2px; background:rgba(236,228,204,.22); }
+.tr .f { position:absolute; left:0; top:0; height:2px; background:#FCCE20; width:0; }
+.tr .d { position:absolute; top:-7px; width:16px; height:16px; margin-left:-8px; border-radius:50%; background:#0A0A08; border:2px solid rgba(236,228,204,.45); }
+.tr .d.on { border-color:#FCCE20; background:#FCCE20; }
+.tr .n { position:absolute; top:22px; transform:translateX(-50%); font-family:"Barlow Condensed"; font-weight:600; font-size:20px; letter-spacing:.2em; color:rgba(236,228,204,.7); white-space:nowrap; text-transform:uppercase; }
+.tr .dt { position:absolute; top:48px; transform:translateX(-50%); font-family:"Barlow"; font-size:16px; color:rgba(236,228,204,.45); white-space:nowrap; }
+.tr .tg { position:absolute; top:-54px; transform:translateX(-50%); font-family:"Barlow Condensed"; font-weight:600; font-size:22px; letter-spacing:.18em; padding:5px 10px; white-space:nowrap; opacity:0; }
+.pu { position:absolute; left:110px; bottom:150px; opacity:0; }
+.pu .n { font-family:"Bebas Neue"; font-size:330px; line-height:.8; color:#ECE4CC; white-space:nowrap; }
+.pu .u { font-family:"Bebas Neue"; color:#FCCE20; }
+.pu .l { font-family:"Barlow Condensed"; font-weight:600; font-size:40px; letter-spacing:.28em; color:#FCCE20; text-transform:uppercase; margin-top:18px; }
+.pu-sc { position:absolute; left:0; bottom:0; width:1300px; height:760px; background:radial-gradient(ellipse at 0% 100%, rgba(10,10,8,.85) 0%, rgba(10,10,8,.55) 40%, rgba(10,10,8,0) 70%); opacity:0; }
+.kn { position:absolute; display:flex; flex-wrap:wrap; align-items:baseline; column-gap:22px; row-gap:0; opacity:1; }
+.kn .w { display:inline-block; opacity:0; text-shadow:0 6px 30px rgba(0,0,0,.65); }
+.kn .B { font-family:"Bebas Neue"; font-size:150px; line-height:.9; color:#ECE4CC; }
+.kn .s { font-family:"Barlow"; font-weight:600; font-style:italic; font-size:60px; line-height:1.2; margin-bottom:14px; color:#ECE4CC; }
+.kn .gd { color:#FCCE20; }
+.qt-ph { position:absolute; left:140px; top:190px; width:560px; height:690px; overflow:hidden; background:#16171a; }
+.qt-ph img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.qt-ph:after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(10,10,8,.5), rgba(10,10,8,0) 40%); }
+.qt-r { position:absolute; left:790px; top:210px; width:1000px; }
+.qt-src { font-family:"Barlow Condensed"; font-weight:600; font-size:26px; letter-spacing:.3em; color:#FCCE20; text-transform:uppercase; }
+.qt-nm { font-family:"Bebas Neue"; font-size:104px; line-height:.9; color:#ECE4CC; margin-top:10px; }
+.qt-q { font-family:"EB Garamond", serif; font-style:italic; font-size:60px; line-height:1.17; color:rgba(236,228,204,.95); margin-top:34px; }
+.qt-q .w { opacity:0; } .qt-q .h { color:#FCCE20; }
+.qt-wv { position:absolute; left:790px; top:850px; height:60px; display:flex; align-items:center; gap:5px; }
+.qt-wv i { display:block; width:6px; height:60px; background:rgba(252,206,32,.75); transform:scaleY(.08); }
+.tb { position:absolute; left:220px; top:170px; width:1480px; }
+.tb-t { display:flex; align-items:center; gap:20px; }
+.tb-t .b { width:10px; height:64px; background:#FCCE20; }
+.tb-t .x { font-family:"Bebas Neue"; font-size:84px; color:#ECE4CC; }
+.tb-k { font-family:"Barlow Condensed"; font-weight:600; font-size:24px; letter-spacing:.3em; color:rgba(236,228,204,.6); text-transform:uppercase; margin:10px 0 30px 30px; }
+.tb-r { position:relative; display:grid; align-items:center; height:78px; padding:0 30px; border-bottom:1px solid rgba(236,228,204,.12); font-family:"Barlow Condensed"; font-weight:600; font-size:38px; letter-spacing:.08em; color:#ECE4CC; text-transform:uppercase; opacity:0; }
+.tb-r.hd { height:50px; font-size:22px; letter-spacing:.26em; color:rgba(236,228,204,.55); opacity:1; }
+.tb-r .hl { position:absolute; inset:0; background:#FCCE20; transform-origin:left; transform:scaleX(0); z-index:-1; }
+.vs { position:absolute; top:250px; width:760px; text-align:center; }
+.vs .n { font-family:"Bebas Neue"; font-size:400px; line-height:.85; }
+.vs .l { font-family:"Barlow Condensed"; font-weight:600; font-size:42px; letter-spacing:.26em; text-transform:uppercase; margin-top:20px; }
+.vs .s { font-family:"Barlow"; font-size:30px; color:rgba(236,228,204,.6); margin-top:10px; }
+.sb { position:absolute; left:160px; width:1600px; height:120px; display:flex; overflow:hidden; border:2px solid rgba(236,228,204,.25); }
+.sb .a { height:100%; background:#ECE4CC; display:flex; align-items:center; padding-left:28px; font-family:"Bebas Neue"; font-size:72px; color:#0A0A08; white-space:nowrap; overflow:hidden; }
+.sb .e { flex:1; height:100%; background:#FCCE20; display:flex; align-items:center; justify-content:flex-end; padding-right:28px; font-family:"Bebas Neue"; font-size:72px; color:#0A0A08; white-space:nowrap; overflow:hidden; }
+.ar-card { position:absolute; left:260px; top:170px; width:1400px; background:#f4f1ea; border-top:6px solid #FCCE20; box-shadow:0 40px 90px rgba(0,0,0,.6); opacity:0; }
+.ar-card .hd { display:flex; justify-content:space-between; align-items:center; padding:22px 40px; background:#16171a; }
+.ar-card .hd .o { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#FCCE20; text-transform:uppercase; }
+.ar-card .hd .d { font-family:"Barlow Condensed"; font-weight:600; font-size:24px; letter-spacing:.2em; color:rgba(236,228,204,.7); text-transform:uppercase; }
+.ar-card .bd { position:relative; padding:30px 40px 40px; }
+.ar-card .bd img { display:block; width:1320px; }
+.ar-card .mk { position:absolute; background:rgba(252,206,32,.42); box-shadow:0 0 0 3px #FCCE20; border-radius:2px; transform-origin:left; transform:scaleX(0); mix-blend-mode:multiply; }
+.ck { position:absolute; left:160px; top:360px; }
+.ck .it { display:flex; align-items:center; gap:30px; margin-bottom:40px; opacity:0; }
+.ck .nb { width:92px; height:92px; border:3px solid #FCCE20; display:flex; align-items:center; justify-content:center; font-family:"Bebas Neue"; font-size:64px; color:#FCCE20; flex:none; }
+.ck .tx { font-family:"Bebas Neue"; font-size:84px; line-height:.95; color:#ECE4CC; }
+.ck .sx { font-family:"Barlow"; font-size:30px; color:rgba(236,228,204,.7); margin-top:6px; }
+
+.crim { color:#E10600; }
+.pap { color:#FF8000; }
+.radio-bar { position:absolute; left:120px; top:160px; display:flex; align-items:center; gap:14px; }
+.radio-dot { width:14px; height:14px; border-radius:50%; background:#E10600; }
+</style>
+<div id="root" data-composition-id="s2-spain" data-width="1920" data-height="1080" data-duration="58.692">
+<video id="c11a" class="clip full" src="assets/clips/c11a.mp4" data-start="0.0" data-duration="2.5" muted playsinline preload="auto" style="z-index:1;"></video><video id="c11b" class="clip full" src="assets/clips/c11b.mp4" data-start="2.5" data-duration="3.4" muted playsinline preload="auto" style="z-index:1;"></video><video id="c11c" class="clip full" src="assets/clips/c11c.mp4" data-start="5.9" data-duration="2.45" muted playsinline preload="auto" style="z-index:1;"></video><video id="c14a" class="clip full" src="assets/clips/c14a.mp4" data-start="19.3" data-duration="2.2" muted playsinline preload="auto" style="z-index:1;"></video><video id="c15a" class="clip full" src="assets/clips/c15a.mp4" data-start="21.5" data-duration="2.5" muted playsinline preload="auto" style="z-index:1;"></video><video id="c15b" class="clip full" src="assets/clips/c15b.mp4" data-start="24.0" data-duration="2.4" muted playsinline preload="auto" style="z-index:1;"></video><video id="c16a" class="clip full" src="assets/clips/c16a.mp4" data-start="26.4" data-duration="3.85" muted playsinline preload="auto" style="z-index:1;"></video><video id="c18a" class="clip full" src="assets/clips/c18a.mp4" data-start="30.25" data-duration="1.85" muted playsinline preload="auto" style="z-index:1;"></video><video id="c18b" class="clip full" src="assets/clips/c18b.mp4" data-start="32.1" data-duration="1.9" muted playsinline preload="auto" style="z-index:1;"></video><video id="c19a" class="clip full" src="assets/clips/c19a.mp4" data-start="38.1" data-duration="2.0" muted playsinline preload="auto" style="z-index:1;"></video><video id="c21a" class="clip full" src="assets/clips/c21a.mp4" data-start="40.1" data-duration="2.1" muted playsinline preload="auto" style="z-index:1;"></video><video id="c21b" class="clip full" src="assets/clips/c21b.mp4" data-start="42.2" data-duration="2.4" muted playsinline preload="auto" style="z-index:1;"></video><video id="c22a" class="clip full" src="assets/clips/c22a.mp4" data-start="52.6" data-duration="3.0" muted playsinline preload="auto" style="z-index:1;"></video><video id="c22b" class="clip full" src="assets/clips/c22b.mp4" data-start="55.6" data-duration="3.092" muted playsinline preload="auto" style="z-index:1;"></video><div id="k7_sc" class="pu-sc" style="z-index:7;"></div><div id="k7" class="kn" style="left:110px; bottom:170px; width:1500px; z-index:7;"><span id="k7w0" class="w s gd">four races into 2016:</span><div style="flex-basis:100%; height:0;"></div><span id="k7w2" class="w B">RED BULL SHOCKED</span><span id="k7w3" class="w B gd">THE PADDOCK.</span></div><div id="k8_sc" class="pu-sc" style="z-index:7;"></div><div id="k8" class="kn" style="left:110px; bottom:170px; width:1500px; z-index:7;"><span id="k8w0" class="w B">KVYAT SENT BACK</span><span id="k8w1" class="w s">to the junior team.</span></div><div id="pn4" style="position:absolute; inset:0; opacity:0; z-index:6;"><div class="g-bg"></div><div class="g-ring" style="left:1180px; top:-260px; width:1200px; height:1200px;"></div><div class="g-ring" style="left:1330px; top:-110px; width:900px; height:900px;"></div><div id="pn4k" class="pn-k" style="position:absolute; left:120px; top:250px; opacity:0;">May 2016 · The Swap</div><div style="position:absolute; left:120px; top:330px; width:860px; height:420px;"><div id="pn4h0" style="position:absolute; left:0; top:0; opacity:0;"><div class="pn-h sl" style="color:#FCCE20; font-size:142px;">18 YEARS OLD</div><div class="pn-s">Promoted from Toro Rosso</div></div><div id="pn4h1" style="position:absolute; left:0; top:0; opacity:0;"><div class="pn-h sl" style="color:#E10600; font-size:142px;">MAX VERSTAPPEN</div><div class="pn-s">Red Bull Racing · May 2016</div></div></div><div id="pn4bx" class="pn-box" style="opacity:0;"><div id="pn4m0" style="position:absolute; inset:0; opacity:0;"><img id="pn4mi0" src="assets/images/ph_verstappen.jpg" style="object-position:50% 20%;"/></div><div id="pn4m1" style="position:absolute; inset:0; opacity:0;"><img id="pn4mi1" src="assets/images/ph_gp.jpg" style="object-position:50% 20%;"/></div></div><div id="pn4c0" class="pn-cap" style="opacity:0;">Max Verstappen · 18 years old</div></div><div id="g2" style="position:absolute; inset:0; opacity:0; z-index:7;"><div class="g-bg"></div><div class="g-ring" style="left:1180px; top:-260px; width:1200px; height:1200px;"></div><div class="g-ring" style="left:1330px; top:-110px; width:900px; height:900px;"></div><div id='ht1' class='bebas' style='position:absolute; left:160px; top:260px; font-size:128px; line-height:.95; opacity:0; width:1650px; '>GP DIDN'T CHOOSE <span class='gold'>MAX.</span></div><div id='ht2' class='bebas' style='position:absolute; left:160px; top:430px; font-size:128px; line-height:.95; opacity:0; width:1650px; '>MAX DIDN'T CHOOSE <span class='gold'>GP.</span></div><div id='ht3' class='bebas' style='position:absolute; left:160px; top:640px; font-size:104px; line-height:.95; opacity:0; width:1650px; '><span style='color:#E10600;'>THEY WERE SIMPLY PUT TOGETHER.</span></div></div><div id="k9_sc" class="pu-sc" style="z-index:7;"></div><div id="k9" class="kn" style="left:110px; bottom:170px; width:1500px; z-index:7;"><span id="k9w0" class="w s">FIRST RACE:</span><span id="k9w1" class="w B gd">SPANISH GRAND PRIX.</span></div><div id="k10_sc" class="pu-sc" style="z-index:7;"></div><div id="k10" class="kn" style="left:110px; bottom:170px; width:1500px; z-index:7;"><span id="k10w0" class="w B">HAMILTON & ROSBERG</span><div style="flex-basis:100%; height:0;"></div><span id="k10w2" class="w B gd">CRASH ON LAP ONE.</span></div><div id="k11_sc" class="pu-sc" style="z-index:7;"></div><div id="k11" class="kn" style="left:110px; bottom:170px; width:1500px; z-index:7;"><span id="k11w0" class="w s">suddenly, the new kid</span><div style="flex-basis:100%; height:0;"></div><span id="k11w2" class="w B gd">IN THE FIGHT FOR THE WIN.</span></div><div id="k12_sc" class="pu-sc" style="z-index:7;"></div><div id="k12" class="kn" style="left:110px; bottom:170px; width:1500px; z-index:7;"><span id="k12w0" class="w s">holding off</span><span id="k12w1" class="w B">KIMI RÄIKKÖNEN</span><div style="flex-basis:100%; height:0;"></div><span id="k12w3" class="w s gd">tyres finished · 'like driving on ice'</span></div><div id="pnkr" style="position:absolute; inset:0; opacity:0; z-index:6;"><div class="g-bg"></div><div class="g-ring" style="left:1180px; top:-260px; width:1200px; height:1200px;"></div><div class="g-ring" style="left:1330px; top:-110px; width:900px; height:900px;"></div><div id="pnkrk" class="pn-k" style="position:absolute; left:120px; top:250px; opacity:0;">Spanish GP · Closing Laps</div><div style="position:absolute; left:120px; top:330px; width:860px; height:420px;"><div id="pnkrh0" style="position:absolute; left:0; top:0; opacity:0;"><div class="pn-h sl" style="color:#FCCE20; font-size:132px;">DRIVING ON ICE</div><div class="pn-s">Tyres almost finished · holding off Kimi Räikkönen</div></div></div><div id="pnkrbx" class="pn-box" style="opacity:0;"><div id="pnkrm0" style="position:absolute; inset:0; opacity:0;"><img id="pnkrmi0" src="assets/images/ph_raikkonen.jpg" style="object-position:50% 25%;"/></div></div><div id="pnkrc0" class="pn-cap" style="opacity:0;">Kimi Räikkönen · Ferrari</div></div><div id="p2_sc" class="pu-sc" style="z-index:7;"></div><div id="p2" class="pu" style="z-index:7; left:110px; bottom:150px;"><div class="n" style="font-size:310px;"><span id="p2_v">18</span><span class="u"> YRS</span></div><div id="p2_l" class="l">Youngest race winner in F1 history</div></div><div id="q1" style="position:absolute; inset:0; opacity:0; z-index:8;"><div class="g-bg"></div><div class="g-ring" style="left:1180px; top:-260px; width:1200px; height:1200px;"></div><div class="g-ring" style="left:1330px; top:-110px; width:900px; height:900px;"></div><div id="q1ph" class="qt-ph"><img id="q1p0" src="assets/images/ph_verstappen.jpg" style="object-position:50% 20%; opacity:1;"/></div><div class="qt-r"><div id="q1s" class="qt-src" style="color:#E10600; opacity:0;" style="opacity:0;">Red Bull Team Radio · Spanish GP · 15 May 2016</div><div id="q1n" class="qt-nm" style="opacity:0;">MAX VERSTAPPEN</div><div id="q1q" class="qt-q" style="font-size:120px;"><span class="w h">“Yes!</span> <span class="w h">Yes!”</span></div></div><div id="q1wv" class="qt-wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div id="q2" style="position:absolute; inset:0; opacity:0; z-index:8;"><div class="g-bg"></div><div class="g-ring" style="left:1180px; top:-260px; width:1200px; height:1200px;"></div><div class="g-ring" style="left:1330px; top:-110px; width:900px; height:900px;"></div><div id="q2ph" class="qt-ph"><img id="q2p0" src="assets/images/ph_gp.jpg" style="object-position:50% 20%; opacity:1;"/></div><div class="qt-r"><div id="q2s" class="qt-src" style="opacity:0;">Red Bull Team Radio · Spanish GP · 15 May 2016</div><div id="q2n" class="qt-nm" style="opacity:0;">GIANPIERO LAMBIASE</div><div id="q2q" class="qt-q" style="font-size:72px;"><span class="w h">“Unbelievable,</span> <span class="w">Max.</span> <span class="w h">Unbelievable.”</span></div></div><div id="q2wv" class="qt-wv"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div id="p3_sc" class="pu-sc" style="z-index:7;"></div><div id="p3" class="pu" style="z-index:7; left:110px; bottom:150px;"><div class="n" style="font-size:290px;"><span id="p3_v">1 / 1</span></div><div id="p3_l" class="l">Race one · win one · the start of something huge</div></div>
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  const wipe = (sel, at, d = 0.5) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.inOut", transformOrigin: "left center" }, at);
+  tl.to("#k7_sc", { opacity: 1, duration: 0.3 }, 0.602);
+  tl.fromTo("#k7w0", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 0.702);
+  tl.fromTo("#k7w2", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 4.462);
+  tl.fromTo("#k7w3", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 4.902);
+  tl.to("#k7, #k7_sc", { opacity: 0, duration: 0.22 }, 5.68);
+  tl.to("#k8_sc", { opacity: 1, duration: 0.3 }, 5.922);
+  tl.fromTo("#k8w0", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 6.022);
+  tl.fromTo("#k8w1", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 7.082);
+  tl.to("#k8, #k8_sc", { opacity: 0, duration: 0.22 }, 8.13);
+  tl.fromTo("#pn4", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 8.35);
+  tl.to("#pn4", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 13.5);
+  tl.fromTo("#pn4bx", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 8.45);
+  rise("#pn4k", 8.4, 20);
+  tl.fromTo("#pn4mi0", { scale: 1.0 }, { scale: 1.07, duration: 4.95, ease: "none" }, 8.35);
+  tl.to("#pn4m0", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 8.35); tl.to("#pn4m0", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 13.3);
+  tl.fromTo("#pn4mi1", { scale: 1.0 }, { scale: 1.07, duration: 0.5, ease: "none" }, 13.3);
+  tl.to("#pn4m1", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 13.3); tl.to("#pn4m1", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 13.8);
+  tl.fromTo("#pn4h0", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 8.45);
+  tl.to("#pn4h0", { opacity: 0, y: -18, duration: 0.2, ease: "power2.in" }, 12.322);
+  tl.fromTo("#pn4h1", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 12.522);
+  tl.to("#pn4c0", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 8.35); tl.to("#pn4c0", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 13.8);
+  tl.fromTo("#g2", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 13.8);
+  tl.to("#g2", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 19.0);
+  tl.fromTo("#ht1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 13.802);
+  tl.fromTo("#ht2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 15.822);
+  tl.fromTo("#ht3", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 17.682);
+  tl.to("#k9_sc", { opacity: 1, duration: 0.3 }, 19.222);
+  tl.fromTo("#k9w0", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 19.322);
+  tl.fromTo("#k9w1", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 20.382);
+  tl.to("#k9, #k9_sc", { opacity: 0, duration: 0.22 }, 21.63);
+  tl.to("#k10_sc", { opacity: 1, duration: 0.3 }, 23.802);
+  tl.fromTo("#k10w0", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 23.902);
+  tl.fromTo("#k10w2", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 25.642);
+  tl.to("#k10, #k10_sc", { opacity: 0, duration: 0.22 }, 27.18);
+  tl.to("#k11_sc", { opacity: 1, duration: 0.3 }, 27.322);
+  tl.fromTo("#k11w0", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 27.422);
+  tl.fromTo("#k11w2", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 29.002);
+  tl.to("#k11, #k11_sc", { opacity: 0, duration: 0.22 }, 30.03);
+  tl.to("#k12_sc", { opacity: 1, duration: 0.3 }, 32.082);
+  tl.fromTo("#k12w0", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 32.182);
+  tl.fromTo("#k12w1", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 32.722);
+  tl.fromTo("#k12w3", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 38.542);
+  tl.to("#k12, #k12_sc", { opacity: 0, duration: 0.22 }, 39.88);
+  tl.fromTo("#pnkr", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 34.0);
+  tl.to("#pnkr", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 37.8);
+  tl.fromTo("#pnkrbx", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 34.1);
+  rise("#pnkrk", 34.05, 20);
+  tl.fromTo("#pnkrmi0", { scale: 1.0 }, { scale: 1.07, duration: 4.1, ease: "none" }, 34.0);
+  tl.to("#pnkrm0", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 34.0); tl.to("#pnkrm0", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 38.1);
+  tl.fromTo("#pnkrh0", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 34.1);
+  tl.to("#pnkrc0", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 34.0); tl.to("#pnkrc0", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 38.1);
+  tl.to("#p2_sc", { opacity: 1, duration: 0.3 }, 41.672);
+  tl.fromTo("#p2", { opacity: 0, scale: 1.45, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.28, ease: "expo.out" }, 41.672);
+  tl.fromTo("#p2", { x: -6 }, { x: 0, duration: 0.18, ease: "rough({ strength: 2, points: 6, template: none.out, taper: out, randomize: false })" }, 41.872);
+  tl.fromTo("#p2_l", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 41.832);
+  tl.to(["#p2", "#p2_sc"], { opacity: 0, duration: 0.22, ease: "power1.in" }, 44.38);
+  tl.fromTo("#q1", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 44.6);
+  tl.to("#q1", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 47.0);
+  tl.fromTo("#q1ph", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 44.65);
+  rise("#q1s", 44.75, 16); rise("#q1n", 44.85, 24);
+  tl.fromTo("#q1p0", { scale: 1.0 }, { scale: 1.06, duration: 2.7, ease: "none" }, 44.6);
+  tl.to("#q1q .w", { opacity: 1, duration: 0.22, stagger: 0.3, ease: "power1.out" }, 45.1);
+  tl.to("#q1wv i", { scaleY: (i) => 0.15 + 0.85 * Math.abs(Math.sin(i * 12.9898 + 78.233) * 43758.5453 % 1), duration: 0.16, ease: "sine.inOut", repeat: 11, yoyo: true, stagger: { each: 0.004, from: "center" } }, 45.1);
+  tl.fromTo("#q2", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 47.3);
+  tl.to("#q2", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 52.3);
+  tl.fromTo("#q2ph", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 47.35);
+  rise("#q2s", 47.45, 16); rise("#q2n", 47.55, 24);
+  tl.fromTo("#q2p0", { scale: 1.0 }, { scale: 1.06, duration: 5.3, ease: "none" }, 47.3);
+  tl.to("#q2q .w", { opacity: 1, duration: 0.22, stagger: 0.3, ease: "power1.out" }, 47.8);
+  tl.to("#q2wv i", { scaleY: (i) => 0.15 + 0.85 * Math.abs(Math.sin(i * 12.9898 + 78.233) * 43758.5453 % 1), duration: 0.16, ease: "sine.inOut", repeat: 28, yoyo: true, stagger: { each: 0.004, from: "center" } }, 47.8);
+  tl.to("#p3_sc", { opacity: 1, duration: 0.3 }, 52.692);
+  tl.fromTo("#p3", { opacity: 0, scale: 1.45, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.28, ease: "expo.out" }, 52.692);
+  tl.fromTo("#p3", { x: -6 }, { x: 0, duration: 0.18, ease: "rough({ strength: 2, points: 6, template: none.out, taper: out, randomize: false })" }, 52.892);
+  tl.fromTo("#p3_l", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 52.852);
+  tl.to(["#p3", "#p3_sc"], { opacity: 0, duration: 0.22, ease: "power1.in" }, 58.472);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["s2-spain"] = tl;
+  })();
+</script>
+</template>

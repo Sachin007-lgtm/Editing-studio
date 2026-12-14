@@ -1,0 +1,111 @@
+<template data-composition-id="s02-kuhlmann-upset" data-width="1920" data-height="1080">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0a0a0c;
+    }
+    .full-media {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .scrim-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 240px;
+      background: linear-gradient(to top, rgba(6, 6, 8, 0.82) 0%, rgba(6, 6, 8, 0.25) 58%, transparent 100%);
+      z-index: 18;
+      pointer-events: none;
+    }
+    .rise-caption {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      bottom: 84px;
+      text-align: center;
+      opacity: 0;
+      z-index: 22;
+      font-family: "Archivo Black", "Montserrat", sans-serif;
+      font-size: 54px;
+      letter-spacing: 0.04em;
+      color: #ffd400;
+      text-shadow: 0 4px 0 rgba(0, 0, 0, 0.96), 0 8px 24px rgba(0, 0, 0, 0.96);
+    }
+    .hero-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(8, 8, 10, 0.45);
+      opacity: 0;
+      z-index: 26;
+    }
+    .hero-speed {
+      font-family: "Archivo Black", "Montserrat", sans-serif;
+      font-size: 136px;
+      color: #ffd400;
+      letter-spacing: 0.03em;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.96);
+    }
+  </style>
+
+  <div id="root" data-composition-id="s02-kuhlmann-upset" data-width="1920" data-height="1080">
+    <!-- 0.00-6.00s: Bill Kuhlmann ("Wentzville(0.98) Missouri... 187(3.92)") -->
+    <video id="vid-kuhlmann-face" class="clip full-media" src="assets/clips/clip_kuhlmann_face.mp4" data-start="0" data-duration="6.00" muted playsinline preload="auto" style="z-index:2;"></video>
+    <div id="ovr-kuhl" class="clip" data-start="0" data-duration="6.00" style="position:absolute; inset:0; z-index:12;">
+      <div class="scrim-bottom" data-layout-ignore></div>
+      <div id="lbl-wentz" class="rise-caption">Wentzville, Missouri</div>
+      <div id="lbl-187" class="rise-caption">187 mph</div>
+    </div>
+
+    <!-- 6.00-9.60s: Winged Camaro ("in a Camaro(7.40) with a giant wing(8.64)") -->
+    <video id="vid-kuhlmann-camaro" class="clip full-media" src="assets/clips/clip_kuhlmann_camaro.mp4" data-start="6.00" data-duration="3.60" muted playsinline preload="auto" style="z-index:3;"></video>
+    <div id="ovr-camaro" class="clip" data-start="6.00" data-duration="3.60" style="position:absolute; inset:0; z-index:13;">
+      <div class="scrim-bottom" data-layout-ignore></div>
+      <div id="lbl-camaro" class="rise-caption">Camaro</div>
+    </div>
+
+    <!-- 9.60-14.20s: Trailer "202.24 MORE TO COME!" ("And he takes it... 202.24(11.70)") -->
+    <video id="vid-trailer-202" class="clip full-media" src="assets/clips/clip_kuhlmann_202_trailer.mp4" data-start="9.60" data-duration="4.60" muted playsinline preload="auto" style="z-index:5;"></video>
+
+    <!-- 14.20-17.34s: High-Speed Track Pan -->
+    <video id="vid-side-202" class="clip full-media" src="assets/clips/clip_prostock_side_pan.mp4" data-start="14.20" data-duration="3.14" muted playsinline preload="auto" style="z-index:6;"></video>
+    <div id="hero-202" class="clip hero-wrap" data-start="11.60" data-duration="5.74">
+      <div id="num-202" class="hero-speed">202.24 MPH</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // "Wentzville(0.98), Missouri(1.58)" rises right at 0.94s
+    tl.fromTo("#lbl-wentz", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.94);
+    tl.to("#lbl-wentz", { opacity: 0, y: -10, duration: 0.30, ease: "power2.inOut" }, 3.45);
+
+    // "187(3.92)" rises right at 3.88s
+    tl.fromTo("#lbl-187", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 3.88);
+    tl.to("#lbl-187", { opacity: 0, y: -10, duration: 0.30, ease: "power2.inOut" }, 5.65);
+
+    // "Camaro(7.40)" rises right at 7.35s
+    tl.fromTo("#lbl-camaro", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 7.35);
+    tl.to("#lbl-camaro", { opacity: 0, y: -10, duration: 0.30, ease: "power2.inOut" }, 9.25);
+
+    // "202.24(11.70)" rises right at 11.65s
+    tl.fromTo("#hero-202", { opacity: 0 }, { opacity: 1, duration: 0.32, ease: "power2.inOut" }, 11.62);
+    tl.fromTo("#num-202", { opacity: 0, y: 42 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 11.65);
+    tl.to("#hero-202", { opacity: 0, duration: 0.35, ease: "power2.inOut" }, 16.92);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s02-kuhlmann-upset"] = tl;
+  </script>
+</template>

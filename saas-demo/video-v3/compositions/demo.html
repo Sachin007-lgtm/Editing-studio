@@ -1,0 +1,266 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; background:#f7f6fa; font-family:'Inter',sans-serif; }
+    #dm-dots { position:absolute; inset:0; background-image:radial-gradient(rgba(67,43,56,0.10) 1.4px, transparent 1.6px); background-size:28px 28px; }
+    #dm-flood { position:absolute; inset:0; background:radial-gradient(120% 120% at 50% 40%, #432b38 0%, #2b1b24 75%); z-index:1; }
+    #dm-head { position:absolute; left:160px; top:34px; width:1600px; height:70px; z-index:3; }
+    .chapter { position:absolute; left:0; top:0; height:70px; display:flex; align-items:center; gap:18px; }
+    .chapter .num { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:30px; color:#fff; background:#432b38; border-radius:10px; padding:6px 12px; }
+    .chapter .ttl { font-weight:800; font-size:44px; letter-spacing:-0.02em; color:#2b1b24; }
+    .sub { position:absolute; right:0; top:0; height:70px; display:flex; align-items:center; justify-content:flex-end; gap:10px; font-weight:600; font-size:32px; color:#6b5a66; white-space:nowrap; }
+    #dm-win { position:absolute; left:160px; top:128px; width:1600px; height:900px; border-radius:18px; overflow:hidden; background:#fff; transform-origin:50% 45.33%;
+              box-shadow:0 0 0 1.5px #dfd9e6, 0 28px 70px rgba(43,27,36,0.22); z-index:2; }
+    #dm-settle { position:absolute; inset:0; transform-origin:50% 50%; }
+    #dm-cam { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; }
+    .rec { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+    #dm-logofill { position:absolute; inset:0; background:#8a5f78; z-index:6; }
+    .card { position:absolute; right:44px; bottom:44px; width:520px; height:210px; z-index:5; }
+    .card-in { position:absolute; inset:0; background:#fff; border-radius:18px; padding:26px 32px 26px 40px; opacity:0;
+               box-shadow:0 0 0 1.5px #e6e0ea, 0 24px 60px rgba(43,27,36,0.18); overflow:hidden; }
+    .card .bar { position:absolute; left:0; top:0; bottom:0; width:8px; background:#e08a1e; }
+    .card .lbl { font-size:28px; font-weight:600; color:#6b5a66; }
+    .card .val { font-size:50px; font-weight:800; color:#2b1b24; letter-spacing:-0.02em; margin-top:6px; white-space:nowrap; }
+    .card .cs { font-size:28px; font-weight:500; color:#6b5a66; margin-top:6px; white-space:nowrap; }
+    #dm-fuelcard .val { font-size:40px; }
+  </style>
+  <div id="root" data-composition-id="demo" data-width="1920" data-height="1080">
+    <div id="dm-dots"></div>
+    <div id="dm-head">
+    <div id="dm-ch-login" class="clip chapter" data-start="0.0" data-duration="4.2" data-track-index="2">
+      <span class="num">01</span><span class="ttl">Secure login</span>
+    </div>
+    <div id="dm-ch-dash" class="clip chapter" data-start="4.2" data-duration="10.7" data-track-index="2">
+      <span class="num">02</span><span class="ttl">Dashboard</span>
+    </div>
+    <div id="dm-ch-fleet" class="clip chapter" data-start="14.9" data-duration="8.3" data-track-index="2">
+      <span class="num">03</span><span class="ttl">Fleet</span>
+    </div>
+    <div id="dm-ch-vehicle" class="clip chapter" data-start="23.2" data-duration="11.3" data-track-index="2">
+      <span class="num">04</span><span class="ttl">Vehicle profile</span>
+    </div>
+    <div id="dm-ch-drivers" class="clip chapter" data-start="34.5" data-duration="11.8" data-track-index="2">
+      <span class="num">05</span><span class="ttl">Drivers</span>
+    </div>
+    <div id="dm-ch-driver" class="clip chapter" data-start="46.3" data-duration="5.5" data-track-index="2">
+      <span class="num">06</span><span class="ttl">Driver profile</span>
+    </div>
+    <div id="dm-ch-trips" class="clip chapter" data-start="51.8" data-duration="6.7" data-track-index="2">
+      <span class="num">07</span><span class="ttl">Trips</span>
+    </div>
+    <div id="dm-ch-history" class="clip chapter" data-start="58.5" data-duration="5.2" data-track-index="2">
+      <span class="num">08</span><span class="ttl">Trip history</span>
+    </div>
+    <div id="dm-ch-billing" class="clip chapter" data-start="63.7" data-duration="8.3" data-track-index="2">
+      <span class="num">09</span><span class="ttl">Billing</span>
+    </div>
+    <div id="dm-ch-maint" class="clip chapter" data-start="72.0" data-duration="3.6" data-track-index="2">
+      <span class="num">10</span><span class="ttl">Maintenance</span>
+    </div>
+    <div id="dm-ch-fuel" class="clip chapter" data-start="75.6" data-duration="4.3" data-track-index="2">
+      <span class="num">11</span><span class="ttl">Fuel & expenses</span>
+    </div>
+    <div id="dm-ch-access" class="clip chapter" data-start="79.9" data-duration="3.9" data-track-index="2">
+      <span class="num">12</span><span class="ttl">Access control</span>
+    </div>
+    <div id="dm-sub-00" class="clip sub" data-start="0.5" data-duration="3.6" data-track-index="3"><span class="w">One</span> <span class="w">secure</span> <span class="w">login</span></div>
+    <div id="dm-sub-01" class="clip sub" data-start="4.4" data-duration="2.2" data-track-index="3"><span class="w">What</span> <span class="w">matters</span> <span class="w">today</span></div>
+    <div id="dm-sub-02" class="clip sub" data-start="6.7" data-duration="3.8" data-track-index="3"><span class="w">Revenue</span> <span class="w">·</span> <span class="w">Trips</span> <span class="w">·</span> <span class="w">Vehicles</span> <span class="w">free</span> <span class="w">to</span> <span class="w">dispatch</span></div>
+    <div id="dm-sub-03" class="clip sub" data-start="10.6" data-duration="4.2" data-track-index="3"><span class="w">Every</span> <span class="w">active</span> <span class="w">trip,</span> <span class="w">with</span> <span class="w">a</span> <span class="w">live</span> <span class="w">ETA</span></div>
+    <div id="dm-sub-04" class="clip sub" data-start="15.1" data-duration="2.9" data-track-index="3"><span class="w">Every</span> <span class="w">vehicle</span> <span class="w">in</span> <span class="w">one</span> <span class="w">registry</span></div>
+    <div id="dm-sub-05" class="clip sub" data-start="18.1" data-duration="5.0" data-track-index="3"><span class="w">Plate</span> <span class="w">·</span> <span class="w">Type</span> <span class="w">·</span> <span class="w">Size</span> <span class="w">·</span> <span class="w">Trips</span> <span class="w">·</span> <span class="w">Distance</span></div>
+    <div id="dm-sub-06" class="clip sub" data-start="23.4" data-duration="2.5" data-track-index="3"><span class="w">Open</span> <span class="w">any</span> <span class="w">vehicle</span></div>
+    <div id="dm-sub-07" class="clip sub" data-start="26.0" data-duration="4.4" data-track-index="3"><span class="w">Missing</span> <span class="w">documents,</span> <span class="w">flagged</span> <span class="w">instantly</span></div>
+    <div id="dm-sub-08" class="clip sub" data-start="30.5" data-duration="3.9" data-track-index="3"><span class="w">Right</span> <span class="w">next</span> <span class="w">to</span> <span class="w">its</span> <span class="w">trip</span> <span class="w">history</span></div>
+    <div id="dm-sub-09" class="clip sub" data-start="34.8" data-duration="3.1" data-track-index="3"><span class="w">Licence</span> <span class="w">and</span> <span class="w">expiry</span> <span class="w">for</span> <span class="w">every</span> <span class="w">driver</span></div>
+    <div id="dm-sub-10" class="clip sub" data-start="38.0" data-duration="2.9" data-track-index="3"><span class="w">A</span> <span class="w">punctuality</span> <span class="w">score</span> <span class="w">for</span> <span class="w">each</span></div>
+    <div id="dm-sub-11" class="clip sub" data-start="41.0" data-duration="2.2" data-track-index="3"><span class="w">Expired</span> <span class="w">licences,</span> <span class="w">highlighted</span></div>
+    <div id="dm-sub-12" class="clip sub" data-start="43.3" data-duration="2.9" data-track-index="3"><span class="w">Every</span> <span class="w">driver</span> <span class="w">gets</span> <span class="w">an</span> <span class="w">app</span> <span class="w">login</span></div>
+    <div id="dm-sub-13" class="clip sub" data-start="46.5" data-duration="5.2" data-track-index="3"><span class="w">Licence</span> <span class="w">·</span> <span class="w">Documents</span> <span class="w">·</span> <span class="w">Past</span> <span class="w">trips</span></div>
+    <div id="dm-sub-14" class="clip sub" data-start="52.0" data-duration="3.7" data-track-index="3"><span class="w">Every</span> <span class="w">shipment,</span> <span class="w">live</span> <span class="w">on</span> <span class="w">the</span> <span class="w">map</span></div>
+    <div id="dm-sub-15" class="clip sub" data-start="55.8" data-duration="2.6" data-track-index="3"><span class="w">Pickup</span> <span class="w">to</span> <span class="w">destination</span></div>
+    <div id="dm-sub-16" class="clip sub" data-start="58.8" data-duration="4.8" data-track-index="3"><span class="w">Fares</span> <span class="w">and</span> <span class="w">billing</span> <span class="w">status,</span> <span class="w">side</span> <span class="w">by</span> <span class="w">side</span></div>
+    <div id="dm-sub-17" class="clip sub" data-start="63.9" data-duration="4.4" data-track-index="3"><span class="w">Paid</span> <span class="w">·</span> <span class="w">Partial</span> <span class="w">·</span> <span class="w">Unpaid</span></div>
+    <div id="dm-sub-18" class="clip sub" data-start="68.4" data-duration="3.5" data-track-index="3"><span class="w">Who</span> <span class="w">owes</span> <span class="w">you,</span> <span class="w">and</span> <span class="w">for</span> <span class="w">how</span> <span class="w">long</span></div>
+    <div id="dm-sub-19" class="clip sub" data-start="72.3" data-duration="3.2" data-track-index="3"><span class="w">Every</span> <span class="w">repair,</span> <span class="w">and</span> <span class="w">what</span> <span class="w">it</span> <span class="w">cost</span></div>
+    <div id="dm-sub-20" class="clip sub" data-start="75.9" data-duration="3.9" data-track-index="3"><span class="w">Anti-fraud</span> <span class="w">and</span> <span class="w">approval</span> <span class="w">checks</span></div>
+    <div id="dm-sub-21" class="clip sub" data-start="80.2" data-duration="3.3" data-track-index="3"><span class="w">Role-based</span> <span class="w">access:</span> <span class="w">who</span> <span class="w">sees</span> <span class="w">what</span></div>
+    </div>
+    <div id="dm-win">
+      <div id="dm-settle">
+      <div id="dm-cam">
+        <video id="dm-v-login" class="clip rec" src="assets/recordings/demo.mp4" muted playsinline
+          data-start="0.0" data-duration="4.2" data-media-start="6.5" data-playback-rate="2.2" data-track-index="1"></video>
+        <video id="dm-v-dash" class="clip rec" src="assets/recordings/demo.mp4" muted playsinline
+          data-start="4.2" data-duration="10.7" data-media-start="15.95" data-playback-rate="1.2" data-track-index="1"></video>
+        <video id="dm-v-fleet" class="clip rec" src="assets/recordings/demo.mp4" muted playsinline
+          data-start="14.9" data-duration="8.3" data-media-start="30.1" data-playback-rate="0.95" data-track-index="1"></video>
+        <video id="dm-v-vehicle" class="clip rec" src="assets/recordings/demo.mp4" muted playsinline
+          data-start="23.2" data-duration="11.3" data-media-start="38.0" data-playback-rate="1.07" data-track-index="1"></video>
+        <video id="dm-v-drivers" class="clip rec" src="assets/recordings/demo.mp4" muted playsinline
+          data-start="34.5" data-duration="11.8" data-media-start="50.2" data-playback-rate="0.83" data-track-index="1"></video>
+        <video id="dm-v-driver" class="clip rec" src="assets/recordings/demo.mp4" muted playsinline
+          data-start="46.3" data-duration="5.5" data-media-start="62.4" data-playback-rate="1.44" data-track-index="1"></video>
+        <video id="dm-v-trips" class="clip rec" src="assets/recordings/demo.mp4" muted playsinline
+          data-start="51.8" data-duration="6.7" data-media-start="70.4" data-playback-rate="1.48" data-track-index="1"></video>
+        <video id="dm-v-history" class="clip rec" src="assets/recordings/demo.mp4" muted playsinline
+          data-start="58.5" data-duration="5.2" data-media-start="80.4" data-playback-rate="1.44" data-track-index="1"></video>
+        <video id="dm-v-billing" class="clip rec" src="assets/recordings/demo.mp4" muted playsinline
+          data-start="63.7" data-duration="8.3" data-media-start="88.0" data-playback-rate="0.9" data-track-index="1"></video>
+        <video id="dm-v-maint" class="clip rec" src="assets/recordings/demo.mp4" muted playsinline
+          data-start="72.0" data-duration="3.6" data-media-start="95.6" data-playback-rate="1.75" data-track-index="1"></video>
+        <video id="dm-v-fuel" class="clip rec" src="assets/recordings/demo.mp4" muted playsinline
+          data-start="75.6" data-duration="4.3" data-media-start="102.2" data-playback-rate="1.58" data-track-index="1"></video>
+        <video id="dm-v-access" class="clip rec" src="assets/recordings/demo.mp4" muted playsinline
+          data-start="79.9" data-duration="3.9" data-media-start="110.2" data-playback-rate="1.24" data-track-index="1"></video>
+      </div>
+      </div>
+      <div id="dm-fleetcard" class="clip card" data-start="15.6" data-duration="2.35" data-track-index="4">
+        <div class="card-in"><div class="bar"></div><div class="lbl">Total fleet</div><div class="val">7 vehicles</div><div class="cs">206,100 km covered</div></div>
+      </div>
+      <div id="dm-billcard" class="clip card" data-start="68.6" data-duration="3.3" data-track-index="4">
+        <div class="card-in"><div class="bar"></div><div class="lbl">Total outstanding</div><div class="val">₹56,40,990</div><div class="cs">across 3 customers</div></div>
+      </div>
+      <div id="dm-fuelcard" class="clip card" data-start="77.0" data-duration="2.8" data-track-index="4">
+        <div class="card-in"><div class="bar"></div><div class="lbl">Every expense claim</div><div class="val">Checked before it's paid</div><div class="cs">Approved · Under review · Rejected</div></div>
+      </div>
+      <div id="dm-logofill"></div>
+    </div>
+    <div id="dm-flood"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#dm-cam", {x:0.0, y:0.0, scale:0.83333}, 0);
+    tl.set("#dm-settle", {scale:1}, 0);
+    tl.fromTo("#dm-ch-login .num", {opacity:0, y:14}, {opacity:1, y:0, duration:0.35, ease:"expo.out"}, 0.02);
+    tl.fromTo("#dm-ch-login .ttl", {opacity:0, filter:"blur(8px)"}, {opacity:1, filter:"blur(0px)", duration:0.2, ease:"power4.out"}, 0.06);
+    tl.fromTo("#dm-ch-dash .num", {opacity:0, y:14}, {opacity:1, y:0, duration:0.35, ease:"expo.out"}, 4.22);
+    tl.fromTo("#dm-ch-dash .ttl", {opacity:0, filter:"blur(8px)"}, {opacity:1, filter:"blur(0px)", duration:0.2, ease:"power4.out"}, 4.26);
+    tl.fromTo("#dm-settle", {scale:1.035}, {scale:1, duration:0.4, ease:"expo.out", immediateRender:false}, 4.2);
+    tl.fromTo("#dm-ch-fleet .num", {opacity:0, y:14}, {opacity:1, y:0, duration:0.35, ease:"expo.out"}, 14.92);
+    tl.fromTo("#dm-ch-fleet .ttl", {opacity:0, filter:"blur(8px)"}, {opacity:1, filter:"blur(0px)", duration:0.2, ease:"power4.out"}, 14.96);
+    tl.fromTo("#dm-settle", {scale:1.035}, {scale:1, duration:0.4, ease:"expo.out", immediateRender:false}, 14.9);
+    tl.fromTo("#dm-ch-vehicle .num", {opacity:0, y:14}, {opacity:1, y:0, duration:0.35, ease:"expo.out"}, 23.22);
+    tl.fromTo("#dm-ch-vehicle .ttl", {opacity:0, filter:"blur(8px)"}, {opacity:1, filter:"blur(0px)", duration:0.2, ease:"power4.out"}, 23.26);
+    tl.fromTo("#dm-settle", {scale:1.035}, {scale:1, duration:0.4, ease:"expo.out", immediateRender:false}, 23.2);
+    tl.fromTo("#dm-ch-drivers .num", {opacity:0, y:14}, {opacity:1, y:0, duration:0.35, ease:"expo.out"}, 34.52);
+    tl.fromTo("#dm-ch-drivers .ttl", {opacity:0, filter:"blur(8px)"}, {opacity:1, filter:"blur(0px)", duration:0.2, ease:"power4.out"}, 34.56);
+    tl.fromTo("#dm-settle", {scale:1.035}, {scale:1, duration:0.4, ease:"expo.out", immediateRender:false}, 34.5);
+    tl.fromTo("#dm-ch-driver .num", {opacity:0, y:14}, {opacity:1, y:0, duration:0.35, ease:"expo.out"}, 46.32);
+    tl.fromTo("#dm-ch-driver .ttl", {opacity:0, filter:"blur(8px)"}, {opacity:1, filter:"blur(0px)", duration:0.2, ease:"power4.out"}, 46.36);
+    tl.fromTo("#dm-settle", {scale:1.035}, {scale:1, duration:0.4, ease:"expo.out", immediateRender:false}, 46.3);
+    tl.fromTo("#dm-ch-trips .num", {opacity:0, y:14}, {opacity:1, y:0, duration:0.35, ease:"expo.out"}, 51.82);
+    tl.fromTo("#dm-ch-trips .ttl", {opacity:0, filter:"blur(8px)"}, {opacity:1, filter:"blur(0px)", duration:0.2, ease:"power4.out"}, 51.86);
+    tl.fromTo("#dm-settle", {scale:1.035}, {scale:1, duration:0.4, ease:"expo.out", immediateRender:false}, 51.8);
+    tl.fromTo("#dm-ch-history .num", {opacity:0, y:14}, {opacity:1, y:0, duration:0.35, ease:"expo.out"}, 58.52);
+    tl.fromTo("#dm-ch-history .ttl", {opacity:0, filter:"blur(8px)"}, {opacity:1, filter:"blur(0px)", duration:0.2, ease:"power4.out"}, 58.56);
+    tl.fromTo("#dm-settle", {scale:1.035}, {scale:1, duration:0.4, ease:"expo.out", immediateRender:false}, 58.5);
+    tl.fromTo("#dm-ch-billing .num", {opacity:0, y:14}, {opacity:1, y:0, duration:0.35, ease:"expo.out"}, 63.72);
+    tl.fromTo("#dm-ch-billing .ttl", {opacity:0, filter:"blur(8px)"}, {opacity:1, filter:"blur(0px)", duration:0.2, ease:"power4.out"}, 63.76);
+    tl.fromTo("#dm-settle", {scale:1.035}, {scale:1, duration:0.4, ease:"expo.out", immediateRender:false}, 63.7);
+    tl.fromTo("#dm-ch-maint .num", {opacity:0, y:14}, {opacity:1, y:0, duration:0.35, ease:"expo.out"}, 72.02);
+    tl.fromTo("#dm-ch-maint .ttl", {opacity:0, filter:"blur(8px)"}, {opacity:1, filter:"blur(0px)", duration:0.2, ease:"power4.out"}, 72.06);
+    tl.fromTo("#dm-settle", {scale:1.035}, {scale:1, duration:0.4, ease:"expo.out", immediateRender:false}, 72.0);
+    tl.fromTo("#dm-ch-fuel .num", {opacity:0, y:14}, {opacity:1, y:0, duration:0.35, ease:"expo.out"}, 75.62);
+    tl.fromTo("#dm-ch-fuel .ttl", {opacity:0, filter:"blur(8px)"}, {opacity:1, filter:"blur(0px)", duration:0.2, ease:"power4.out"}, 75.66);
+    tl.fromTo("#dm-settle", {scale:1.035}, {scale:1, duration:0.4, ease:"expo.out", immediateRender:false}, 75.6);
+    tl.fromTo("#dm-ch-access .num", {opacity:0, y:14}, {opacity:1, y:0, duration:0.35, ease:"expo.out"}, 79.92);
+    tl.fromTo("#dm-ch-access .ttl", {opacity:0, filter:"blur(8px)"}, {opacity:1, filter:"blur(0px)", duration:0.2, ease:"power4.out"}, 79.96);
+    tl.fromTo("#dm-settle", {scale:1.035}, {scale:1, duration:0.4, ease:"expo.out", immediateRender:false}, 79.9);
+    tl.fromTo("#dm-sub-00 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 0.52);
+    tl.to("#dm-sub-00 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 3.9);
+    tl.fromTo("#dm-sub-01 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 4.42);
+    tl.to("#dm-sub-01 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 6.4);
+    tl.fromTo("#dm-sub-02 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 6.72);
+    tl.to("#dm-sub-02 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 10.3);
+    tl.fromTo("#dm-sub-03 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 10.62);
+    tl.to("#dm-sub-03 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 14.6);
+    tl.fromTo("#dm-sub-04 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 15.12);
+    tl.to("#dm-sub-04 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 17.8);
+    tl.fromTo("#dm-sub-05 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 18.12);
+    tl.to("#dm-sub-05 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 22.9);
+    tl.fromTo("#dm-sub-06 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 23.42);
+    tl.to("#dm-sub-06 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 25.7);
+    tl.fromTo("#dm-sub-07 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 26.02);
+    tl.to("#dm-sub-07 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 30.2);
+    tl.fromTo("#dm-sub-08 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 30.52);
+    tl.to("#dm-sub-08 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 34.2);
+    tl.fromTo("#dm-sub-09 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 34.82);
+    tl.to("#dm-sub-09 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 37.7);
+    tl.fromTo("#dm-sub-10 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 38.02);
+    tl.to("#dm-sub-10 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 40.7);
+    tl.fromTo("#dm-sub-11 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 41.02);
+    tl.to("#dm-sub-11 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 43.0);
+    tl.fromTo("#dm-sub-12 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 43.32);
+    tl.to("#dm-sub-12 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 46.0);
+    tl.fromTo("#dm-sub-13 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 46.52);
+    tl.to("#dm-sub-13 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 51.5);
+    tl.fromTo("#dm-sub-14 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 52.02);
+    tl.to("#dm-sub-14 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 55.5);
+    tl.fromTo("#dm-sub-15 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 55.82);
+    tl.to("#dm-sub-15 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 58.2);
+    tl.fromTo("#dm-sub-16 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 58.82);
+    tl.to("#dm-sub-16 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 63.4);
+    tl.fromTo("#dm-sub-17 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 63.92);
+    tl.to("#dm-sub-17 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 68.1);
+    tl.fromTo("#dm-sub-18 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 68.42);
+    tl.to("#dm-sub-18 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 71.7);
+    tl.fromTo("#dm-sub-19 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 72.32);
+    tl.to("#dm-sub-19 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 75.3);
+    tl.fromTo("#dm-sub-20 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 75.92);
+    tl.to("#dm-sub-20 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 79.6);
+    tl.fromTo("#dm-sub-21 .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.06, ease:"power2.out"}, 80.22);
+    tl.to("#dm-sub-21 .w", {opacity:0, filter:"blur(5px)", duration:0.16, ease:"power2.in"}, 83.3);
+    tl.fromTo("#dm-fleetcard .card-in", {opacity:0, y:30}, {opacity:1, y:0, duration:0.55, ease:"expo.out"}, 15.62);
+    tl.fromTo("#dm-fleetcard .val", {opacity:0, filter:"blur(8px)"}, {opacity:1, filter:"blur(0px)", duration:0.2, ease:"power4.out"}, 15.82);
+    tl.to("#dm-fleetcard .card-in", {opacity:0, y:16, duration:0.22, ease:"power3.in"}, 17.69);
+    tl.fromTo("#dm-billcard .card-in", {opacity:0, y:30}, {opacity:1, y:0, duration:0.55, ease:"expo.out"}, 68.62);
+    tl.fromTo("#dm-billcard .val", {opacity:0, filter:"blur(8px)"}, {opacity:1, filter:"blur(0px)", duration:0.2, ease:"power4.out"}, 68.82);
+    tl.to("#dm-billcard .card-in", {opacity:0, y:16, duration:0.22, ease:"power3.in"}, 71.64);
+    tl.fromTo("#dm-fuelcard .card-in", {opacity:0, y:30}, {opacity:1, y:0, duration:0.55, ease:"expo.out"}, 77.02);
+    tl.fromTo("#dm-fuelcard .val", {opacity:0, filter:"blur(8px)"}, {opacity:1, filter:"blur(0px)", duration:0.2, ease:"power4.out"}, 77.22);
+    tl.to("#dm-fuelcard .card-in", {opacity:0, y:16, duration:0.22, ease:"power3.in"}, 79.54);
+    tl.to("#dm-cam", {x:-879.17, y:-66.67, scale:1.29167, duration:0.6, ease:"power2.inOut"}, 0.9);
+    tl.to("#dm-cam", {x:0.0, y:0.0, scale:0.83333, duration:0.45, ease:"power2.inOut"}, 3.6);
+    tl.to("#dm-cam", {x:-569.17, y:0.0, scale:1.29167, duration:0.6, ease:"power2.inOut"}, 6.5);
+    tl.to("#dm-cam", {x:0.0, y:0.0, scale:0.83333, duration:0.5, ease:"power2.inOut"}, 9.0);
+    tl.to("#dm-cam", {x:-1280.0, y:-360.0, scale:1.5, duration:0.6, ease:"power2.inOut"}, 11.6);
+    tl.to("#dm-cam", {x:0.0, y:0.0, scale:0.83333, duration:0.45, ease:"power2.inOut"}, 14.4);
+    tl.to("#dm-cam", {x:-325.0, y:-50.0, scale:1.25, duration:0.6, ease:"power2.inOut"}, 18.1);
+    tl.to("#dm-cam", {x:-800.0, y:-75.0, scale:1.25, duration:0.7, ease:"power2.inOut"}, 20.5);
+    tl.to("#dm-cam", {x:0.0, y:0.0, scale:0.83333, duration:0.45, ease:"power2.inOut"}, 22.6);
+    tl.to("#dm-cam", {x:-626.67, y:-430.0, scale:1.33333, duration:0.6, ease:"power2.inOut"}, 26.0);
+    tl.to("#dm-cam", {x:-626.67, y:-540.0, scale:1.33333, duration:0.6, ease:"power2.inOut"}, 30.5);
+    tl.to("#dm-cam", {x:0.0, y:0.0, scale:0.83333, duration:0.45, ease:"power2.inOut"}, 33.9);
+    tl.to("#dm-cam", {x:0.0, y:-300.0, scale:1.25, duration:0.6, ease:"power2.inOut"}, 35.2);
+    tl.to("#dm-cam", {x:-700.0, y:-300.0, scale:1.25, duration:0.6, ease:"power2.inOut"}, 38.0);
+    tl.to("#dm-cam", {x:-403.33, y:-680.5, scale:1.58333, duration:0.5, ease:"power2.inOut"}, 41.0);
+    tl.to("#dm-cam", {x:-960.0, y:-350.0, scale:1.33333, duration:0.6, ease:"power2.inOut"}, 43.3);
+    tl.to("#dm-cam", {x:0.0, y:0.0, scale:0.83333, duration:0.45, ease:"power2.inOut"}, 45.7);
+    tl.to("#dm-cam", {x:-626.67, y:0.0, scale:1.33333, duration:0.6, ease:"power2.inOut"}, 47.9);
+    tl.to("#dm-cam", {x:-306.67, y:-540.0, scale:1.33333, duration:0.6, ease:"power2.inOut"}, 49.6);
+    tl.to("#dm-cam", {x:0.0, y:0.0, scale:0.83333, duration:0.45, ease:"power2.inOut"}, 51.2);
+    tl.to("#dm-cam", {x:0.0, y:-116.67, scale:1.41667, duration:0.6, ease:"power2.inOut"}, 52.5);
+    tl.to("#dm-cam", {x:0.0, y:0.0, scale:0.83333, duration:0.45, ease:"power2.inOut"}, 55.2);
+    tl.to("#dm-cam", {x:-960.0, y:-56.67, scale:1.33333, duration:0.6, ease:"power2.inOut"}, 56.1);
+    tl.to("#dm-cam", {x:0.0, y:0.0, scale:0.83333, duration:0.45, ease:"power2.inOut"}, 57.9);
+    tl.to("#dm-cam", {x:-960.0, y:-296.67, scale:1.33333, duration:0.6, ease:"power2.inOut"}, 60.4);
+    tl.to("#dm-cam", {x:0.0, y:0.0, scale:0.83333, duration:0.45, ease:"power2.inOut"}, 63.1);
+    tl.to("#dm-cam", {x:-960.0, y:-110.0, scale:1.33333, duration:0.6, ease:"power2.inOut"}, 64.4);
+    tl.to("#dm-cam", {x:0.0, y:0.0, scale:0.83333, duration:0.5, ease:"power2.inOut"}, 68.0);
+    tl.to("#dm-cam", {x:-450.0, y:0.0, scale:1.25, duration:0.6, ease:"power2.inOut"}, 72.6);
+    tl.to("#dm-cam", {x:0.0, y:0.0, scale:0.83333, duration:0.45, ease:"power2.inOut"}, 75.0);
+    tl.to("#dm-cam", {x:-1120.0, y:-31.67, scale:1.41667, duration:0.6, ease:"power2.inOut"}, 76.4);
+    tl.to("#dm-cam", {x:0.0, y:0.0, scale:0.83333, duration:0.45, ease:"power2.inOut"}, 79.3);
+    tl.to("#dm-cam", {x:-762.5, y:0.0, scale:1.25, duration:0.6, ease:"power2.inOut"}, 80.6);
+    tl.to("#dm-cam", {x:0.0, y:0.0, scale:0.83333, duration:0.45, ease:"power2.inOut"}, 82.7);
+    tl.fromTo("#dm-flood", {opacity:1}, {opacity:0, duration:0.45, ease:"power2.inOut"}, 0.15);
+    tl.fromTo("#dm-win", {scaleX:0.1250, scaleY:0.2144, borderTopLeftRadius:"352px 205px", borderTopRightRadius:"352px 205px", borderBottomLeftRadius:"352px 205px", borderBottomRightRadius:"352px 205px"}, {scaleX:1, scaleY:1, borderTopLeftRadius:"18px 18px", borderTopRightRadius:"18px 18px", borderBottomLeftRadius:"18px 18px", borderBottomRightRadius:"18px 18px", duration:0.7, ease:"power3.inOut"}, 0);
+    tl.fromTo("#dm-logofill", {opacity:1}, {opacity:0, duration:0.3, ease:"power2.out"}, 0.3);
+    tl.fromTo("#dm-head", {opacity:0}, {opacity:1, duration:0.3, ease:"power2.out"}, 0.45);
+    tl.to("#dm-head", {opacity:0, duration:0.2, ease:"power2.in"}, 83.2);
+    tl.to("#dm-logofill", {opacity:1, duration:0.3, ease:"power2.in"}, 83.35);
+    tl.to("#dm-win", {scaleX:0.1250, scaleY:0.2144, borderTopLeftRadius:"352px 205px", borderTopRightRadius:"352px 205px", borderBottomLeftRadius:"352px 205px", borderBottomRightRadius:"352px 205px", duration:0.55, ease:"power3.inOut"}, 83.2);
+    tl.to("#dm-flood", {opacity:1, duration:0.4, ease:"power2.inOut"}, 83.35);
+    window.__timelines["demo"] = tl;
+  </script>
+</template>

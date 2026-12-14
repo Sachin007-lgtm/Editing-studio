@@ -1,0 +1,72 @@
+<template data-composition-id="s03-weight" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#00A19B; } .dim { color:rgba(236,228,204,.6); }
+.ov { position:absolute; inset:0; pointer-events:none; }
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:0; height:520px; background:linear-gradient(to top, rgba(10,10,8,.85), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:1000px; background:linear-gradient(to right, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:980px; background:linear-gradient(to left, rgba(10,10,8,.9), rgba(10,10,8,0)); }
+.box { position:absolute; background:rgba(10,10,8,.86); border-left:6px solid #FCCE20; padding:22px 30px 24px; opacity:0; }
+.pill { display:inline-block; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:8px 14px; }
+
+.tag { position:absolute; left:96px; top:190px; display:flex; opacity:0; }
+.tag div { font-family:"Barlow Condensed"; font-weight:600; font-size:24px; letter-spacing:.24em; padding:10px 18px; }
+.qcard { position:absolute; inset:0; background:#0A0A08; }
+.qphoto { position:absolute; left:960px; top:138px; width:960px; height:804px; overflow:hidden; }
+.qphoto img { position:absolute; left:-470px; top:-20px; width:1640px; height:922px; object-fit:cover; }
+</style>
+<div id="root" data-composition-id="s03-weight" data-width="1920" data-height="1080" data-duration="13.7">
+
+<video id="v-c10" class="clip full" src="assets/clips/c10_austria_crash.mp4" data-start="0" data-duration="4.8" muted playsinline preload="auto" style="z-index:1;"></video>
+<video id="v-c11" class="clip full" src="assets/clips/c11_hamilton_merc.mp4" data-start="4.8" data-duration="2.2" muted playsinline preload="auto" style="z-index:2;"></video>
+<video id="v-c12" class="clip full" src="assets/clips/c12_kimi_onboard25.mp4" data-start="7.0" data-duration="3.4" muted playsinline preload="auto" style="z-index:3;"></video>
+<div id="qcard" class="clip qcard" data-start="10.40" data-duration="3.30" style="z-index:5;">
+  <div class="qphoto"><img id="q-img" src="assets/images/kimi-portrait.jpg" alt="Kimi Antonelli, 2025" />
+    <div style="position:absolute; left:0; top:0; bottom:0; width:420px; background:linear-gradient(to right, #0A0A08, rgba(10,10,8,0));"></div></div>
+  <div style="position:absolute; left:120px; top:330px; width:860px;">
+    <div id="q-rule" style="width:120px; height:2px; background:#FCCE20; margin-bottom:40px; transform-origin:left;"></div>
+    <div id="q-txt" class="quote" style="font-size:74px; line-height:1.12; opacity:0;">“It felt like everything was just <span id="q-hi" style="color:#ECE4CC;">falling apart.</span>”</div>
+    <div id="q-by" class="lab" style="font-size:22px; margin-top:40px; opacity:0;">— Kimi Antonelli <span style="color:rgba(236,228,204,.5)">· on 2025</span></div>
+  </div>
+</div>
+<div class="ov" style="z-index:10;"><div class="scrim"></div>
+  <div id="tg-yr" class="tag"><div style="background:#FCCE20; color:#0A0A08;">ONE YEAR EARLIER</div><div style="background:rgba(10,10,8,.85);">2025 · ROOKIE SEASON</div></div>
+  <div id="st-ham" class="strap"><div class="bar"></div><div><div class="t1">LEWIS HAMILTON</div><div class="t2">7× world champion</div></div></div>
+</div>
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  const wipe = (sel, at, d = 0.5) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.inOut", transformOrigin: "left center" }, at);
+
+  rise("#tg-yr", 0.26, 24, 0.36); out("#tg-yr", 4.55);
+  rise("#st-ham", 4.86); out("#st-ham", 6.85);
+  tl.fromTo("#q-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 10.42);
+  tl.fromTo("#q-img", { scale: 1.0 }, { scale: 1.05, duration: 3.3, ease: "sine.inOut" }, 10.40);
+  rise("#q-txt", 10.48, 30, 0.5);   // "it felt" 35.52
+  tl.to("#q-hi", { color: "#FCCE20", duration: 0.3, ease: "power2.out" }, 11.98); // "falling" 37.02
+  rise("#q-by", 10.90, 16, 0.4);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["s03-weight"] = tl;
+  })();
+</script>
+</template>

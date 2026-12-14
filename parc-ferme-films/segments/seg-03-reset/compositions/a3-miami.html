@@ -1,0 +1,88 @@
+<template data-composition-id="a3-miami" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#00A19B; } .dim { color:rgba(236,228,204,.6); }
+.ov { position:absolute; inset:0; pointer-events:none; }
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:0; height:520px; background:linear-gradient(to top, rgba(10,10,8,.85), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:1000px; background:linear-gradient(to right, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:980px; background:linear-gradient(to left, rgba(10,10,8,.9), rgba(10,10,8,0)); }
+.box { position:absolute; background:rgba(10,10,8,.86); border-left:6px solid #FCCE20; padding:22px 30px 24px; opacity:0; }
+.pill { display:inline-block; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:8px 14px; }
+
+.big { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:150px; line-height:.9; color:#ECE4CC; opacity:0; }
+.mid { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:110px; line-height:.92; color:#ECE4CC; opacity:0; }
+.box .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.26em; color:#FCCE20; text-transform:uppercase; }
+.box .v { font-family:"Bebas Neue"; font-size:84px; line-height:.95; color:#ECE4CC; margin-top:6px; }
+.box .s { font-family:"Barlow"; font-weight:500; font-size:28px; color:rgba(236,228,204,.85); margin-top:8px; max-width:720px; }
+.qwrap { position:absolute; inset:0; background:#0A0A08; }
+.qph { position:absolute; left:120px; top:170px; width:620px; height:740px; overflow:hidden; border:1px solid rgba(236,228,204,.3); }
+.qph img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.qtx { position:absolute; left:830px; top:300px; width:900px; }
+.qtx .who { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#00A19B; text-transform:uppercase; margin-bottom:26px; }
+.qtx .q { font-family:"EB Garamond", serif; font-style:italic; font-size:66px; line-height:1.18; color:#ECE4CC; }
+.qtx .q .w { opacity:0; }
+.gridbg { position:absolute; inset:0; background:#0A0A08; background-image:linear-gradient(rgba(252,206,32,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(252,206,32,.05) 1px, transparent 1px); background-size:60px 60px; }
+.htitle { position:absolute; left:120px; top:150px; }
+.htitle .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#FCCE20; }
+.htitle .t { font-family:"Bebas Neue"; font-size:100px; color:#ECE4CC; line-height:.95; margin-top:6px; }
+
+.row { position:absolute; left:640px; display:flex; align-items:center; gap:26px; opacity:0; }
+.row .tag { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.22em; padding:8px 16px; color:#0A0A08; }
+.row .tx { font-family:"Bebas Neue"; font-size:64px; color:#ECE4CC; line-height:1; }
+.sq { width:150px; height:150px; display:flex; align-items:center; justify-content:center; font-family:"Bebas Neue"; font-size:84px; }
+.cap { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.24em; text-transform:uppercase; }
+.chk { display:flex; align-items:center; gap:22px; font-family:"Bebas Neue"; font-size:74px; color:#ECE4CC; opacity:0; line-height:1.05; }
+.chk i { font-style:normal; width:54px; height:54px; border:3px solid #FCCE20; display:flex; align-items:center; justify-content:center; font-size:48px; color:#0A0A08; background:#FCCE20; }
+</style>
+<div id="root" data-composition-id="a3-miami" data-width="1920" data-height="1080" data-duration="14.4">
+<video id="c27_mia_onb" class="clip full" src="assets/clips/c27_mia_onb.mp4" data-start="0.0" data-duration="4.7" muted playsinline preload="auto" style="z-index:1;"></video><video id="c28_mia_fist" class="clip full" src="assets/clips/c28_mia_fist.mp4" data-start="4.7" data-duration="2.2" muted playsinline preload="auto" style="z-index:1;"></video><video id="c29_mia_car" class="clip full" src="assets/clips/c29_mia_car.mp4" data-start="6.9" data-duration="3.3" muted playsinline preload="auto" style="z-index:1;"></video><div class="gridbg" id="pwc" style="opacity:0; z-index:8;"><div id="pwc_i" style="position:absolute; inset:0; transform-origin:30% 50%;">
+  <div class="htitle"><div class="k">A FIRST IN FORMULA 1</div><div class="t">FIRST THREE POLES. <span class="gold">THREE WINS.</span></div></div>
+  <div style="position:absolute; left:200px; top:380px; display:flex; gap:110px;"><div id="pw0" style="display:flex; flex-direction:column; gap:16px; align-items:center; opacity:0;"><div class="cap" style="color:#ECE4CC;">CHINA</div><div class="sq" style="background:rgba(236,228,204,.12); border:2px solid rgba(236,228,204,.5); color:#ECE4CC; font-size:56px;">POLE</div><div class="bebas gold" style="font-size:60px;">↓</div><div class="sq" style="background:#FCCE20; color:#0A0A08; font-size:64px;">WIN</div></div><div id="pw1" style="display:flex; flex-direction:column; gap:16px; align-items:center; opacity:0;"><div class="cap" style="color:#ECE4CC;">JAPAN</div><div class="sq" style="background:rgba(236,228,204,.12); border:2px solid rgba(236,228,204,.5); color:#ECE4CC; font-size:56px;">POLE</div><div class="bebas gold" style="font-size:60px;">↓</div><div class="sq" style="background:#FCCE20; color:#0A0A08; font-size:64px;">WIN</div></div><div id="pw2" style="display:flex; flex-direction:column; gap:16px; align-items:center; opacity:0;"><div class="cap" style="color:#ECE4CC;">MIAMI</div><div class="sq" style="background:rgba(236,228,204,.12); border:2px solid rgba(236,228,204,.5); color:#ECE4CC; font-size:56px;">POLE</div><div class="bebas gold" style="font-size:60px;">↓</div><div class="sq" style="background:#FCCE20; color:#0A0A08; font-size:64px;">WIN</div></div></div></div></div>
+<div class="ov" style="z-index:6;"><div class="scrim"></div>
+  <div id="i1" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Miami · sprint</div><div class="v">PENALTY: DOWN TO P6</div><div class="s">Track limits</div></div>
+  <div id="i2" class="mid">THE NEXT DAY,<br/><span class="gold">HE RESPONDS.</span></div>
+  <div id="i3" class="big">POLE.</div>
+  <div id="i4" class="big gold">WIN.</div>
+  <div id="i5" class="box" style="left:96px; bottom:200px; border-left-color:#00A19B;"><div class="k" style="color:#00A19B;">Russell</div><div class="v">P4</div></div>
+</div>
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  const wipe = (sel, at, d = 0.5) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.inOut", transformOrigin: "left center" }, at);
+  rise("#i1", 1.0, 30);
+  out("#i1", 4.46, 0.12);
+  rise("#i2", 4.7, 30);
+  out("#i2", 6.66, 0.12);
+  rise("#i3", 6.9, 30);
+  out("#i3", 7.41, 0.12);
+  rise("#i4", 7.6, 30);
+  out("#i4", 8.21, 0.12);
+  rise("#i5", 8.4, 30);
+  out("#i5", 10.06, 0.12);
+  tl.to("#pwc", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 10.2); tl.to("#pwc", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 14.4); tl.fromTo("#pwc_i", { scale: 1 }, { scale: 1.035, duration: 4.2, ease: "none" }, 10.2);
+  tl.to(["#pw0", "#pw1", "#pw2"], { opacity: 1, duration: 0.3, stagger: 0.35 }, 10.5);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["a3-miami"] = tl;
+  })();
+</script>
+</template>

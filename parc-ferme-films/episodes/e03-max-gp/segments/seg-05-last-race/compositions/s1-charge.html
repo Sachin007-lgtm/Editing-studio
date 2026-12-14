@@ -1,0 +1,165 @@
+<template data-composition-id="s1-charge" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#00A19B; } .dim { color:rgba(236,228,204,.6); }
+.ov { position:absolute; inset:0; pointer-events:none; }
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:0; height:520px; background:linear-gradient(to top, rgba(10,10,8,.85), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:1000px; background:linear-gradient(to right, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:980px; background:linear-gradient(to left, rgba(10,10,8,.9), rgba(10,10,8,0)); }
+.box { position:absolute; background:rgba(10,10,8,.86); border-left:6px solid #FCCE20; padding:22px 30px 24px; opacity:0; }
+.pill { display:inline-block; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:8px 14px; }
+
+.big { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:150px; line-height:.9; color:#ECE4CC; opacity:0; }
+.mid { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:110px; line-height:.92; color:#ECE4CC; opacity:0; }
+.box .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.26em; color:#FCCE20; text-transform:uppercase; }
+.box .v { font-family:"Bebas Neue"; font-size:84px; line-height:.95; color:#ECE4CC; margin-top:6px; }
+.box .s { font-family:"Barlow"; font-weight:500; font-size:28px; color:rgba(236,228,204,.85); margin-top:8px; max-width:720px; }
+.qwrap { position:absolute; inset:0; background:#0A0A08; }
+.qph { position:absolute; left:120px; top:170px; width:620px; height:740px; overflow:hidden; border:1px solid rgba(236,228,204,.3); }
+.qph img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.qtx { position:absolute; left:830px; top:300px; width:900px; }
+.qtx .who { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#00A19B; text-transform:uppercase; margin-bottom:26px; }
+.qtx .q { font-family:"EB Garamond", serif; font-style:italic; font-size:66px; line-height:1.18; color:#ECE4CC; }
+.qtx .q .w { opacity:0; }
+.gridbg { position:absolute; inset:0; background:#0A0A08; background-image:linear-gradient(rgba(252,206,32,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(252,206,32,.05) 1px, transparent 1px); background-size:60px 60px; }
+.htitle { position:absolute; left:120px; top:150px; }
+.htitle .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#FCCE20; }
+.htitle .t { font-family:"Bebas Neue"; font-size:100px; color:#ECE4CC; line-height:.95; margin-top:6px; }
+
+.sq { width:150px; height:150px; display:flex; align-items:center; justify-content:center; font-family:"Bebas Neue"; font-size:84px; }
+.cap { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.24em; text-transform:uppercase; }
+.chip { font-family:"Bebas Neue"; font-size:56px; padding:10px 24px; line-height:1; }
+
+.g-bg { position:absolute; inset:0; background:#0A0A08; background-image:linear-gradient(rgba(252,206,32,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(252,206,32,.045) 1px, transparent 1px); background-size:60px 60px; }
+.g-ring { position:absolute; border-radius:50%; border:2px solid rgba(252,206,32,.09); }
+.sl { transform:skewX(-7deg); transform-origin:left bottom; display:inline-block; }
+.pn-k { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.3em; color:#FCCE20; text-transform:uppercase; }
+.pn-h { font-family:"Bebas Neue"; font-size:170px; line-height:.86; color:#ECE4CC; white-space:nowrap; }
+.pn-s { font-family:"Barlow"; font-weight:500; font-size:32px; color:rgba(236,228,204,.78); margin-top:14px; max-width:760px; line-height:1.25; }
+.pn-box { position:absolute; left:1000px; top:230px; width:800px; height:450px; overflow:hidden; background:#000; border:2px solid rgba(252,206,32,.8); }
+.pn-box img, .pn-box video { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.pn-cap { position:absolute; left:1000px; top:698px; width:800px; text-align:right; font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.2em; color:rgba(236,228,204,.7); text-transform:uppercase; }
+.tr { position:absolute; left:120px; right:120px; top:860px; height:2px; background:rgba(236,228,204,.22); }
+.tr .f { position:absolute; left:0; top:0; height:2px; background:#FCCE20; width:0; }
+.tr .d { position:absolute; top:-7px; width:16px; height:16px; margin-left:-8px; border-radius:50%; background:#0A0A08; border:2px solid rgba(236,228,204,.45); }
+.tr .d.on { border-color:#FCCE20; background:#FCCE20; }
+.tr .n { position:absolute; top:22px; transform:translateX(-50%); font-family:"Barlow Condensed"; font-weight:600; font-size:20px; letter-spacing:.2em; color:rgba(236,228,204,.7); white-space:nowrap; text-transform:uppercase; }
+.tr .dt { position:absolute; top:48px; transform:translateX(-50%); font-family:"Barlow"; font-size:16px; color:rgba(236,228,204,.45); white-space:nowrap; }
+.tr .tg { position:absolute; top:-54px; transform:translateX(-50%); font-family:"Barlow Condensed"; font-weight:600; font-size:22px; letter-spacing:.18em; padding:5px 10px; white-space:nowrap; opacity:0; }
+.pu { position:absolute; left:110px; bottom:150px; opacity:0; }
+.pu .n { font-family:"Bebas Neue"; font-size:330px; line-height:.8; color:#ECE4CC; white-space:nowrap; }
+.pu .u { font-family:"Bebas Neue"; color:#FCCE20; }
+.pu .l { font-family:"Barlow Condensed"; font-weight:600; font-size:40px; letter-spacing:.28em; color:#FCCE20; text-transform:uppercase; margin-top:18px; }
+.pu-sc { position:absolute; left:0; bottom:0; width:1300px; height:760px; background:radial-gradient(ellipse at 0% 100%, rgba(10,10,8,.85) 0%, rgba(10,10,8,.55) 40%, rgba(10,10,8,0) 70%); opacity:0; }
+.kn { position:absolute; display:flex; flex-wrap:wrap; align-items:baseline; column-gap:22px; row-gap:0; opacity:1; }
+.kn .w { display:inline-block; opacity:0; text-shadow:0 6px 30px rgba(0,0,0,.65); }
+.kn .B { font-family:"Bebas Neue"; font-size:150px; line-height:.9; color:#ECE4CC; }
+.kn .s { font-family:"Barlow"; font-weight:600; font-style:italic; font-size:60px; line-height:1.2; margin-bottom:14px; color:#ECE4CC; }
+.kn .gd { color:#FCCE20; }
+.qt-ph { position:absolute; left:140px; top:190px; width:560px; height:690px; overflow:hidden; background:#16171a; }
+.qt-ph img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.qt-ph:after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(10,10,8,.5), rgba(10,10,8,0) 40%); }
+.qt-r { position:absolute; left:790px; top:210px; width:1000px; }
+.qt-src { font-family:"Barlow Condensed"; font-weight:600; font-size:26px; letter-spacing:.3em; color:#FCCE20; text-transform:uppercase; }
+.qt-nm { font-family:"Bebas Neue"; font-size:104px; line-height:.9; color:#ECE4CC; margin-top:10px; }
+.qt-q { font-family:"EB Garamond", serif; font-style:italic; font-size:60px; line-height:1.17; color:rgba(236,228,204,.95); margin-top:34px; }
+.qt-q .w { opacity:0; } .qt-q .h { color:#FCCE20; }
+.qt-wv { position:absolute; left:790px; top:850px; height:60px; display:flex; align-items:center; gap:5px; }
+.qt-wv i { display:block; width:6px; height:60px; background:rgba(252,206,32,.75); transform:scaleY(.08); }
+.tb { position:absolute; left:220px; top:170px; width:1480px; }
+.tb-t { display:flex; align-items:center; gap:20px; }
+.tb-t .b { width:10px; height:64px; background:#FCCE20; }
+.tb-t .x { font-family:"Bebas Neue"; font-size:84px; color:#ECE4CC; }
+.tb-k { font-family:"Barlow Condensed"; font-weight:600; font-size:24px; letter-spacing:.3em; color:rgba(236,228,204,.6); text-transform:uppercase; margin:10px 0 30px 30px; }
+.tb-r { position:relative; display:grid; align-items:center; height:78px; padding:0 30px; border-bottom:1px solid rgba(236,228,204,.12); font-family:"Barlow Condensed"; font-weight:600; font-size:38px; letter-spacing:.08em; color:#ECE4CC; text-transform:uppercase; opacity:0; }
+.tb-r.hd { height:50px; font-size:22px; letter-spacing:.26em; color:rgba(236,228,204,.55); opacity:1; }
+.tb-r .hl { position:absolute; inset:0; background:#FCCE20; transform-origin:left; transform:scaleX(0); z-index:-1; }
+.vs { position:absolute; top:250px; width:760px; text-align:center; }
+.vs .n { font-family:"Bebas Neue"; font-size:400px; line-height:.85; }
+.vs .l { font-family:"Barlow Condensed"; font-weight:600; font-size:42px; letter-spacing:.26em; text-transform:uppercase; margin-top:20px; }
+.vs .s { font-family:"Barlow"; font-size:30px; color:rgba(236,228,204,.6); margin-top:10px; }
+.sb { position:absolute; left:160px; width:1600px; height:120px; display:flex; overflow:hidden; border:2px solid rgba(236,228,204,.25); }
+.sb .a { height:100%; background:#ECE4CC; display:flex; align-items:center; padding-left:28px; font-family:"Bebas Neue"; font-size:72px; color:#0A0A08; white-space:nowrap; overflow:hidden; }
+.sb .e { flex:1; height:100%; background:#FCCE20; display:flex; align-items:center; justify-content:flex-end; padding-right:28px; font-family:"Bebas Neue"; font-size:72px; color:#0A0A08; white-space:nowrap; overflow:hidden; }
+.ar-card { position:absolute; left:260px; top:170px; width:1400px; background:#f4f1ea; border-top:6px solid #FCCE20; box-shadow:0 40px 90px rgba(0,0,0,.6); opacity:0; }
+.ar-card .hd { display:flex; justify-content:space-between; align-items:center; padding:22px 40px; background:#16171a; }
+.ar-card .hd .o { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#FCCE20; text-transform:uppercase; }
+.ar-card .hd .d { font-family:"Barlow Condensed"; font-weight:600; font-size:24px; letter-spacing:.2em; color:rgba(236,228,204,.7); text-transform:uppercase; }
+.ar-card .bd { position:relative; padding:30px 40px 40px; }
+.ar-card .bd img { display:block; width:1320px; }
+.ar-card .mk { position:absolute; background:rgba(252,206,32,.42); box-shadow:0 0 0 3px #FCCE20; border-radius:2px; transform-origin:left; transform:scaleX(0); mix-blend-mode:multiply; }
+.ck { position:absolute; left:160px; top:360px; }
+.ck .it { display:flex; align-items:center; gap:30px; margin-bottom:40px; opacity:0; }
+.ck .nb { width:92px; height:92px; border:3px solid #FCCE20; display:flex; align-items:center; justify-content:center; font-family:"Bebas Neue"; font-size:64px; color:#FCCE20; flex:none; }
+.ck .tx { font-family:"Bebas Neue"; font-size:84px; line-height:.95; color:#ECE4CC; }
+.ck .sx { font-family:"Barlow"; font-size:30px; color:rgba(236,228,204,.7); margin-top:6px; }
+
+.crim { color:#E10600; }
+.pap { color:#FF8000; }
+.radio-bar { position:absolute; left:120px; top:160px; display:flex; align-items:center; gap:14px; }
+.radio-dot { width:14px; height:14px; border-radius:50%; background:#E10600; }
+</style>
+<div id="root" data-composition-id="s1-charge" data-width="1920" data-height="1080" data-duration="44.7">
+<video id="c06_00" class="clip full" src="assets/clips/c06_00.mp4" data-start="9.9" data-duration="3.0" muted playsinline preload="auto" style="z-index:1;"></video><video id="c06_01" class="clip full" src="assets/clips/c06_01.mp4" data-start="12.9" data-duration="3.0" muted playsinline preload="auto" style="z-index:1;"></video><video id="c06_02" class="clip full" src="assets/clips/c06_02.mp4" data-start="15.9" data-duration="2.0" muted playsinline preload="auto" style="z-index:1;"></video><video id="c07_00" class="clip full" src="assets/clips/c07_00.mp4" data-start="17.9" data-duration="2.9" muted playsinline preload="auto" style="z-index:1;"></video><video id="c07_01" class="clip full" src="assets/clips/c07_01.mp4" data-start="20.8" data-duration="2.9" muted playsinline preload="auto" style="z-index:1;"></video><video id="c07_02" class="clip full" src="assets/clips/c07_02.mp4" data-start="23.7" data-duration="3.8" muted playsinline preload="auto" style="z-index:1;"></video><video id="c07_03" class="clip full" src="assets/clips/c07_03.mp4" data-start="27.5" data-duration="3.7" muted playsinline preload="auto" style="z-index:1;"></video><video id="c08_00" class="clip full" src="assets/clips/c08_00.mp4" data-start="31.2" data-duration="2.7" muted playsinline preload="auto" style="z-index:1;"></video><video id="c08_01" class="clip full" src="assets/clips/c08_01.mp4" data-start="33.9" data-duration="2.4" muted playsinline preload="auto" style="z-index:1;"></video><video id="c08_02" class="clip full" src="assets/clips/c08_02.mp4" data-start="36.3" data-duration="2.6" muted playsinline preload="auto" style="z-index:1;"></video><video id="c08_03" class="clip full" src="assets/clips/c08_03.mp4" data-start="38.9" data-duration="2.8" muted playsinline preload="auto" style="z-index:1;"></video><video id="c08_04" class="clip full" src="assets/clips/c08_04.mp4" data-start="41.7" data-duration="3.0" muted playsinline preload="auto" style="z-index:1;"></video><div id="pngp" style="position:absolute; inset:0; opacity:0; z-index:6;"><div class="g-bg"></div><div class="g-ring" style="left:1180px; top:-260px; width:1200px; height:1200px;"></div><div class="g-ring" style="left:1330px; top:-110px; width:900px; height:900px;"></div><div id="pngpk" class="pn-k" style="position:absolute; left:120px; top:250px; opacity:0;">The Call That Won the Race</div><div style="position:absolute; left:120px; top:330px; width:860px; height:420px;"><div id="pngph0" style="position:absolute; left:0; top:0; opacity:0;"><div class="pn-h sl" style="color:#FCCE20; font-size:132px;">GP STEPS IN</div><div class="pn-s">Reminds Max: one fresh set of soft tyres saved</div></div><div id="pngph1" style="position:absolute; left:0; top:0; opacity:0;"><div class="pn-h sl" style="color:#E10600; font-size:132px;">NOT SARCASTIC</div><div class="pn-s">Max thought GP was joking — he wasn't</div></div></div><div id="pngpbx" class="pn-box" style="opacity:0;"><div id="pngpm0" style="position:absolute; inset:0; opacity:0;"><img id="pngpmi0" src="assets/images/ph_gp.jpg" style="object-position:50% 20%;"/></div><div id="pngpm1" style="position:absolute; inset:0; opacity:0;"><img id="pngpmi1" src="assets/images/ph_verstappen.jpg" style="object-position:50% 20%;"/></div></div><div id="pngpc0" class="pn-cap" style="opacity:0;">Gianpiero Lambiase · Pit Wall</div><div id="pngpc1" class="pn-cap" style="opacity:0;">Max Verstappen · Red Bull</div></div><div id="p4_sc" class="pu-sc" style="z-index:7;"></div><div id="p4" class="pu" style="z-index:7; left:110px; bottom:150px;"><div class="n" style="font-size:260px;"><span id="p4_v">LAP 35</span></div><div id="p4_l" class="l">Fresh softs · fastest car on track</div></div><div id="sr1" class="strap"><div class="bar"></div><div><div class="t1">PASS 1 · GEORGE RUSSELL</div><div class="t2">Mercedes · dispatched on fresh softs</div></div></div><div id="sr2" class="strap"><div class="bar"></div><div><div class="t1">PASS 2 · KIMI ANTONELLI</div><div class="t2">The new World Champion · passes him twice</div></div></div><div id="sr3" class="strap"><div class="bar"></div><div><div class="t1">PASS 3 · LANDO NORRIS</div><div class="t2">Five laps to go · up to P2</div></div></div><div id="k4_sc" class="pu-sc" style="z-index:7;"></div><div id="k4" class="kn" style="left:110px; bottom:170px; width:1500px; z-index:7;"><span id="k4w0" class="w s">ONLY ONE CAR LEFT:</span><div style="flex-basis:100%; height:0;"></div><span id="k4w2" class="w B gd">OSCAR PIASTRI.</span></div><div id="k5_sc" class="pu-sc" style="z-index:7;"></div><div id="k5" class="kn" style="left:110px; bottom:170px; width:1500px; z-index:7;"><span id="k5w0" class="w B">UNDER A SECOND.</span><div style="flex-basis:100%; height:0;"></div><span id="k5w2" class="w B gd">PENULTIMATE LAP · HE MAKES THE MOVE.</span></div><div id="p5_sc" class="pu-sc" style="z-index:7;"></div><div id="p5" class="pu" style="z-index:7; left:110px; bottom:150px;"><div class="n" style="font-size:290px;"><span id="p5_v">6×</span><span class="u"> WINS</span></div><div id="p5_l" class="l">Abu Dhabi Grand Prix wins · all-time track record</div></div>
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  const wipe = (sel, at, d = 0.5) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.inOut", transformOrigin: "left center" }, at);
+  tl.fromTo("#pngp", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 0.0);
+  tl.to("#pngp", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 9.6);
+  tl.fromTo("#pngpbx", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+  rise("#pngpk", 0.05, 20);
+  tl.fromTo("#pngpmi0", { scale: 1.0 }, { scale: 1.07, duration: 4.9, ease: "none" }, 0.0);
+  tl.set("#pngpm0", { opacity: 1 }, 0.0); tl.to("#pngpm0", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 4.9);
+  tl.fromTo("#pngpmi1", { scale: 1.0 }, { scale: 1.07, duration: 5.0, ease: "none" }, 4.9);
+  tl.to("#pngpm1", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 4.9); tl.to("#pngpm1", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 9.9);
+  tl.fromTo("#pngph0", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 0.1);
+  tl.to("#pngph0", { opacity: 0, y: -18, duration: 0.2, ease: "power2.in" }, 7.32);
+  tl.fromTo("#pngph1", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 7.52);
+  tl.set("#pngpc0", { opacity: 1 }, 0.0); tl.to("#pngpc0", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 4.9);
+  tl.to("#pngpc1", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 4.9); tl.to("#pngpc1", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 9.9);
+  tl.to("#p4_sc", { opacity: 1, duration: 0.3 }, 9.97);
+  tl.fromTo("#p4", { opacity: 0, scale: 1.45, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.28, ease: "expo.out" }, 9.97);
+  tl.fromTo("#p4", { x: -6 }, { x: 0, duration: 0.18, ease: "rough({ strength: 2, points: 6, template: none.out, taper: out, randomize: false })" }, 10.17);
+  tl.fromTo("#p4_l", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 10.13);
+  tl.to(["#p4", "#p4_sc"], { opacity: 0, duration: 0.22, ease: "power1.in" }, 15.58);
+  rise("#sr1", 16.52, 28); out("#sr1", 17.71, 0.14);
+  rise("#sr2", 17.86, 28); out("#sr2", 23.73, 0.14);
+  rise("#sr3", 26.02, 28); out("#sr3", 27.5, 0.14);
+  tl.to("#k4_sc", { opacity: 1, duration: 0.3 }, 28.12);
+  tl.fromTo("#k4w0", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 28.22);
+  tl.fromTo("#k4w2", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 31.52);
+  tl.to("#k4, #k4_sc", { opacity: 0, duration: 0.22 }, 32.88);
+  tl.to("#k5_sc", { opacity: 1, duration: 0.3 }, 34.24);
+  tl.fromTo("#k5w0", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 34.34);
+  tl.fromTo("#k5w2", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 35.84);
+  tl.to("#k5, #k5_sc", { opacity: 0, duration: 0.22 }, 40.28);
+  tl.to("#p5_sc", { opacity: 1, duration: 0.3 }, 41.29);
+  tl.fromTo("#p5", { opacity: 0, scale: 1.45, transformOrigin: "0% 100%" }, { opacity: 1, scale: 1, duration: 0.28, ease: "expo.out" }, 41.29);
+  tl.fromTo("#p5", { x: -6 }, { x: 0, duration: 0.18, ease: "rough({ strength: 2, points: 6, template: none.out, taper: out, randomize: false })" }, 41.49);
+  tl.fromTo("#p5_l", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, 41.45);
+  tl.to(["#p5", "#p5_sc"], { opacity: 0, duration: 0.22, ease: "power1.in" }, 44.48);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["s1-charge"] = tl;
+  })();
+</script>
+</template>

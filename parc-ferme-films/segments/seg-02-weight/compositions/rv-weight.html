@@ -1,0 +1,137 @@
+<template data-composition-id="rv-weight" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#00A19B; } .dim { color:rgba(236,228,204,.6); }
+.ov { position:absolute; inset:0; pointer-events:none; }
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:0; height:520px; background:linear-gradient(to top, rgba(10,10,8,.85), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:1000px; background:linear-gradient(to right, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:980px; background:linear-gradient(to left, rgba(10,10,8,.9), rgba(10,10,8,0)); }
+.box { position:absolute; background:rgba(10,10,8,.86); border-left:6px solid #FCCE20; padding:22px 30px 24px; opacity:0; }
+.pill { display:inline-block; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:8px 14px; }
+
+.rv-bg { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 58%, #1d1c16 0%, #0A0A08 68%); }
+.rv-grid { position:absolute; inset:0; opacity:.07; background-image:linear-gradient(#FCCE20 1px, transparent 1px), linear-gradient(90deg, #FCCE20 1px, transparent 1px); background-size:96px 96px; }
+.rv-word { position:absolute; left:0; right:0; text-align:center; font-family:"Bebas Neue"; color:#FCCE20; line-height:.82; white-space:nowrap; }
+.rv-word span { display:inline-block; }
+.rv-kick { position:absolute; left:0; right:0; text-align:center; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.5em; color:#ECE4CC; font-size:30px; }
+.rv-sub { position:absolute; left:0; right:0; bottom:150px; text-align:center; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.3em; color:#00A19B; font-size:30px; text-transform:uppercase; }
+.rv-note { position:absolute; right:96px; bottom:130px; font-family:"Barlow"; font-size:18px; color:rgba(236,228,204,.55); letter-spacing:.04em; }
+.rv-gl { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+</style>
+<div id="root" data-composition-id="rv-weight" data-width="1920" data-height="1080" data-duration="3.2">
+
+<div id="rv_weight_wrap" style="position:absolute; inset:0;">
+<div class="rv-bg"></div><div class="rv-grid"></div>
+<div id="rv_weight_k" class="rv-kick" style="top:100px; opacity:0;">ACT II</div>
+<div class="rv-word" style="top:150px; font-size:560px;"><span id="rv_weight_l0">W</span><span id="rv_weight_l1">E</span><span id="rv_weight_l2">I</span><span id="rv_weight_l3">G</span><span id="rv_weight_l4">H</span><span id="rv_weight_l5">T</span></div>
+<canvas id="gl-rv_weight" class="rv-gl" width="1920" height="1080" data-layout-ignore></canvas><div class="rv-note">Illustrative model · not to scale</div><script>
+(function () {
+  const W = 1920, H = 1080, KEY = "rv_weight";
+  const canvas = document.getElementById("gl-rv_weight");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(window.devicePixelRatio || 1); renderer.setSize(W, H, false); renderer.setClearColor(0x000000, 0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
+  const envScene = new THREE.Scene(); envScene.background = new THREE.Color(0x050505);
+  const panel = (w, h, c, k, pos, rot) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); p.position.set(...pos); p.rotation.set(...rot); envScene.add(p); };
+  panel(9, 2.4, 0xffffff, 3.2, [0, 6, 0], [Math.PI / 2, 0, 0]);
+  panel(9, 0.7, 0xffffff, 2.2, [0, 3.2, -6], [0, 0, 0]);
+  panel(9, 0.7, 0xffffff, 2.2, [0, 3.2, 6], [0, Math.PI, 0]);
+  panel(0.8, 4, 0xffe3b0, 1.6, [7, 2.5, 0], [0, -Math.PI / 2, 0]);
+  panel(0.8, 4, 0xbfd2e6, 1.4, [-7, 2.5, 0], [0, Math.PI / 2, 0]);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(envScene, 0.035).texture;
+  const shadowCatch = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.75 }));
+  shadowCatch.rotation.x = -Math.PI / 2; shadowCatch.receiveShadow = true; scene.add(shadowCatch);
+  scene.add(new THREE.HemisphereLight(0xc8d6e0, 0x0a0a08, 0.25));
+  const key = new THREE.DirectionalLight(0xffe3b0, 2.4); key.position.set(3, 9, 4); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); key.shadow.camera.left = -5; key.shadow.camera.right = 5; key.shadow.camera.top = 5; key.shadow.camera.bottom = -5; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 4; scene.add(key);
+  const rim = new THREE.DirectionalLight(0xfce7a0, 2.0); rim.position.set(-6, 3, -6); scene.add(rim);
+  const D = window.__PFF_CAR;
+  const MATS = [
+    new THREE.MeshPhysicalMaterial({ color: 0x0c0d0f, metalness: 0.55, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.06 }),
+    new THREE.MeshPhysicalMaterial({ color: 0xb4bcc2, metalness: 0.92, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05 }),
+    new THREE.MeshPhysicalMaterial({ color: 0x00a19b, metalness: 0.15, roughness: 0.28, clearcoat: 1, emissive: 0x0b3f3a }),
+    new THREE.MeshStandardMaterial({ color: 0x0b0b0c, metalness: 0.35, roughness: 0.48 }),
+    new THREE.MeshStandardMaterial({ color: 0x151515, metalness: 0.0, roughness: 0.88, envMapIntensity: 0.4 }),
+    new THREE.MeshStandardMaterial({ color: 0x2c2e33, metalness: 0.9, roughness: 0.32 }),
+    new THREE.MeshStandardMaterial({ color: 0xfcce20, metalness: 0.5, roughness: 0.4, emissive: 0x3a2c00 }),
+  ];
+  MATS.forEach(m => { m.side = THREE.DoubleSide; });
+  const b64 = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; };
+  const XOFF = -(D.wheels[0].cx + D.wheels[2].cx) / 2;
+  const car = new THREE.Group(), inner = new THREE.Group(); inner.position.x = XOFF; car.add(inner);
+  D.groups.forEach(g => {
+    const q = new Uint16Array(b64(g.pos)), p = new Float32Array(q.length);
+    for (let i = 0; i < q.length; i++) { const a = i % 3; p[i] = D.lo[a] + (q[i] / 65535) * (D.hi[a] - D.lo[a]); }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(p, 3));
+    geo.setAttribute("normal", new THREE.BufferAttribute(new Int8Array(b64(g.nrm)), 3, true));
+    const o = new THREE.Mesh(geo, MATS[g.mat]); o.castShadow = true; inner.add(o);
+  });
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.125, 40, 24), new THREE.MeshPhysicalMaterial({ color: 0xfcce20, metalness: 0.2, roughness: 0.25, clearcoat: 1 }));
+  head.scale.set(1.15, 1, 0.95); head.position.set(0.36, 0.7, 0); head.castShadow = true; inner.add(head);
+  D.wheels.forEach(w => { const r = new THREE.Mesh(new THREE.TorusGeometry(w.R * 0.8, 0.011, 8, 96), MATS[6]); r.position.set(w.cx, w.cy, w.zs * (w.zout + 0.004)); inner.add(r); });
+  scene.add(car);
+  const ease = p => 1 - Math.pow(1 - p, 3);
+  const A0 = 28, A1 = 58, DUR = 3.2;
+  function renderAt(t) {
+    const p = Math.min(1, Math.max(0, t / DUR));
+    const a = A0 + (A1 - A0) * ease(p);              // orbit angle (deg) around the car
+    const r = 8.6 - 0.7 * ease(p);                   // slow push-in
+    const rad = a * Math.PI / 180;
+    cam.position.set(Math.cos(rad) * r, 1.05, Math.sin(rad) * r);
+    cam.lookAt(0, 0.6, 0);                          // car sits in the lower half, under the word
+    car.position.x = 0;
+    renderer.render(scene, cam);
+  }
+  window.__pffRender = window.__pffRender || {};
+  window.__pffRender[KEY] = renderAt;
+  renderAt(0);
+})();
+</script>
+
+</div>
+
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  const wipe = (sel, at, d = 0.5) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.inOut", transformOrigin: "left center" }, at);
+  const clock_rv_weight = { t: 0 };
+  tl.to(clock_rv_weight, { t: 3.2, duration: 3.2, ease: "none", onUpdate: () => window.__pffRender && window.__pffRender["rv_weight"] && window.__pffRender["rv_weight"](clock_rv_weight.t) }, 0);
+  tl.to("#rv_weight_wrap", { opacity: 0, duration: 0.35, ease: "power1.inOut" }, 2.85);
+  tl.fromTo("#rv_weight_l0", { opacity: 0, x: -348, y: -28, rotation: 17, scale: 2.1, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1, filter: "blur(0px)", duration: 0.75, ease: "expo.out" }, 0.05);
+  tl.fromTo("#rv_weight_l1", { opacity: 0, x: -293, y: 2, rotation: 21, scale: 2.1, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1, filter: "blur(0px)", duration: 0.75, ease: "expo.out" }, 0.12);
+  tl.fromTo("#rv_weight_l2", { opacity: 0, x: -237, y: 32, rotation: 25, scale: 2.1, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1, filter: "blur(0px)", duration: 0.75, ease: "expo.out" }, 0.19);
+  tl.fromTo("#rv_weight_l3", { opacity: 0, x: -181, y: 62, rotation: 29, scale: 2.1, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1, filter: "blur(0px)", duration: 0.75, ease: "expo.out" }, 0.26);
+  tl.fromTo("#rv_weight_l4", { opacity: 0, x: -125, y: 93, rotation: 33, scale: 2.1, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1, filter: "blur(0px)", duration: 0.75, ease: "expo.out" }, 0.33);
+  tl.fromTo("#rv_weight_l5", { opacity: 0, x: -69, y: 123, rotation: 37, scale: 2.1, filter: "blur(14px)" }, { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1, filter: "blur(0px)", duration: 0.75, ease: "expo.out" }, 0.40);
+  rise("#rv_weight_k", 0.35, 20, 0.4);
+  tl.fromTo("#rv_weight_l0", {}, { duration: 0.01 }, 3.19);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["rv-weight"] = tl;
+  })();
+</script>
+</template>

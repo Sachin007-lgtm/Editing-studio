@@ -1,0 +1,205 @@
+{
+ "d01_eye": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 7.2,
+  "src_in": 9.18,
+  "speed": 0.869,
+  "how": "span2"
+ },
+ "d02_kid_gift": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 15.2,
+  "src_in": 17.44,
+  "speed": 1.0,
+  "how": "span2"
+ },
+ "d03_father_cap": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 31.2,
+  "src_in": 31.5,
+  "speed": 0.954,
+  "how": "slow"
+ },
+ "d04_akm_door": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 107.2,
+  "src_in": 108.12,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "d07_kid_kart": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 47.7,
+  "src_in": 47.32,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "d08_paddock_tyres": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 123.2,
+  "src_in": 124.42,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "d09_paddock_wall": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 131.2,
+  "src_in": 131.26,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "d10_lambo_seat": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 79.2,
+  "src_in": 78.62,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "d12_kimi_dad_phone": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 114.2,
+  "src_in": 114.14,
+  "speed": 1.0,
+  "how": "span2"
+ },
+ "d13_kid_suit": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 51.2,
+  "src_in": 50.84,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "d14_amg_kart": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 59.2,
+  "src_in": 55.0,
+  "speed": 1.0,
+  "how": "near-5s"
+ },
+ "d17_grid_spa": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 99.2,
+  "src_in": 96.6,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "d18_wet_car": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 135.2,
+  "src_in": 136.12,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "d19_qatar_straight": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 139.2,
+  "src_in": 139.14,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "d20_celebrate": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 143.2,
+  "src_in": 139.24,
+  "speed": 1.0,
+  "how": "near-5s"
+ },
+ "d21_phone_call": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 167.2,
+  "src_in": 167.74,
+  "speed": 0.894,
+  "how": "slow"
+ },
+ "d22_prema_f2": {
+  "src": "rcpw6vxmVVg",
+  "src_in_orig": 146.3,
+  "src_in": 148.88,
+  "speed": 0.851,
+  "how": "near+2s-slow"
+ },
+ "d25_fist": {
+  "src": "rcpw6vxmVVg",
+  "src_in_orig": 125.3,
+  "src_in": 127.72,
+  "speed": 1.0,
+  "how": "near+3s"
+ },
+ "d26_silverstone": {
+  "src": "rcpw6vxmVVg",
+  "src_in_orig": 123.5,
+  "src_in": 123.74,
+  "speed": 1.0,
+  "how": "span2"
+ },
+ "d30_side_by_side": {
+  "src": "rcpw6vxmVVg",
+  "src_in_orig": 137.3,
+  "src_in": 138.06,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "d31_headset": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 191.2,
+  "src_in": 192.18,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "d32_monza_aerial": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 219.2,
+  "src_in": 219.7,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "d33_get_in": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 223.2,
+  "src_in": 224.88,
+  "speed": 1.0,
+  "how": "span2"
+ },
+ "d35_crash": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 258.2,
+  "src_in": 259.52,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "d36_announce": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 276.8,
+  "src_in": 278.08,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "d37_presser": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 287.2,
+  "src_in": 285.58,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "d39_lewis_arms": {
+  "src": "rcpw6vxmVVg",
+  "src_in_orig": 29.3,
+  "src_in": 44.22,
+  "speed": 0.957,
+  "how": "near+15s-slow"
+ },
+ "d40_kimi_merc": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 283.2,
+  "src_in": 283.68,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "d41_helmet_eye": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 211.2,
+  "src_in": 210.38,
+  "speed": 1.0,
+  "how": "fit"
+ }
+}

@@ -1,0 +1,195 @@
+<template data-composition-id="s01-cold-open-hook" data-width="1920" data-height="1080">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0a0a0c;
+    }
+    .full-media {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .ticker-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 410px;
+      height: 185px;
+      overflow: hidden;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+    }
+    .ticker-track {
+      display: flex;
+      align-items: center;
+      gap: 110px;
+      white-space: nowrap;
+      will-change: transform;
+    }
+    .yr {
+      font-family: "Archivo Black", "Montserrat", sans-serif;
+      font-size: 146px;
+      line-height: 1;
+      letter-spacing: 0.03em;
+      color: #ffd400;
+      text-shadow: 0 6px 0 rgba(0, 0, 0, 0.92), 0 12px 28px rgba(0, 0, 0, 0.9);
+    }
+    .yr-dim {
+      opacity: 0.44;
+    }
+    .scrim-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 240px;
+      background: linear-gradient(to top, rgba(6, 6, 8, 0.82) 0%, rgba(6, 6, 8, 0.25) 58%, transparent 100%);
+      z-index: 18;
+      pointer-events: none;
+    }
+    .rise-caption {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      bottom: 84px;
+      text-align: center;
+      opacity: 0;
+      z-index: 22;
+      font-family: "Archivo Black", "Montserrat", sans-serif;
+      font-size: 54px;
+      letter-spacing: 0.04em;
+      color: #ffd400;
+      text-shadow: 0 4px 0 rgba(0, 0, 0, 0.96), 0 8px 24px rgba(0, 0, 0, 0.96);
+    }
+    .polaroid {
+      position: absolute;
+      left: 50%;
+      top: 96px;
+      width: 920px;
+      margin-left: -460px;
+      background: #f6f1e4;
+      padding: 18px 18px 62px 18px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.88);
+      opacity: 0;
+      z-index: 21;
+    }
+    .polaroid img {
+      width: 100%;
+      height: 570px;
+      object-fit: cover;
+      display: block;
+    }
+    .pol-cap {
+      margin-top: 14px;
+      text-align: center;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #161513;
+    }
+    .vs-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(8, 8, 10, 0.48);
+      opacity: 0;
+      z-index: 28;
+    }
+    .vs-num {
+      font-family: "Archivo Black", "Montserrat", sans-serif;
+      font-size: 132px;
+      color: #ffd400;
+      letter-spacing: 0.04em;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.96);
+    }
+  </style>
+
+  <div id="root" data-composition-id="s01-cold-open-hook" data-width="1920" data-height="1080">
+    <!-- 0.00-1.90s: 1984-1987 Ticker ("in 1987.") -->
+    <div id="beat-ticker" class="clip" data-start="0" data-duration="1.90" style="position:absolute; inset:0; z-index:2;">
+      <img src="assets/images/bg-blur-darl.jpg" class="full-media" data-layout-ignore />
+      <div class="ticker-wrap">
+        <div id="ticker-track" class="ticker-track">
+          <span class="yr yr-dim">1984</span>
+          <span class="yr yr-dim">1985</span>
+          <span class="yr yr-dim">1986</span>
+          <span id="yr-1987" class="yr">1987</span>
+          <span class="yr yr-dim">1988</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1.90-4.72s: Darlington Dragway ("Darlington(1.94) Dragway, South Carolina(3.26)") -->
+    <video id="vid-darl-pan" class="clip full-media" src="assets/clips/clip_darl_pan.mp4" data-start="1.90" data-duration="2.82" muted playsinline preload="auto" style="z-index:3;"></video>
+    <div id="ovr-pan" class="clip" data-start="1.90" data-duration="2.82" style="position:absolute; inset:0; z-index:13;">
+      <div class="scrim-bottom" data-layout-ignore></div>
+      <div id="txt-darl" class="rise-caption">Darlington Dragway</div>
+    </div>
+
+    <!-- 4.72-7.72s: Most feared Pro Stock driver on earth -->
+    <video id="vid-glidden-talk" class="clip full-media" src="assets/clips/clip_glidden_talk.mp4" data-start="4.72" data-duration="3.00" muted playsinline preload="auto" style="z-index:4;"></video>
+
+    <!-- 7.72-11.75s: Glidden 199 MPH Launch ("199(7.78) miles an hour") -->
+    <video id="vid-glidden-launch" class="clip full-media" src="assets/clips/clip_glidden_darl_launch.mp4" data-start="7.72" data-duration="4.03" muted playsinline preload="auto" style="z-index:5;"></video>
+    <div id="ovr-launch" class="clip" data-start="7.72" data-duration="4.03" style="position:absolute; inset:0; z-index:15;">
+      <div class="scrim-bottom" data-layout-ignore></div>
+      <div id="txt-199" class="rise-caption">199 mph</div>
+    </div>
+
+    <!-- 11.75-15.10s: Racing + Polaroid ("Bob(12.18) Glidden(12.44)") -->
+    <video id="vid-run1" class="clip full-media" src="assets/clips/clip_prostock_run1.mp4" data-start="11.75" data-duration="3.35" muted playsinline preload="auto" style="z-index:6;"></video>
+    <div id="ovr-tbird" class="clip" data-start="11.75" data-duration="3.35" style="position:absolute; inset:0; z-index:16;">
+      <div id="tbird-pol" class="polaroid">
+        <img id="tbird-img" src="assets/images/glidden-1987-tbird.jpg" alt="Bob Glidden 1987 Thunderbird" />
+        <div class="pol-cap">Glidden's 1987 Thunderbird (Photo not taken at Darlington)</div>
+      </div>
+      <div class="scrim-bottom" data-layout-ignore></div>
+      <div id="txt-glidden" class="rise-caption" style="bottom:48px;">Bob Glidden</div>
+    </div>
+
+    <!-- 15.10-17.28s: Racing Finale ("touched(15.20). 200(16.20).") -->
+    <video id="vid-sidepan" class="clip full-media" src="assets/clips/clip_prostock_side_pan.mp4" data-start="15.10" data-duration="2.18" muted playsinline preload="auto" style="z-index:8;"></video>
+    <div id="vs-wrap" class="clip vs-wrap" data-start="15.10" data-duration="2.18">
+      <div id="vs-num" class="vs-num">200 MPH</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Ticker locks onto 1987 smoothly on "in 1987."
+    tl.fromTo("#ticker-track", { x: -340 }, { x: -840, duration: 1.30, ease: "power3.inOut" }, 0);
+
+    // "Darlington(1.94) Dragway" rises right at 1.92s
+    tl.fromTo("#txt-darl", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 1.92);
+    tl.to("#txt-darl", { opacity: 0, y: -10, duration: 0.30, ease: "power2.inOut" }, 4.35);
+
+    // "199(7.78) miles an hour" rises right at 7.74s
+    tl.fromTo("#txt-199", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 7.74);
+    tl.to("#txt-199", { opacity: 0, y: -10, duration: 0.30, ease: "power2.inOut" }, 11.30);
+
+    // "Bob(12.18) Glidden(12.44)" Polaroid + rising caption right at 12.14s
+    tl.fromTo("#tbird-pol", { opacity: 0, y: 56, scale: 0.96, rotation: -3 }, { opacity: 1, y: 0, scale: 1, rotation: -1.4, duration: 0.50, ease: "power3.out" }, 12.12);
+    tl.fromTo("#tbird-img", { scale: 1 }, { scale: 1.06, duration: 2.8, ease: "sine.inOut" }, 12.12);
+    tl.fromTo("#txt-glidden", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 12.14);
+    tl.to("#tbird-pol", { opacity: 0, y: -20, duration: 0.32, ease: "power2.inOut" }, 14.72);
+    tl.to("#txt-glidden", { opacity: 0, y: -10, duration: 0.30, ease: "power2.inOut" }, 14.72);
+
+    // "touched(15.20). 200(16.20)." -> rise at 15.65s cleanly holding > 1.5s
+    tl.fromTo("#vs-wrap", { opacity: 0 }, { opacity: 1, duration: 0.30, ease: "power2.inOut" }, 15.55);
+    tl.fromTo("#vs-num", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 15.65);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s01-cold-open-hook"] = tl;
+  </script>
+</template>

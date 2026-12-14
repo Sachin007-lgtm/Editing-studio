@@ -1,0 +1,93 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif;
+            background:radial-gradient(120% 120% at 50% 40%, #432b38 0%, #2b1b24 75%); }
+    #hk-eyebrow { position:absolute; left:0; right:0; top:388px; text-align:center; font-size:30px; font-weight:600; color:rgba(255,255,255,0.62); letter-spacing:0.02em; }
+    .line { position:absolute; left:0; right:0; top:460px; text-align:center; white-space:nowrap; }
+    .big { display:inline-block; font-size:92px; font-weight:800; letter-spacing:-0.03em; color:#fff; margin:0 18px; }
+    #hk-w1-3, #hk-w2-2 { color:#e08a1e; }
+    .chip { position:absolute; width:300px; height:84px; }
+    .chip-in { display:flex; align-items:center; gap:14px; padding:14px 20px; border-radius:16px; background:rgba(255,255,255,0.96);
+               box-shadow:0 18px 40px rgba(0,0,0,0.28); width:max-content; }
+    .chip .l1 { font-family:'JetBrains Mono',monospace; font-weight:700; font-size:30px; color:#2b1b24; white-space:nowrap; }
+    .chip .l2 { font-size:28px; font-weight:600; color:#6b5a66; margin-top:2px; white-space:nowrap; }
+    .chip.chat .l1, .chip.call .l1 { font-family:'Inter',sans-serif; }
+    .ico { width:40px; height:40px; border-radius:12px; flex:none; }
+    .ico.call { background:#22a06b; }
+    .ico.chat { background:#25a2e0; border-radius:20px 20px 20px 4px; }
+    .ico.sheet { background:linear-gradient(#1f8f4e,#1f8f4e) 0 13px/100% 2px no-repeat, linear-gradient(#1f8f4e,#1f8f4e) 0 26px/100% 2px no-repeat,
+                 linear-gradient(#1f8f4e,#1f8f4e) 19px 0/2px 100% no-repeat, #d6f2e1; border:2px solid #1f8f4e; }
+    #hk-lockup { position:absolute; left:860px; top:440px; width:200px; height:200px; }
+    #hk-logo { position:absolute; left:0; top:0; width:200px; height:193px; }
+    #hk-word { position:absolute; left:236px; top:28px; font-size:104px; font-weight:800; letter-spacing:-0.03em; color:#fff; white-space:nowrap; }
+    #hk-tag { position:absolute; left:240px; top:150px; font-size:34px; font-weight:600; color:rgba(255,255,255,0.75); white-space:nowrap; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+    <div id="hk-eyebrow">One transport business. Too many moving parts.</div>
+    <div id="hk-line1" class="line"><span class="big" id="hk-w1-0">Trucks</span> <span class="big" id="hk-w1-1">Drivers</span> <span class="big" id="hk-w1-2">Fuel slips</span> <span class="big" id="hk-w1-3">Unpaid bills</span></div>
+    <div id="hk-line2" class="line"><span class="big" id="hk-w2-0">Calls</span> <span class="big" id="hk-w2-1">Chats</span> <span class="big" id="hk-w2-2">Spreadsheets</span></div>
+    <div id="hk-c1" class="chip data" style="left:330px; top:250px;"><div class="chip-in"><div><div class="l1">MH-02-CD-5678</div><div class="l2">Truck · Available</div></div></div></div>
+    <div id="hk-c2" class="chip data" style="left:1560px; top:300px;"><div class="chip-in"><div><div class="l1">DL-04-EF-9012</div><div class="l2">Truck · On trip</div></div></div></div>
+    <div id="hk-c3" class="chip data" style="left:300px; top:790px;"><div class="chip-in"><div><div class="l1">Manoj Tiwari</div><div class="l2">Licence expired</div></div></div></div>
+    <div id="hk-c4" class="chip data" style="left:1560px; top:760px;"><div class="chip-in"><div><div class="l1">Happy</div><div class="l2">Driver · On trip</div></div></div></div>
+    <div id="hk-c5" class="chip data" style="left:700px; top:160px;"><div class="chip-in"><div><div class="l1">Receipt · ₹500</div><div class="l2">Tyre puncture</div></div></div></div>
+    <div id="hk-c6" class="chip data" style="left:1230px; top:900px;"><div class="chip-in"><div><div class="l1">INV-0004 · Unpaid</div><div class="l2">₹16,85,197</div></div></div></div>
+    <div id="hk-c7" class="chip data" style="left:720px; top:920px;"><div class="chip-in"><div><div class="l1">INV-0001</div><div class="l2">Partially paid</div></div></div></div>
+    <div id="hk-c8" class="chip call" style="left:1260px; top:150px;"><div class="chip-in"><span class="ico call"></span><div><div class="l1">Incoming call</div><div class="l2">Driver · 3rd today</div></div></div></div>
+    <div id="hk-c9" class="chip chat" style="left:120px; top:640px;"><div class="chip-in"><span class="ico chat"></span><div><div class="l1">“Where is the truck?”</div><div class="l2">Chat · 14 unread</div></div></div></div>
+    <div id="hk-c10" class="chip sheet" style="left:1440px; top:640px;"><div class="chip-in"><span class="ico sheet"></span><div><div class="l1">trips_final_v3.xlsx</div><div class="l2">Spreadsheet</div></div></div></div>
+    <div id="hk-lockup" data-layout-allow-overflow>
+      <img id="hk-logo" src="assets/images/veyora-logo.png" alt="Veyora" />
+      <div id="hk-word">Veyora</div>
+      <div id="hk-tag"><span class="w">All</span> <span class="w">of</span> <span class="w">it.</span> <span class="w">One</span> <span class="w">place.</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hk-c1", {y:0}, {y:-14, duration:0.9, ease:"sine.inOut", yoyo:true, repeat:9}, 0.0);
+    tl.to("#hk-c1 .chip-in", {x:490, y:250, scale:0.2, opacity:0, duration:0.55, ease:"power3.in"}, 8.88);
+    tl.fromTo("#hk-c2 .chip-in", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.45, ease:"back.out(1.6)"}, 2.3);
+    tl.fromTo("#hk-c2", {y:0}, {y:14, duration:0.9, ease:"sine.inOut", yoyo:true, repeat:7}, 2.3);
+    tl.to("#hk-c2 .chip-in", {x:-740, y:200, scale:0.2, opacity:0, duration:0.55, ease:"power3.in"}, 8.92);
+    tl.fromTo("#hk-c3", {y:0}, {y:-14, duration:0.9, ease:"sine.inOut", yoyo:true, repeat:9}, 0.0);
+    tl.to("#hk-c3 .chip-in", {x:520, y:-290, scale:0.2, opacity:0, duration:0.55, ease:"power3.in"}, 8.96);
+    tl.fromTo("#hk-c4 .chip-in", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.45, ease:"back.out(1.6)"}, 3.02);
+    tl.fromTo("#hk-c4", {y:0}, {y:14, duration:0.9, ease:"sine.inOut", yoyo:true, repeat:6}, 3.02);
+    tl.to("#hk-c4 .chip-in", {x:-740, y:-260, scale:0.2, opacity:0, duration:0.55, ease:"power3.in"}, 8.84);
+    tl.fromTo("#hk-c5 .chip-in", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.45, ease:"back.out(1.6)"}, 3.8);
+    tl.fromTo("#hk-c5", {y:0}, {y:-14, duration:0.9, ease:"sine.inOut", yoyo:true, repeat:5}, 3.8);
+    tl.to("#hk-c5 .chip-in", {x:120, y:340, scale:0.2, opacity:0, duration:0.55, ease:"power3.in"}, 8.88);
+    tl.fromTo("#hk-c6 .chip-in", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.45, ease:"back.out(1.6)"}, 4.68);
+    tl.fromTo("#hk-c6", {y:0}, {y:14, duration:0.9, ease:"sine.inOut", yoyo:true, repeat:4}, 4.68);
+    tl.to("#hk-c6 .chip-in", {x:-410, y:-400, scale:0.2, opacity:0, duration:0.55, ease:"power3.in"}, 8.92);
+    tl.fromTo("#hk-c7 .chip-in", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.45, ease:"back.out(1.6)"}, 4.9);
+    tl.fromTo("#hk-c7", {y:0}, {y:-14, duration:0.9, ease:"sine.inOut", yoyo:true, repeat:4}, 4.9);
+    tl.to("#hk-c7 .chip-in", {x:100, y:-420, scale:0.2, opacity:0, duration:0.55, ease:"power3.in"}, 8.96);
+    tl.fromTo("#hk-c8 .chip-in", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.45, ease:"back.out(1.6)"}, 5.96);
+    tl.fromTo("#hk-c8", {y:0}, {y:14, duration:0.9, ease:"sine.inOut", yoyo:true, repeat:3}, 5.96);
+    tl.to("#hk-c8 .chip-in", {x:-440, y:350, scale:0.2, opacity:0, duration:0.55, ease:"power3.in"}, 8.84);
+    tl.fromTo("#hk-c9 .chip-in", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.45, ease:"back.out(1.6)"}, 7.02);
+    tl.fromTo("#hk-c9", {y:0}, {y:-14, duration:0.9, ease:"sine.inOut", yoyo:true, repeat:2}, 7.02);
+    tl.to("#hk-c9 .chip-in", {x:700, y:-140, scale:0.2, opacity:0, duration:0.55, ease:"power3.in"}, 8.88);
+    tl.fromTo("#hk-c10 .chip-in", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.45, ease:"back.out(1.6)"}, 7.64);
+    tl.fromTo("#hk-c10", {y:0}, {y:14, duration:0.9, ease:"sine.inOut", yoyo:true, repeat:1}, 7.64);
+    tl.to("#hk-c10 .chip-in", {x:-620, y:-140, scale:0.2, opacity:0, duration:0.55, ease:"power3.in"}, 8.92);
+    tl.fromTo("#hk-w1-0", {opacity:0, filter:"blur(10px)"}, {opacity:1, filter:"blur(0px)", duration:0.16, ease:"power4.out"}, 2.12);
+    tl.fromTo("#hk-w1-1", {opacity:0, filter:"blur(10px)"}, {opacity:1, filter:"blur(0px)", duration:0.16, ease:"power4.out"}, 3.02);
+    tl.fromTo("#hk-w1-2", {opacity:0, filter:"blur(10px)"}, {opacity:1, filter:"blur(0px)", duration:0.16, ease:"power4.out"}, 3.8);
+    tl.fromTo("#hk-w1-3", {opacity:0, filter:"blur(10px)"}, {opacity:1, filter:"blur(0px)", duration:0.16, ease:"power4.out"}, 4.68);
+    tl.to("#hk-line1 .big", {opacity:0, filter:"blur(8px)", duration:0.2, stagger:0.04, ease:"power2.in"}, 5.45);
+    tl.fromTo("#hk-w2-0", {opacity:0, filter:"blur(10px)"}, {opacity:1, filter:"blur(0px)", duration:0.16, ease:"power4.out"}, 5.96);
+    tl.fromTo("#hk-w2-1", {opacity:0, filter:"blur(10px)"}, {opacity:1, filter:"blur(0px)", duration:0.16, ease:"power4.out"}, 7.02);
+    tl.fromTo("#hk-w2-2", {opacity:0, filter:"blur(10px)"}, {opacity:1, filter:"blur(0px)", duration:0.16, ease:"power4.out"}, 7.64);
+    tl.to("#hk-line2 .big", {opacity:0, filter:"blur(8px)", duration:0.2, stagger:0.04, ease:"power2.in"}, 8.7);
+    tl.to("#hk-eyebrow", {opacity:0, duration:0.2}, 8.6);
+    tl.fromTo("#hk-logo", {scale:0, rotation:-12}, {scale:1, rotation:0, duration:0.6, ease:"back.out(1.5)"}, 9.0);
+    tl.fromTo("#hk-lockup", {x:0}, {x:-190, duration:0.55, ease:"expo.out"}, 9.4);
+    tl.fromTo("#hk-word", {clipPath:"inset(0 100% 0 0)"}, {clipPath:"inset(0 0% 0 0)", duration:0.55, ease:"expo.out"}, 9.45);
+    tl.fromTo("#hk-tag .w", {opacity:0, filter:"blur(6px)"}, {opacity:1, filter:"blur(0px)", duration:0.14, stagger:0.08, ease:"power2.out"}, 9.6);
+    tl.to(["#hk-word", "#hk-tag"], {opacity:0, duration:0.15, ease:"power2.in"}, 11.05);
+    tl.to("#hk-lockup", {x:0, duration:0.3, ease:"power3.inOut"}, 11.08);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

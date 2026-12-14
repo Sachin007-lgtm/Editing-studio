@@ -1,0 +1,68 @@
+<template data-composition-id="frame-c" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#2FD5C6; } .dim { color:rgba(236,228,204,.6); }
+.ov { position:absolute; inset:0; pointer-events:none; }
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:0; height:520px; background:linear-gradient(to top, rgba(10,10,8,.85), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:1000px; background:linear-gradient(to right, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:980px; background:linear-gradient(to left, rgba(10,10,8,.9), rgba(10,10,8,0)); }
+.box { position:absolute; background:rgba(10,10,8,.86); border-left:6px solid #FCCE20; padding:22px 30px 24px; opacity:0; }
+.pill { display:inline-block; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:8px 14px; }
+
+#root { background:transparent !important; }
+.rail { position:absolute; left:0; top:0; bottom:0; width:128px; background:rgba(10,10,8,.94); border-right:1px solid rgba(252,206,32,.7); }
+.rail .pf { position:absolute; left:39px; top:44px; width:50px; height:50px; border:2px solid #FCCE20; display:flex; align-items:center; justify-content:center; font-family:"Bebas Neue"; font-size:32px; color:#FCCE20; padding-top:3px; }
+.rail .vt { position:absolute; left:64px; top:440px; transform:translate(-50%,-50%) rotate(-90deg); white-space:nowrap; font-family:"Barlow Condensed"; font-weight:600; font-size:20px; letter-spacing:.42em; color:#ECE4CC; }
+.rail .acts { position:absolute; left:58px; bottom:64px; display:flex; flex-direction:column; gap:8px; }
+.rail .acts i { display:block; width:12px; height:22px; background:rgba(236,228,204,.18); }
+.rail .acts i.on { background:#FCCE20; }
+.tag { position:absolute; right:72px; top:60px; display:flex; }
+.tag div { font-family:"Barlow Condensed"; font-weight:600; font-size:20px; letter-spacing:.2em; padding:10px 16px; text-transform:uppercase; }
+.tag .a { background:#FCCE20; color:#0A0A08; } .tag .b { background:rgba(10,10,8,.85); color:#ECE4CC; }
+</style>
+<div id="root" data-composition-id="frame-c" data-width="1920" data-height="1080" data-duration="53.63">
+
+<div class="rail"><div class="pf">PF</div><div class="vt">ENDING · WHAT'S NEXT</div><div class="acts"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i></div></div>
+<div id="tg0" class="clip tag" data-start="0.0" data-duration="3.6"><div id="tg0i" style="display:flex;"><div class="a">MERCEDES</div><div class="b">2025</div></div></div>
+<div id="tg1" class="clip tag" data-start="3.6" data-duration="6.6"><div id="tg1i" style="display:flex;"><div class="a">MEX</div><div class="b">NOV 2026</div></div></div>
+<div id="tg2" class="clip tag" data-start="10.2" data-duration="5.2"><div id="tg2i" style="display:flex;"><div class="a">DATA</div><div class="b">2026</div></div></div>
+<div id="tg3" class="clip tag" data-start="15.4" data-duration="3.5"><div id="tg3i" style="display:flex;"><div class="a">F1</div><div class="b">2027 →</div></div></div>
+<div id="tg4" class="clip tag" data-start="18.9" data-duration="20.6"><div id="tg4i" style="display:flex;"><div class="a">DATA</div><div class="b">POWER UNIT RULES</div></div></div>
+<div id="tg5" class="clip tag" data-start="39.5" data-duration="4.0"><div id="tg5i" style="display:flex;"><div class="a">MEX</div><div class="b">NOV 2026</div></div></div>
+<div id="tg6" class="clip tag" data-start="43.5" data-duration="10.13"><div id="tg6i" style="display:flex;"><div class="a">NEXT</div><div class="b">PARC FERMÉ FILMS</div></div></div>
+
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  const wipe = (sel, at, d = 0.5) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.inOut", transformOrigin: "left center" }, at);
+  tl.fromTo("#tg0i", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 0.04);
+  tl.fromTo("#tg1i", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 3.64);
+  tl.fromTo("#tg2i", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 10.239999999999998);
+  tl.fromTo("#tg3i", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 15.44);
+  tl.fromTo("#tg4i", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 18.939999999999998);
+  tl.fromTo("#tg5i", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 39.54);
+  tl.fromTo("#tg6i", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 43.54);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["frame-c"] = tl;
+  })();
+</script>
+</template>

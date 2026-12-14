@@ -1,0 +1,255 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f5f3fa 100%);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .dot-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(122, 74, 99, 0.16) 1.5px, transparent 1.5px);
+      background-size: 40px 40px;
+      opacity: 0.7;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 960px;
+      height: 540px;
+      margin-left: -480px;
+      margin-top: -270px;
+      border-radius: 50%;
+      border: 2px dashed rgba(122, 74, 99, 0.24);
+      opacity: 0;
+      z-index: 2;
+    }
+
+    .center-phrase {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      padding: 0 220px;
+      text-align: center;
+    }
+
+    .word-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      font-size: 74px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+
+    .word-line span {
+      display: inline-block;
+      color: #b5aec0;
+      filter: blur(0px);
+    }
+
+    .word-line span.accent {
+      color: #7a4a63;
+    }
+
+    .chip-pill {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #ffffff;
+      border: 1.5px solid #e3dde9;
+      border-radius: 999px;
+      padding: 16px 28px;
+      box-shadow: 0 18px 40px rgba(43, 27, 36, 0.08);
+      font-size: 28px;
+      font-weight: 700;
+      color: #2b2530;
+      z-index: 8;
+      opacity: 0;
+    }
+
+    .chip-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .chip-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .chip-wa {
+      left: 190px;
+      top: 230px;
+    }
+
+    .chip-sheet {
+      right: 190px;
+      top: 230px;
+    }
+
+    .chip-guess {
+      left: 50%;
+      margin-left: -255px;
+      bottom: 190px;
+      width: 510px;
+      justify-content: center;
+    }
+
+    /* Plum Contrast World Flip at 5.0s */
+    .plum-stage {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, #5c3a4c 0%, #2b1b24 88%);
+      opacity: 0;
+      z-index: 12;
+    }
+
+    .route-arc {
+      position: absolute;
+      left: 0;
+      top: 340px;
+      width: 1920px;
+      height: 400px;
+      z-index: 13;
+      opacity: 0;
+    }
+
+    .stall-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 180px;
+      text-align: center;
+      z-index: 15;
+    }
+
+    .stall-top {
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #d6c5d0;
+      margin-bottom: 14px;
+      opacity: 0;
+    }
+
+    .stall-hero {
+      font-size: 84px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      color: #ffffff;
+      opacity: 0;
+    }
+
+    .stall-hero span {
+      color: #f5a623;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1-hook" data-width="1920" data-height="1080">
+    <div class="dot-grid" data-layout-ignore></div>
+    <div id="s1-orbit" class="orbit-ring" data-layout-ignore></div>
+
+    <div id="s1-light-words" class="center-phrase">
+      <div class="word-line">
+        <span id="s1-w1">Still</span>
+        <span id="s1-w2">running</span>
+        <span id="s1-w3">your</span>
+        <span id="s1-w4">fleet</span>
+        <span id="s1-w5" class="accent">on chaos?</span>
+      </div>
+    </div>
+
+    <div id="s1-chip-wa" class="chip-pill chip-wa">
+      <span class="chip-dot" style="background: #22a06b;"></span>
+      <span>WhatsApp</span>
+      <span class="chip-tag" style="background: #fdeceb; color: #c9332b;">14 unread</span>
+    </div>
+
+    <div id="s1-chip-sheet" class="chip-pill chip-sheet">
+      <span class="chip-dot" style="background: #e08a1e;"></span>
+      <span>Master_v9.xlsx</span>
+      <span class="chip-tag" style="background: #fdf1e0; color: #b4690e;">Conflict</span>
+    </div>
+
+    <div id="s1-chip-guess" class="chip-pill chip-guess">
+      <span class="chip-dot" style="background: #e0473f;"></span>
+      <span>Guesswork</span>
+      <span class="chip-tag" style="background: #fdeceb; color: #c9332b;">Expired</span>
+    </div>
+
+    <div id="s1-plum" class="plum-stage" data-layout-ignore></div>
+
+    <svg id="s1-arc" class="route-arc" viewBox="0 0 1920 400" fill="none" data-layout-ignore>
+      <path
+        d="M -60 270 Q 520 70 960 220 T 1980 120"
+        stroke="rgba(224, 138, 30, 0.35)"
+        stroke-width="4"
+        stroke-dasharray="12 12"
+      />
+    </svg>
+
+    <div class="stall-stage">
+      <div id="s1-stall-top" class="stall-top">One missed permit or double booking</div>
+      <div id="s1-stall-hero" class="stall-hero">
+        <span>stalls</span> your entire route.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Frame 0 non-empty: words resolve smoothly from muted ink to crisp focus (#2b2530) — no jerky bounce
+    tl.fromTo("#s1-w1", { color: "#b5aec0", filter: "blur(3px)" }, { color: "#2b2530", filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, 0.05);
+    tl.fromTo("#s1-w2", { color: "#b5aec0", filter: "blur(3px)" }, { color: "#2b2530", filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, 0.25);
+    tl.fromTo("#s1-w3", { color: "#b5aec0", filter: "blur(3px)" }, { color: "#2b2530", filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, 0.45);
+    tl.fromTo("#s1-w4", { color: "#b5aec0", filter: "blur(3px)" }, { color: "#2b2530", filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, 0.65);
+    tl.fromTo("#s1-w5", { color: "#c4b6bf", filter: "blur(4px)" }, { color: "#7a4a63", filter: "blur(0px)", duration: 0.26, ease: "power2.out" }, 0.85);
+
+    tl.fromTo("#s1-orbit", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.55, ease: "power3.out" }, 1.2);
+
+    // 1.78s: WhatsApp chip lands on VO "WhatsApp threads" (1.82s)
+    tl.fromTo("#s1-chip-wa", { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.36, ease: "power4.out" }, 1.72);
+    // 3.10s: Spreadsheet chip lands on VO "spreadsheets" (3.14s)
+    tl.fromTo("#s1-chip-sheet", { opacity: 0, x: 28 }, { opacity: 1, x: 0, duration: 0.36, ease: "power4.out" }, 3.04);
+    // 3.98s: Guesswork chip lands on VO "guesswork" (4.00s)
+    tl.fromTo("#s1-chip-guess", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.36, ease: "power4.out" }, 3.92);
+
+    // 4.95s: Clean world switch to Deep Plum on VO "one missed permit" (5.06s)
+    tl.fromTo("#s1-light-words", { opacity: 1 }, { opacity: 0, y: -12, duration: 0.25, ease: "power2.in" }, 4.88);
+    tl.fromTo(["#s1-chip-wa", "#s1-chip-sheet", "#s1-chip-guess"], { opacity: 1 }, { opacity: 0, scale: 0.9, duration: 0.24, ease: "power2.in" }, 4.88);
+    tl.fromTo("#s1-plum", { opacity: 0 }, { opacity: 1, duration: 0.34, ease: "power2.inOut" }, 4.95);
+    tl.fromTo("#s1-arc", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 5.15);
+
+    // 5.12s: "One missed permit or double booking" resolves smoothly
+    tl.fromTo("#s1-stall-top", { opacity: 0, filter: "blur(6px)", y: 12 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.36, ease: "power3.out" }, 5.12);
+    // 7.05s: "stalls your entire route." lands right as VO speaks "stalls your entire route" (7.14s)
+    tl.fromTo("#s1-stall-hero", { opacity: 0, filter: "blur(8px)", y: 14 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 0.38, ease: "power4.out" }, 7.02);
+
+    // Subtle clean blur-out lift at 9.25s leading into Meet Veyora
+    tl.fromTo(["#s1-stall-top", "#s1-stall-hero"], { opacity: 1 }, { opacity: 0, y: -18, duration: 0.28, ease: "power2.in", immediateRender: false }, 9.25);
+
+    window.__timelines["s1-hook"] = tl;
+  </script>
+</template>

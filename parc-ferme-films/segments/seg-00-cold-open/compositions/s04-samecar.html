@@ -1,0 +1,184 @@
+<template data-composition-id="s04-samecar" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#00A19B; } .dim { color:rgba(236,228,204,.6); }
+.ov { position:absolute; inset:0; pointer-events:none; }
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:0; height:520px; background:linear-gradient(to top, rgba(10,10,8,.85), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:1000px; background:linear-gradient(to right, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:980px; background:linear-gradient(to left, rgba(10,10,8,.9), rgba(10,10,8,0)); }
+.box { position:absolute; background:rgba(10,10,8,.86); border-left:6px solid #FCCE20; padding:22px 30px 24px; opacity:0; }
+.pill { display:inline-block; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:8px 14px; }
+
+#gl { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+.call { position:absolute; opacity:0; }
+.call .ln { height:1px; background:#FCCE20; }
+.nm { font-family:"Bebas Neue"; font-size:60px; line-height:.95; }
+</style>
+<div id="root" data-composition-id="s04-samecar" data-width="1920" data-height="1080" data-duration="7.7">
+
+<canvas id="gl" width="1920" height="1080" data-layout-ignore></canvas>
+<div class="ov" style="z-index:10;">
+  <div id="cA" class="call" style="left:96px; top:236px;">
+    <div class="lab gold" style="font-size:28px;">The car</div>
+    <div class="bebas" style="font-size:110px;">MERCEDES W17</div>
+    <div style="font-size:28px; font-weight:500; margin-top:6px;">The fastest car of 2026</div>
+    <div id="cA2" class="lab" style="font-size:24px; margin-top:24px; color:#00A19B; opacity:0;">✓ Explains why Mercedes won</div>
+  </div>
+  <div id="cB" class="call" style="left:96px; top:220px; background:rgba(10,10,8,.88); border-left:6px solid #00A19B; padding:22px 34px 26px;">
+    <div class="lab teal" style="font-size:28px;">The driver</div>
+    <div class="bebas" style="font-size:130px;">WHY HE DID<span class="gold">?</span></div>
+  </div>
+  <div id="cC" class="call" style="left:0; right:0; top:200px; text-align:center;">
+    <div class="lab gold" style="font-size:28px;">Same team · same car</div>
+    <div class="bebas" style="font-size:120px;">SAME MACHINE</div>
+  </div>
+  <div id="lbR" class="call" style="left:250px; top:790px;"><div class="nm">#63 RUSSELL</div><div class="lab" style="font-size:28px; color:rgba(236,228,204,.7);">The favourite</div></div>
+  <div id="lbK" class="call" style="right:250px; top:790px; text-align:right;"><div class="nm gold">#12 ANTONELLI</div><div class="lab" style="font-size:28px; color:rgba(236,228,204,.7);">The rookie</div></div>
+</div>
+<script>
+(function () {
+  const W = 1920, H = 1080;
+  const canvas = document.getElementById("gl");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(window.devicePixelRatio || 1); renderer.setSize(W, H, false);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0a0a08);
+  scene.fog = new THREE.Fog(0x0a0a08, 10, 24);
+  const cam = new THREE.PerspectiveCamera(32, W / H, 0.1, 100);
+
+  // studio environment for reflections: dark room with softboxes
+  const envScene = new THREE.Scene(); envScene.background = new THREE.Color(0x050505);
+  const panel = (w, h, c, k, pos, rot) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); p.position.set(...pos); p.rotation.set(...rot); envScene.add(p); };
+  panel(9, 2.4, 0xffffff, 3.2, [0, 6, 0], [Math.PI / 2, 0, 0]);           // overhead softbox strip
+  panel(9, 0.7, 0xffffff, 2.2, [0, 3.2, -6], [0, 0, 0]);                  // back strip
+  panel(9, 0.7, 0xffffff, 2.2, [0, 3.2, 6], [0, Math.PI, 0]);             // front strip
+  panel(0.8, 4, 0xffe3b0, 1.6, [7, 2.5, 0], [0, -Math.PI / 2, 0]);        // warm side
+  panel(0.8, 4, 0xbfd2e6, 1.4, [-7, 2.5, 0], [0, Math.PI / 2, 0]);        // cool side
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(envScene, 0.035).texture;
+
+  // stage: mirror-dark floor with faint gold engineering grid
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x080807, roughness: 0.92, metalness: 0.0, transparent: true, opacity: 0.88, envMapIntensity: 0.04 }));
+  floor.rotation.x = -Math.PI / 2; floor.renderOrder = 1; scene.add(floor);
+  const shadowCatch = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.6 }));
+  shadowCatch.rotation.x = -Math.PI / 2; shadowCatch.position.y = 0.001; shadowCatch.receiveShadow = true; shadowCatch.renderOrder = 2; scene.add(shadowCatch);
+  const grid = new THREE.GridHelper(40, 80, 0xfcce20, 0xfcce20); grid.material.transparent = true; grid.material.opacity = 0.045; grid.position.y = 0.003; grid.renderOrder = 3; scene.add(grid);
+  const stripMat = new THREE.MeshBasicMaterial({ color: 0xfcce20 });
+  [-6, 6].forEach(z => { const s = new THREE.Mesh(new THREE.BoxGeometry(14, 0.02, 0.05), stripMat); s.position.set(-2, 0.01, z); scene.add(s); });
+
+  scene.add(new THREE.HemisphereLight(0xc8d6e0, 0x0a0a08, 0.2));
+  const key = new THREE.DirectionalLight(0xffe3b0, 2.2); key.position.set(5, 8, 6); key.castShadow = true;
+  key.shadow.mapSize.set(4096, 4096); key.shadow.camera.left = -8; key.shadow.camera.right = 8; key.shadow.camera.top = 8; key.shadow.camera.bottom = -8; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02; key.shadow.radius = 3; scene.add(key);
+  const rim = new THREE.DirectionalLight(0xbfd2e6, 1.6); rim.position.set(-7, 3, -5); scene.add(rim);
+  const top = new THREE.SpotLight(0xfff1d6, 18, 14, 0.5, 0.8, 1.6); top.position.set(0, 7, 0); top.target.position.set(0, 0, 0); scene.add(top); scene.add(top.target);
+
+  // real car model (Nimaxo), painted by region in tools/stl_to_car.py
+  const D = window.__PFF_CAR;
+  const MATS = [
+    new THREE.MeshPhysicalMaterial({ color: 0x0c0d0f, metalness: 0.55, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.06 }),   // paint
+    new THREE.MeshPhysicalMaterial({ color: 0xb4bcc2, metalness: 0.92, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05 }),   // silver
+    new THREE.MeshPhysicalMaterial({ color: 0x00a19b, metalness: 0.15, roughness: 0.28, clearcoat: 1, emissive: 0x0b3f3a }),        // teal
+    new THREE.MeshStandardMaterial({ color: 0x0b0b0c, metalness: 0.35, roughness: 0.48 }),                                           // carbon
+    new THREE.MeshStandardMaterial({ color: 0x151515, metalness: 0.0, roughness: 0.88, envMapIntensity: 0.4 }),                     // rubber
+    new THREE.MeshStandardMaterial({ color: 0x2c2e33, metalness: 0.9, roughness: 0.32 }),                                            // rim
+    new THREE.MeshStandardMaterial({ color: 0xfcce20, metalness: 0.5, roughness: 0.4, emissive: 0x3a2c00 }),                        // gold ring
+  ];
+  MATS.forEach(m => { m.side = THREE.DoubleSide; });
+  const b64 = s => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u.buffer; };
+  const GEOS = D.groups.map(g => {
+    const q = new Uint16Array(b64(g.pos)), p = new Float32Array(q.length);
+    for (let i = 0; i < q.length; i++) { const a = i % 3; p[i] = D.lo[a] + (q[i] / 65535) * (D.hi[a] - D.lo[a]); }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(p, 3));
+    geo.setAttribute("normal", new THREE.BufferAttribute(new Int8Array(b64(g.nrm)), 3, true));
+    return { geo, mat: g.mat };
+  });
+  const XOFF = -(D.wheels[0].cx + D.wheels[2].cx) / 2;   // centre the wheelbase on x = 0
+  function makeCar(helmetColor, mirror) {
+    const g = new THREE.Group(), inner = new THREE.Group(); inner.position.x = XOFF; g.add(inner);
+    GEOS.forEach(({ geo, mat }) => { const o = new THREE.Mesh(geo, MATS[mat]); o.castShadow = !mirror; o.receiveShadow = !mirror; inner.add(o); });
+    const hm = new THREE.MeshPhysicalMaterial({ color: helmetColor, metalness: 0.2, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.04, side: THREE.DoubleSide });
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.125, 40, 24), hm); head.scale.set(1.15, 1, 0.95); head.castShadow = !mirror;
+    const visor = new THREE.Mesh(new THREE.SphereGeometry(0.128, 40, 12, Math.PI - 0.75, 1.5, 1.15, 0.38), new THREE.MeshPhysicalMaterial({ color: 0x050607, metalness: 0.9, roughness: 0.08, clearcoat: 1, side: THREE.DoubleSide }));
+    head.add(visor);
+    head.position.set(HELMET[0], HELMET[1], 0); inner.add(head);
+    D.wheels.forEach(w => {                                  // smooth gold ring on each outer sidewall
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(w.R * 0.8, 0.011, 8, 96), MATS[6]);
+      ring.position.set(w.cx, w.cy, w.zs * (w.zout + 0.004)); inner.add(ring);
+    });
+    if (mirror) g.scale.y = -1;
+    return g;
+  }
+  const HELMET = [0.36, 0.7];
+  const carK = makeCar(0xfcce20), carR = makeCar(0x2b6cd6);
+  const carKm = makeCar(0xfcce20, true), carRm = makeCar(0x2b6cd6, true);
+  scene.add(carK); scene.add(carR); scene.add(carKm); scene.add(carRm);
+
+  const ease = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const lerp = (a, b, p) => a + (b - a) * p;
+  function renderAt(t) {
+    let look;
+    if (t < 3.55) {                      // A: lateral dolly along the car
+      const p = ease(Math.min(1, t / 3.55));
+      carK.position.set(0, 0, 0); carR.visible = false;
+      cam.position.set(lerp(5.2, 1.2, p), 1.55, 6.6); look = [lerp(0.55, -1.0, p), 0.42, 0];
+    } else if (t < 5.5) {                // B: push into the cockpit
+      const p = ease(Math.min(1, (t - 3.55) / 1.95));
+      carK.position.set(0, 0, 0); carR.visible = false;
+      cam.position.set(lerp(3.7, 3.0, p), lerp(2.25, 1.95, p), lerp(3.6, 3.0, p)); look = [0.05, 0.55, 0];
+    } else {                             // C: two identical cars, high front three-quarter
+      const p = ease(Math.min(1, (t - 5.5) / 2.2));
+      carK.position.set(0, 0, -1.35); carR.visible = true; carR.position.set(0, 0, 1.35);
+      cam.position.set(lerp(10.6, 9.6, p), lerp(4.7, 4.25, p), lerp(0.6, 0.0, p)); look = [-0.2, 0.05, 0];
+    }
+    carKm.position.copy(carK.position); carRm.position.copy(carR.position); carRm.visible = carR.visible;
+    cam.lookAt(look[0], look[1], look[2]);
+    renderer.render(scene, cam);
+  }
+  window.__pffRender = window.__pffRender || {};
+  window.__pffRender["s04"] = renderAt;
+  renderAt(0);
+})();
+</script>
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  const wipe = (sel, at, d = 0.5) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.inOut", transformOrigin: "left center" }, at);
+
+  const clock = { t: 0 };
+  tl.to(clock, { t: 7.7, duration: 7.7, ease: "none", onUpdate: () => window.__pffRender && window.__pffRender["s04"] && window.__pffRender["s04"](clock.t) }, 0);
+  rise("#cA", 1.36, 40, 0.45);      // "car" 40.10
+  rise("#cA2", 2.34, 20, 0.36);     // "Mercedes won" 41.08
+  out("#cA", 3.45, 0.25);
+  rise("#cB", 3.92, 40, 0.42);      // "explain" 42.66
+  out("#cB", 5.40, 0.22);
+  rise("#lbR", 5.56, 24, 0.4); rise("#lbK", 5.70, 24, 0.4);   // "George Russell" 44.26
+  rise("#cC", 6.42, 34, 0.42);      // "same machine" 45.16
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["s04-samecar"] = tl;
+  })();
+</script>
+</template>

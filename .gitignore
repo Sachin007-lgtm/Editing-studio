@@ -1,0 +1,93 @@
+# === Excluded channels (Stickman / Who Pays?) ===
+economics-channel/
+.agents/skills/who-pays-editor/
+
+# === Excluded episodes ===
+parc-ferme-films/episodes/e02-rules/
+
+# === Secrets, environments & browser profiles ===
+.env
+.env.*
+!**/.env.example
+.secrets/
+**/.secrets/
+*client_secret*.json
+yt_token*.json
+*.pem
+*.p12
+*.key
+_prof/
+.venv/
+venv/
+
+# === OS, editor & build caches ===
+.DS_Store
+Thumbs.db
+.claude/launch.json
+__pycache__/
+*.pyc
+node_modules/
+.hyperframes/
+.thumbnails/
+.transcode-cache/
+.waveform-cache/
+*.log
+*.bak*
+WARNING
+
+# === Large outputs, snapshots, contact sheets & scratch folders ===
+output/
+deliverables/
+snap/
+snaps/
+snaps2/
+snapshots/
+stills/
+final_verify/
+ba/
+frames/
+frames_hook/
+sheets/
+sheets_*/
+*sheet*.jpg
+rare-car-generator/work/
+parc-ferme-films/research/sources/
+parc-ferme-films/research/photos/
+parc-ferme-films/research/*.jpg
+parc-ferme-films/episodes/*/research/photos/
+parc-ferme-films/episodes/*/research/sheets/
+parc-ferme-films/episodes/*/research/articles/_prof/
+parc-ferme-films/episodes/*/research/*.png
+parc-ferme-films/episodes/*/research/*.jpg
+
+# === Segment copied/cut runtime media (regenerated from assets_shared & manifests) ===
+parc-ferme-films/segments/*/assets/
+!parc-ferme-films/segments/*/assets/transcript.json
+parc-ferme-films/episodes/*/segments/*/assets/
+!parc-ferme-films/episodes/*/segments/*/assets/transcript.json
+rare-car-generator/segments/*/assets/
+!rare-car-generator/segments/*/assets/transcript.json
+saas-demo/**/assets/
+!saas-demo/**/assets/transcript.json
+spain-vlog/assets/
+
+# === Bulk binary media & archives (keep lightweight shared studio assets below) ===
+*.mp4
+*.mp4.part
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.rar
+*.zip
+*.pdf
+
+# Re-include reusable shared studio assets (fonts, 3D F1 car, music beds, overlays)
+!parc-ferme-films/assets_shared/music/*.mp3
+!rare-car-generator/assets_shared/*.wav
+!rare-car-generator/assets_shared/sfx/*.wav
+!rare-car-generator/assets_shared/overlay_*.mp4

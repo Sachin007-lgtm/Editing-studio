@@ -1,0 +1,80 @@
+<template data-composition-id="a6-open" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#00A19B; } .dim { color:rgba(236,228,204,.6); }
+.ov { position:absolute; inset:0; pointer-events:none; }
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:0; height:520px; background:linear-gradient(to top, rgba(10,10,8,.85), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:1000px; background:linear-gradient(to right, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:980px; background:linear-gradient(to left, rgba(10,10,8,.9), rgba(10,10,8,0)); }
+.box { position:absolute; background:rgba(10,10,8,.86); border-left:6px solid #FCCE20; padding:22px 30px 24px; opacity:0; }
+.pill { display:inline-block; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:8px 14px; }
+
+.big { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:150px; line-height:.9; color:#ECE4CC; opacity:0; }
+.mid { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:110px; line-height:.92; color:#ECE4CC; opacity:0; }
+.box .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.26em; color:#FCCE20; text-transform:uppercase; }
+.box .v { font-family:"Bebas Neue"; font-size:84px; line-height:.95; color:#ECE4CC; margin-top:6px; }
+.box .s { font-family:"Barlow"; font-weight:500; font-size:28px; color:rgba(236,228,204,.85); margin-top:8px; max-width:720px; }
+.qwrap { position:absolute; inset:0; background:#0A0A08; }
+.qph { position:absolute; left:120px; top:170px; width:620px; height:740px; overflow:hidden; border:1px solid rgba(236,228,204,.3); }
+.qph img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.qtx { position:absolute; left:830px; top:300px; width:900px; }
+.qtx .who { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#00A19B; text-transform:uppercase; margin-bottom:26px; }
+.qtx .q { font-family:"EB Garamond", serif; font-style:italic; font-size:66px; line-height:1.18; color:#ECE4CC; }
+.qtx .q .w { opacity:0; }
+.gridbg { position:absolute; inset:0; background:#0A0A08; background-image:linear-gradient(rgba(252,206,32,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(252,206,32,.05) 1px, transparent 1px); background-size:60px 60px; }
+.htitle { position:absolute; left:120px; top:150px; }
+.htitle .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#FCCE20; }
+.htitle .t { font-family:"Bebas Neue"; font-size:100px; color:#ECE4CC; line-height:.95; margin-top:6px; }
+
+.sq { width:150px; height:150px; display:flex; align-items:center; justify-content:center; font-family:"Bebas Neue"; font-size:84px; }
+.cap { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.24em; text-transform:uppercase; }
+.chip { font-family:"Bebas Neue"; font-size:56px; padding:10px 24px; line-height:1; }
+</style>
+<div id="root" data-composition-id="a6-open" data-width="1920" data-height="1080" data-duration="18.9">
+<video id="f01_car25" class="clip full" src="assets/clips/f01_car25.mp4" data-start="0.0" data-duration="3.6" muted playsinline preload="auto" style="z-index:1;"></video><video id="f02_smile" class="clip full" src="assets/clips/f02_smile.mp4" data-start="3.6" data-duration="3.0" muted playsinline preload="auto" style="z-index:1;"></video><video id="f03_podium" class="clip full" src="assets/clips/f03_podium.mp4" data-start="6.6" data-duration="3.6" muted playsinline preload="auto" style="z-index:1;"></video><video id="f04_merc" class="clip full" src="assets/clips/f04_merc.mp4" data-start="15.4" data-duration="3.5" muted playsinline preload="auto" style="z-index:1;"></video><div class="gridbg" id="qw" style="opacity:0; z-index:8;"><div id="qw_i" style="position:absolute; inset:0; transform-origin:30% 50%;">
+  <div class="htitle"><div class="k">QATAR · ANOTHER WIN</div><div class="t">TEN GRAND PRIX WINS. <span class="gold">ONE SEASON.</span></div></div>
+  <div style="position:absolute; left:160px; top:480px; display:flex; gap:22px;"><div id="w0" class="sq" style="width:120px; height:120px; font-size:64px; background:#FCCE20; color:#0A0A08; opacity:0;">1</div><div id="w1" class="sq" style="width:120px; height:120px; font-size:64px; background:#FCCE20; color:#0A0A08; opacity:0;">2</div><div id="w2" class="sq" style="width:120px; height:120px; font-size:64px; background:#FCCE20; color:#0A0A08; opacity:0;">3</div><div id="w3" class="sq" style="width:120px; height:120px; font-size:64px; background:#FCCE20; color:#0A0A08; opacity:0;">4</div><div id="w4" class="sq" style="width:120px; height:120px; font-size:64px; background:#FCCE20; color:#0A0A08; opacity:0;">5</div><div id="w5" class="sq" style="width:120px; height:120px; font-size:64px; background:#FCCE20; color:#0A0A08; opacity:0;">6</div><div id="w6" class="sq" style="width:120px; height:120px; font-size:64px; background:#FCCE20; color:#0A0A08; opacity:0;">7</div><div id="w7" class="sq" style="width:120px; height:120px; font-size:64px; background:#FCCE20; color:#0A0A08; opacity:0;">8</div><div id="w8" class="sq" style="width:120px; height:120px; font-size:64px; background:#FCCE20; color:#0A0A08; opacity:0;">9</div><div id="w9" class="sq" style="width:120px; height:120px; font-size:64px; background:#FCCE20; color:#0A0A08; opacity:0;">10</div></div></div></div>
+<div class="ov" style="z-index:6;"><div class="scrim"></div>
+  <div id="a1" class="mid">A YEAR EARLIER, HE THOUGHT<br/>HE MIGHT <span style="color:#00A19B;">LOSE HIS SEAT.</span></div>
+  <div id="a2" class="mid">NOW HE'S THE ONE<br/><span class="gold">EVERYONE HAS TO BEAT.</span></div>
+  <div id="a3" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">In his words</div><div class="v">“JUST THE BEGINNING”</div></div>
+  <div id="a4" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">For 2027</div><div class="v">THE RULES CHANGE AGAIN</div></div>
+</div>
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  const wipe = (sel, at, d = 0.5) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.inOut", transformOrigin: "left center" }, at);
+  rise("#a1", 0.6, 30);
+  out("#a1", 3.36, 0.12);
+  rise("#a2", 3.6, 30);
+  out("#a2", 6.36, 0.12);
+  rise("#a3", 6.7, 30);
+  out("#a3", 10.06, 0.12);
+  rise("#a4", 15.5, 30);
+  tl.to("#qw", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 10.2); tl.to("#qw", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 15.4); tl.fromTo("#qw_i", { scale: 1 }, { scale: 1.035, duration: 5.2, ease: "none" }, 10.2);
+  tl.to(["#w0","#w1","#w2","#w3","#w4","#w5","#w6","#w7","#w8","#w9"], { opacity: 1, duration: 0.15, stagger: 0.14 }, 12.9);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["a6-open"] = tl;
+  })();
+</script>
+</template>

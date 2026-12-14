@@ -1,0 +1,205 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; }
+    .light { position:absolute; inset:0; background:#f6f2f7; overflow:hidden; }
+    .light .o1 { position:absolute; left:-380px; top:-420px; width:1100px; height:1100px; border-radius:50%;
+                 background:radial-gradient(circle, rgba(138,95,120,0.42) 0%, rgba(138,95,120,0) 62%); }
+    .light .o2 { position:absolute; right:-420px; bottom:-520px; width:1200px; height:1200px; border-radius:50%;
+                 background:radial-gradient(circle, rgba(245,166,35,0.40) 0%, rgba(245,166,35,0) 60%); }
+    .light .o3 { position:absolute; right:180px; top:-260px; width:600px; height:600px; border-radius:50%;
+                 background:radial-gradient(circle, rgba(196,140,255,0.22) 0%, rgba(196,140,255,0) 62%); }
+    .light .grid { position:absolute; inset:0; background-image:radial-gradient(rgba(67,43,56,0.10) 1.3px, transparent 1.5px); background-size:30px 30px; }
+    .dark { position:absolute; inset:0; background:#1a1016; overflow:hidden; }
+    .dark .a1 { position:absolute; left:-10%; right:-10%; bottom:-560px; height:1100px; border-radius:50%;
+                background:radial-gradient(ellipse at 50% 50%, rgba(245,166,35,0.55) 0%, rgba(224,138,30,0.18) 35%, rgba(26,16,22,0) 62%); }
+    .dark .a2 { position:absolute; left:-300px; bottom:-500px; width:1300px; height:1000px; border-radius:50%;
+                background:radial-gradient(ellipse, rgba(138,95,120,0.65) 0%, rgba(138,95,120,0) 60%); }
+    .dark .grid { position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size:80px 80px; }
+    .stage { position:absolute; inset:0; perspective:2400px; }
+    .win { position:absolute; left:160px; top:110px; width:1600px; height:900px; border-radius:20px; overflow:hidden; background:#fff;
+           box-shadow:0 0 0 1.5px rgba(67,43,56,0.10), 0 50px 120px rgba(67,43,56,0.26); }
+    .cam { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; }
+    .rec { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+    .poster { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+    .dim { position:absolute; inset:0; background:#f6f2f7; opacity:0; }
+    .lift { position:absolute; overflow:hidden; border-radius:12px; background:#fff; opacity:0; }
+    .lift img { position:absolute; }
+    .ol { position:absolute; overflow:visible; }
+    .ol rect { fill:none; stroke-width:4; }
+    .oltag { position:absolute; font-weight:700; font-size:28px; color:#fff; padding:8px 16px; border-radius:12px; white-space:nowrap; opacity:0; }
+    .kin { position:absolute; left:0; right:0; text-align:center; font-weight:800; letter-spacing:-0.035em; color:#2b1b24; white-space:nowrap; }
+    .kin .w { display:inline-block; margin:0 0.13em; }
+    .acc { background:linear-gradient(100deg, #f5a623 0%, #e08a1e 35%, #8a5f78 70%, #f5a623 100%); background-size:220% 100%;
+           -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .label { position:absolute; left:160px; top:30px; height:58px; display:flex; align-items:center; gap:14px; padding:0 24px 0 12px;
+             background:#fff; border-radius:16px; box-shadow:0 10px 30px rgba(67,43,56,0.12), 0 0 0 1px rgba(67,43,56,0.06);
+             font-weight:800; font-size:30px; color:#2b1b24; white-space:nowrap; opacity:0; }
+    .label .n { font-family:'JetBrains Mono',monospace; font-size:28px; color:#fff; background:#432b38; border-radius:10px; padding:3px 10px; }
+    .cursor { position:absolute; left:0; top:0; width:76px; height:76px; opacity:0; z-index:50; filter:drop-shadow(0 8px 14px rgba(0,0,0,0.35)); }
+    .cursor .hand { transform-origin:30% 10%; }
+    .tag { position:absolute; display:flex; flex-direction:column; gap:4px; padding:16px 22px; background:#fff; border-radius:18px;
+           box-shadow:0 20px 50px rgba(67,43,56,0.20), 0 0 0 1px rgba(67,43,56,0.06); opacity:0; white-space:nowrap; }
+    .tag .k { font-size:28px; font-weight:600; color:#6b5a66; }
+    .tag .v { font-size:40px; font-weight:800; color:#2b1b24; letter-spacing:-0.02em; }
+    .tag .v.mono { font-family:'JetBrains Mono',monospace; font-size:36px; }
+    .chip { position:absolute; display:flex; align-items:center; gap:12px; padding:14px 22px; border-radius:999px; font-weight:800; font-size:30px;
+            white-space:nowrap; opacity:0; box-shadow:0 16px 40px rgba(67,43,56,0.20); }
+    .dot { width:16px; height:16px; border-radius:50%; display:inline-block; }
+    .star { position:absolute; left:860px; top:440px; width:200px; height:200px; opacity:0; }
+    .check { position:absolute; width:180px; height:180px; border-radius:50%; opacity:0;
+             background:radial-gradient(circle at 35% 30%, rgba(255,255,255,0.95), rgba(222,247,234,0.85) 60%, rgba(34,160,107,0.35));
+             box-shadow:0 20px 60px rgba(34,160,107,0.45), inset 0 0 0 3px rgba(255,255,255,0.9); }
+    .check svg { position:absolute; inset:0; }
+    .conf { position:absolute; width:16px; height:26px; border-radius:4px; opacity:0; }
+
+  </style>
+  <div id="root" data-composition-id="carousel" data-width="1920" data-height="1080">
+        <div class="light"><div class="o1" id="carousel-o1"></div><div class="o2" id="carousel-o2"></div><div class="o3"></div><div class="grid"></div></div>
+    <div class="stage" id="car-w1-stage"><div class="win" id="car-w1" style="left:160px;">
+      <div class="cam" id="car-w1-cam"><img class="poster" src="assets/stills/maint.png" alt="" /><video id="car-w1-v" class="clip rec" src="assets/recordings/demo.mp4" muted playsinline data-start="0.0" data-duration="3.84" data-media-start="95.6" data-playback-rate="1.6" data-track-index="1"></video></div><div class="dim" id="car-w1-dim"></div></div></div>
+    <div class="stage" id="car-w2-stage"><div class="win" id="car-w2" style="left:160px;">
+      <div class="cam" id="car-w2-cam"><img class="poster" src="assets/stills/fuel.png" alt="" /><video id="car-w2-v" class="clip rec" src="assets/recordings/demo.mp4" muted playsinline data-start="3.84" data-duration="4.3" data-media-start="102.4" data-playback-rate="1.4" data-track-index="1"></video></div><div class="dim" id="car-w2-dim"></div></div></div>
+    <div class="stage" id="car-w3-stage"><div class="win" id="car-w3" style="left:160px;">
+      <div class="cam" id="car-w3-cam"><img class="poster" src="assets/stills/rbac.png" alt="" /><video id="car-w3-v" class="clip rec" src="assets/recordings/demo.mp4" muted playsinline data-start="8.14" data-duration="3.66" data-media-start="110.2" data-playback-rate="1.2" data-track-index="1"></video></div><div class="dim" id="car-w3-dim"></div></div></div>
+    <div class="star" id="car-star" style="z-index:70;"><svg viewBox="-50 -50 100 100"><path d="M0-50C4-12 12-4 50 0C12 4 4 12 0 50C-4 12-12 4-50 0C-12-4-4-12 0-50Z" fill="url(#sg)"/><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5a623"/><stop offset="1" stop-color="#8a5f78"/></linearGradient></defs></svg></div>
+    <div class="label" id="carousel-lab1"><span class="n">09</span>Maintenance</div>
+    <svg class="ol" id="carousel-ol2" style="left:1228.996px; top:363.999px; width:95.333px; height:178.666px; z-index:15; filter:drop-shadow(0 0 10px #f5a623);" viewBox="0 0 95.333 178.666"><rect x="2" y="2" width="91.333" height="174.666" rx="12" stroke="#f5a623" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <div class="oltag" id="carousel-ol2t" style="left:1228.996px; top:305.999px; background:#f5a623; z-index:16;">Cost per repair</div>
+    <svg class="ol" id="carousel-ol3" style="left:1053.996px; top:538.998px; width:271.999px; height:42.0px; z-index:15; filter:drop-shadow(0 0 10px #432b38);" viewBox="0 0 271.999 42.0"><rect x="2" y="2" width="267.999" height="38.0" rx="12" stroke="#432b38" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <div class="oltag" id="carousel-ol3t" style="left:1053.996px; top:590.998px; background:#432b38; z-index:16;">₹1,350 total</div>
+    <div class="label" id="carousel-lab4"><span class="n">10</span>Fuel & expenses</div>
+    <div class="lift" id="carousel-lift5" style="left:366.666px; top:328.332px; width:1366.661px; height:33.333px; z-index:20;"><img src="assets/stills/fuel.png" alt="" style="width:1599.994px; height:899.996px; left:-206.666px; top:-218.332px;" /></div>
+    <div class="chip" id="carousel-chip6" style="left:560px; top:520px; background:#fff; color:#22a06b; z-index:26;"><span class="dot" style="background:#22a06b"></span>Anti-fraud check · passed</div>
+    <div class="check" id="carousel-chk7" style="left:1250px; top:520px; z-index:40;"><svg viewBox="0 0 180 180"><path d="M52 94 L80 120 L130 64" fill="none" stroke="#22a06b" stroke-width="14" stroke-linecap="butt" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg></div>
+    <div class="conf" id="carousel-chk7c0" style="left:1332px; top:597px; background:#f5a623; z-index:39;"></div>
+    <div class="conf" id="carousel-chk7c1" style="left:1332px; top:597px; background:#8a5f78; z-index:39;"></div>
+    <div class="conf" id="carousel-chk7c2" style="left:1332px; top:597px; background:#22a06b; z-index:39;"></div>
+    <div class="conf" id="carousel-chk7c3" style="left:1332px; top:597px; background:#4f8cff; z-index:39;"></div>
+    <div class="conf" id="carousel-chk7c4" style="left:1332px; top:597px; background:#e08a1e; z-index:39;"></div>
+    <div class="conf" id="carousel-chk7c5" style="left:1332px; top:597px; background:#c48cff; z-index:39;"></div>
+    <div class="conf" id="carousel-chk7c6" style="left:1332px; top:597px; background:#f5a623; z-index:39;"></div>
+    <div class="conf" id="carousel-chk7c7" style="left:1332px; top:597px; background:#8a5f78; z-index:39;"></div>
+    <div class="conf" id="carousel-chk7c8" style="left:1332px; top:597px; background:#22a06b; z-index:39;"></div>
+    <div class="conf" id="carousel-chk7c9" style="left:1332px; top:597px; background:#4f8cff; z-index:39;"></div>
+    <div class="conf" id="carousel-chk7c10" style="left:1332px; top:597px; background:#e08a1e; z-index:39;"></div>
+    <div class="conf" id="carousel-chk7c11" style="left:1332px; top:597px; background:#c48cff; z-index:39;"></div>
+    <div class="conf" id="carousel-chk7c12" style="left:1332px; top:597px; background:#f5a623; z-index:39;"></div>
+    <div class="conf" id="carousel-chk7c13" style="left:1332px; top:597px; background:#8a5f78; z-index:39;"></div>
+    <div class="conf" id="carousel-chk7c14" style="left:1332px; top:597px; background:#22a06b; z-index:39;"></div>
+    <div class="conf" id="carousel-chk7c15" style="left:1332px; top:597px; background:#4f8cff; z-index:39;"></div>
+    <div class="conf" id="carousel-chk7c16" style="left:1332px; top:597px; background:#e08a1e; z-index:39;"></div>
+    <div class="conf" id="carousel-chk7c17" style="left:1332px; top:597px; background:#c48cff; z-index:39;"></div>
+    <div class="label" id="carousel-lab8"><span class="n">11</span>Access control</div>
+    <div class="lift" id="carousel-lift9" style="left:678.331px; top:205.0px; width:1054.996px; height:334.999px; z-index:20;"><img src="assets/stills/rbac.png" alt="" style="width:1599.994px; height:899.996px; left:-518.331px; top:-95.0px;" /></div>
+    <div class="chip" id="carousel-chip10" style="left:1180px; top:830px; background:#fff; color:#4f6bff; z-index:26;"><span class="dot" style="background:#4f6bff"></span>Driver · Trips: view only</div>
+    <div id="car-flood" style="position:absolute; inset:0; background:#1a1016; opacity:0; z-index:80;"></div>
+  </div>
+  <script>
+    function fmtIN(n){ const s=String(n); if(s.length<=3) return s; const last=s.slice(-3); let rest=s.slice(0,-3); const parts=[]; while(rest.length>2){ parts.unshift(rest.slice(-2)); rest=rest.slice(0,-2); } if(rest) parts.unshift(rest); return parts.join(",")+","+last; }
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#carousel-o1", {x:0, y:0}, {x:120, y:60, duration:11.8, ease:"none"}, 0);
+    tl.fromTo("#carousel-o2", {x:0, y:0}, {x:-140, y:-40, duration:11.8, ease:"none"}, 0);
+    tl.set("#car-w1-cam", {x:0.0, y:0.0, scale:0.83333}, 0);
+    tl.set("#car-w1", {x:0, y:0, scale:1, rotationY:0, rotationX:0, opacity:1}, 0);
+    tl.set("#car-w2-cam", {x:0.0, y:0.0, scale:0.83333}, 0);
+    tl.set("#car-w2", {x:0, y:0, scale:1, rotationY:0, rotationX:0, opacity:1}, 0);
+    tl.set("#car-w3-cam", {x:0.0, y:0.0, scale:0.83333}, 0);
+    tl.set("#car-w3", {x:0, y:0, scale:1, rotationY:0, rotationX:0, opacity:1}, 0);
+    tl.set("#car-w1", {x:0, rotationY:0, scale:1}, 0.0);
+    tl.to("#car-w1-dim", {opacity:0.0, duration:0.01, ease:"power2.inOut"}, 0.0);
+    tl.set("#car-w2", {x:1720, rotationY:-38, scale:0.8}, 0.0);
+    tl.to("#car-w2-dim", {opacity:0.55, duration:0.01, ease:"power2.inOut"}, 0.0);
+    tl.set("#car-w3", {x:3400, rotationY:-50, scale:0.7}, 0.0);
+    tl.to("#car-w3-dim", {opacity:0.55, duration:0.01, ease:"power2.inOut"}, 0.0);
+    tl.fromTo("#car-star", {opacity:1, scale:22, rotation:30}, {scale:0, rotation:120, duration:0.5, ease:"power3.out"}, 0);
+    tl.fromTo("#car-w1", {z:-600}, {z:0, duration:0.6, ease:"expo.out"}, 0);
+    tl.fromTo("#carousel-lab1", {opacity:0, clipPath:"inset(0 100% 0 0 round 16px)"}, {opacity:1, clipPath:"inset(0 0% 0 0 round 16px)", duration:0.5, ease:"expo.out"}, 0.2);
+    tl.to("#carousel-lab1", {opacity:0, duration:0.18}, 3.65);
+    tl.set("#carousel-ol2", {opacity:1}, 0);
+    tl.to("#carousel-ol2 rect", {strokeDashoffset:0, duration:0.55, ease:"power2.out"}, 1.2);
+    tl.to("#carousel-ol2", {opacity:0, duration:0.25}, 3.5);
+    tl.fromTo("#carousel-ol2t", {opacity:0, y:12}, {opacity:1, y:0, duration:0.35, ease:"back.out(1.7)"}, 1.45);
+    tl.to("#carousel-ol2t", {opacity:0, duration:0.2}, 3.5);
+    tl.set("#carousel-ol3", {opacity:1}, 0);
+    tl.to("#carousel-ol3 rect", {strokeDashoffset:0, duration:0.55, ease:"power2.out"}, 2.2);
+    tl.to("#carousel-ol3", {opacity:0, duration:0.25}, 3.5);
+    tl.fromTo("#carousel-ol3t", {opacity:0, y:12}, {opacity:1, y:0, duration:0.35, ease:"back.out(1.7)"}, 2.45);
+    tl.to("#carousel-ol3t", {opacity:0, duration:0.2}, 3.5);
+    tl.to("#car-w1", {x:-1720, rotationY:38, scale:0.8, duration:0.6, ease:"power3.inOut"}, 3.7);
+    tl.to("#car-w1-dim", {opacity:0.55, duration:0.6, ease:"power2.inOut"}, 3.7);
+    tl.to("#car-w2", {x:0, rotationY:0, scale:1, duration:0.6, ease:"power3.inOut"}, 3.7);
+    tl.to("#car-w2-dim", {opacity:0.0, duration:0.6, ease:"power2.inOut"}, 3.7);
+    tl.to("#car-w3", {x:1720, rotationY:-38, scale:0.8, duration:0.6, ease:"power3.inOut"}, 3.7);
+    tl.to("#car-w3-dim", {opacity:0.55, duration:0.6, ease:"power2.inOut"}, 3.7);
+    tl.fromTo("#carousel-lab4", {opacity:0, clipPath:"inset(0 100% 0 0 round 16px)"}, {opacity:1, clipPath:"inset(0 0% 0 0 round 16px)", duration:0.5, ease:"expo.out"}, 4.05);
+    tl.to("#carousel-lab4", {opacity:0, duration:0.18}, 7.95);
+    tl.to("#car-w2-dim", {opacity:0.72, duration:0.3, ease:"power2.inOut"}, 5.8);
+    tl.set("#carousel-lift5", {opacity:0, x:0, y:0, scale:1, rotationY:0, boxShadow:"0 0px 0px rgba(67,43,56,0), 0 0 0 0px rgba(138,95,120,0)"}, 0);
+    tl.set("#carousel-lift5", {opacity:1}, 5.86);
+    tl.to("#carousel-lift5", {x:-89.996, y:55.001, scale:1.1, rotationY:0, boxShadow:"0 30px 90px rgba(34,160,107,0.35), 0 0 0 2px rgba(34,160,107,0.8)", duration:0.7, ease:"expo.out"}, 5.86);
+    tl.to("#carousel-lift5", {y:"-=60", scale:0.935, opacity:0, duration:0.28, ease:"power3.in"}, 7.8);
+    tl.fromTo("#carousel-chip6", {opacity:0, scale:0.5}, {opacity:1, scale:1, duration:0.45, ease:"back.out(2)"}, 6.35);
+    tl.to("#carousel-chip6", {opacity:0, scale:0.8, duration:0.2}, 7.8);
+    tl.fromTo("#carousel-chk7", {opacity:0, scale:0.3}, {opacity:1, scale:1, duration:0.55, ease:"back.out(1.7)"}, 7.3);
+    tl.to("#carousel-chk7 path", {strokeDashoffset:0, duration:0.35, ease:"power2.out"}, 7.55);
+    tl.to("#carousel-chk7", {opacity:0, scale:0.8, duration:0.25}, 7.8);
+    tl.set("#carousel-chk7c0", {opacity:0}, 0);
+    tl.fromTo("#carousel-chk7c0", {opacity:1, x:0, y:0, rotation:0, scale:1}, {x:210.0, y:80.0, rotation:200, opacity:0, scale:0.6, duration:1.1, ease:"power3.out", immediateRender:false}, 7.6);
+    tl.set("#carousel-chk7c1", {opacity:0}, 0);
+    tl.fromTo("#carousel-chk7c1", {opacity:1, x:0, y:0, rotation:0, scale:1}, {x:220.079, y:192.136, rotation:240, opacity:0, scale:0.6, duration:1.1, ease:"power3.out", immediateRender:false}, 7.6);
+    tl.set("#carousel-chk7c2", {opacity:0}, 0);
+    tl.fromTo("#carousel-chk7c2", {opacity:1, x:0, y:0, rotation:0, scale:1}, {x:166.931, y:309.761, rotation:280, opacity:0, scale:0.6, duration:1.1, ease:"power3.out", immediateRender:false}, 7.6);
+    tl.set("#carousel-chk7c3", {opacity:0}, 0);
+    tl.fromTo("#carousel-chk7c3", {opacity:1, x:0, y:0, rotation:0, scale:1}, {x:160.5, y:357.994, rotation:320, opacity:0, scale:0.6, duration:1.1, ease:"power3.out", immediateRender:false}, 7.6);
+    tl.set("#carousel-chk7c4", {opacity:0}, 0);
+    tl.fromTo("#carousel-chk7c4", {opacity:1, x:0, y:0, rotation:0, scale:1}, {x:11.933, y:307.688, rotation:360, opacity:0, scale:0.6, duration:1.1, ease:"power3.out", immediateRender:false}, 7.6);
+    tl.set("#carousel-chk7c5", {opacity:0}, 0);
+    tl.fromTo("#carousel-chk7c5", {opacity:1, x:0, y:0, rotation:0, scale:1}, {x:-107.785, y:322.09, rotation:400, opacity:0, scale:0.6, duration:1.1, ease:"power3.out", immediateRender:false}, 7.6);
+    tl.set("#carousel-chk7c6", {opacity:0}, 0);
+    tl.fromTo("#carousel-chk7c6", {opacity:1, x:0, y:0, rotation:0, scale:1}, {x:-151.0, y:341.54, rotation:440, opacity:0, scale:0.6, duration:1.1, ease:"power3.out", immediateRender:false}, 7.6);
+    tl.set("#carousel-chk7c7", {opacity:0}, 0);
+    tl.fromTo("#carousel-chk7c7", {opacity:1, x:0, y:0, rotation:0, scale:1}, {x:-284.309, y:264.633, rotation:480, opacity:0, scale:0.6, duration:1.1, ease:"power3.out", immediateRender:false}, 7.6);
+    tl.set("#carousel-chk7c8", {opacity:0}, 0);
+    tl.fromTo("#carousel-chk7c8", {opacity:1, x:0, y:0, rotation:0, scale:1}, {x:-244.652, y:105.714, rotation:520, opacity:0, scale:0.6, duration:1.1, ease:"power3.out", immediateRender:false}, 7.6);
+    tl.set("#carousel-chk7c9", {opacity:0}, 0);
+    tl.fromTo("#carousel-chk7c9", {opacity:1, x:0, y:0, rotation:0, scale:1}, {x:-283.0, y:80.0, rotation:560, opacity:0, scale:0.6, duration:1.1, ease:"power3.out", immediateRender:false}, 7.6);
+    tl.set("#carousel-chk7c10", {opacity:0}, 0);
+    tl.fromTo("#carousel-chk7c10", {opacity:1, x:0, y:0, rotation:0, scale:1}, {x:-285.122, y:-65.277, rotation:600, opacity:0, scale:0.6, duration:1.1, ease:"power3.out", immediateRender:false}, 7.6);
+    tl.set("#carousel-chk7c11", {opacity:0}, 0);
+    tl.fromTo("#carousel-chk7c11", {opacity:1, x:0, y:0, rotation:0, scale:1}, {x:-133.427, y:-103.647, rotation:640, opacity:0, scale:0.6, duration:1.1, ease:"power3.out", immediateRender:false}, 7.6);
+    tl.set("#carousel-chk7c12", {opacity:0}, 0);
+    tl.fromTo("#carousel-chk7c12", {opacity:1, x:0, y:0, rotation:0, scale:1}, {x:-132.0, y:-148.631, rotation:680, opacity:0, scale:0.6, duration:1.1, ease:"power3.out", immediateRender:false}, 7.6);
+    tl.set("#carousel-chk7c13", {opacity:0}, 0);
+    tl.fromTo("#carousel-chk7c13", {opacity:1, x:0, y:0, rotation:0, scale:1}, {x:-15.753, y:-220.587, rotation:720, opacity:0, scale:0.6, duration:1.1, ease:"power3.out", immediateRender:false}, 7.6);
+    tl.set("#carousel-chk7c14", {opacity:0}, 0);
+    tl.fromTo("#carousel-chk7c14", {opacity:1, x:0, y:0, rotation:0, scale:1}, {x:137.477, y:-228.778, rotation:760, opacity:0, scale:0.6, duration:1.1, ease:"power3.out", immediateRender:false}, 7.6);
+    tl.set("#carousel-chk7c15", {opacity:0}, 0);
+    tl.fromTo("#carousel-chk7c15", {opacity:1, x:0, y:0, rotation:0, scale:1}, {x:122.5, y:-132.176, rotation:800, opacity:0, scale:0.6, duration:1.1, ease:"power3.out", immediateRender:false}, 7.6);
+    tl.set("#carousel-chk7c16", {opacity:0}, 0);
+    tl.fromTo("#carousel-chk7c16", {opacity:1, x:0, y:0, rotation:0, scale:1}, {x:236.505, y:-73.588, rotation:840, opacity:0, scale:0.6, duration:1.1, ease:"power3.out", immediateRender:false}, 7.6);
+    tl.set("#carousel-chk7c17", {opacity:0}, 0);
+    tl.fromTo("#carousel-chk7c17", {opacity:1, x:0, y:0, rotation:0, scale:1}, {x:317.252, y:46.655, rotation:880, opacity:0, scale:0.6, duration:1.1, ease:"power3.out", immediateRender:false}, 7.6);
+    tl.to("#car-w2-dim", {opacity:0.0, duration:0.2, ease:"power2.inOut"}, 7.8);
+    tl.to("#car-w2", {x:-1720, rotationY:38, scale:0.8, duration:0.6, ease:"power3.inOut"}, 8.0);
+    tl.to("#car-w2-dim", {opacity:0.55, duration:0.6, ease:"power2.inOut"}, 8.0);
+    tl.to("#car-w3", {x:0, rotationY:0, scale:1, duration:0.6, ease:"power3.inOut"}, 8.0);
+    tl.to("#car-w3-dim", {opacity:0.0, duration:0.6, ease:"power2.inOut"}, 8.0);
+    tl.to("#car-w1", {x:-1720, rotationY:38, scale:0.8, duration:0.01, ease:"power3.inOut"}, 8.0);
+    tl.to("#car-w1-dim", {opacity:0.55, duration:0.01, ease:"power2.inOut"}, 8.0);
+    tl.to("#car-w1", {opacity:0, duration:0.3}, 8.0);
+    tl.fromTo("#carousel-lab8", {opacity:0, clipPath:"inset(0 100% 0 0 round 16px)"}, {opacity:1, clipPath:"inset(0 0% 0 0 round 16px)", duration:0.5, ease:"expo.out"}, 8.35);
+    tl.to("#carousel-lab8", {opacity:0, duration:0.18}, 11.1);
+    tl.to("#car-w3-dim", {opacity:0.72, duration:0.3, ease:"power2.inOut"}, 9.15);
+    tl.set("#carousel-lift9", {opacity:0, x:0, y:0, scale:1, rotationY:0, boxShadow:"0 0px 0px rgba(67,43,56,0), 0 0 0 0px rgba(138,95,120,0)"}, 0);
+    tl.set("#carousel-lift9", {opacity:1}, 9.24);
+    tl.to("#carousel-lift9", {x:-245.829, y:147.501, scale:1.25, rotationY:0, boxShadow:"0 30px 90px rgba(67,43,56,0.38), 0 0 0 2px rgba(138,95,120,0.55)", duration:0.7, ease:"expo.out"}, 9.24);
+    tl.to("#carousel-lift9", {y:"-=60", scale:1.0625, opacity:0, duration:0.28, ease:"power3.in"}, 11.0);
+    tl.fromTo("#carousel-chip10", {opacity:0, scale:0.5}, {opacity:1, scale:1, duration:0.45, ease:"back.out(2)"}, 9.5);
+    tl.to("#carousel-chip10", {opacity:0, scale:0.8, duration:0.2}, 11.05);
+    tl.to("#car-w3-dim", {opacity:0.0, duration:0.2, ease:"power2.inOut"}, 11.0);
+    tl.to("#car-w2", {scale:0.4, opacity:0, z:-800, duration:0.6, ease:"power3.in"}, 11.1);
+    tl.to("#car-w3", {scale:0.4, opacity:0, z:-800, duration:0.6, ease:"power3.in"}, 11.1);
+    tl.to("#car-flood", {opacity:1, duration:0.45, ease:"power2.inOut"}, 11.3);
+    window.__timelines["carousel"] = tl;
+  </script>
+</template>

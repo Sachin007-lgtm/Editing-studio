@@ -1,0 +1,173 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f7f6fa;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .browser-rig {
+      position: absolute;
+      left: 160px;
+      top: 64px;
+      width: 1600px;
+      height: 900px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid #dfd9e6;
+      box-shadow: 0 24px 60px rgba(43, 27, 36, 0.16);
+      background: #ffffff;
+      z-index: 4;
+    }
+
+    .browser-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1600px;
+      height: 900px;
+      object-fit: cover;
+    }
+
+    .stage-rail {
+      position: absolute;
+      top: 12px;
+      left: 160px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #2b2530;
+      padding: 6px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(43, 27, 36, 0.14);
+      z-index: 12;
+      opacity: 0;
+    }
+
+    .rail-step {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #a9a2b3;
+    }
+
+    .rail-step.active {
+      color: #ffffff;
+      background: #22a06b;
+      padding: 2px 14px;
+      border-radius: 999px;
+    }
+
+    .guard-badge {
+      position: absolute;
+      top: 12px;
+      right: 160px;
+      background: #ffffff;
+      color: #2b2530;
+      border: 1.5px solid #e08a1e;
+      padding: 7px 22px;
+      border-radius: 999px;
+      font-size: 28px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(43, 27, 36, 0.12);
+      z-index: 12;
+      opacity: 0;
+    }
+
+    .lock-focus-box {
+      position: absolute;
+      left: 1296px;
+      top: 318px;
+      width: 442px;
+      height: 110px;
+      border-radius: 12px;
+      border: 2.5px solid #e08a1e;
+      box-shadow: 0 0 0 6px rgba(224, 138, 30, 0.16);
+      pointer-events: none;
+      z-index: 11;
+      opacity: 0;
+    }
+  </style>
+
+  <div data-hf-id="hf-0ixy" id="root" data-composition-id="s3-dispatch" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-lfah" id="s3-rig-map" class="browser-rig">
+      <video data-hf-id="hf-bmow"
+        id="s3-vid-map"
+        class="clip browser-video"
+        src="assets/recordings/rec-02-trips-dispatch.mp4"
+        data-start="0"
+        data-duration="4.2"
+        data-media-start="1.0"
+        muted
+        playsinline
+      ></video>
+    </div>
+
+    <div data-hf-id="hf-ljqs" id="s3-rig-drawer" class="browser-rig" style="opacity: 0;">
+      <video data-hf-id="hf-xwdo"
+        id="s3-vid-drawer"
+        class="clip browser-video"
+        src="assets/recordings/rec-02-trips-dispatch.mp4"
+        data-start="4.1"
+        data-hf-media-start-basis="local"
+        data-duration="9.0"
+        data-media-start="12.0"
+        data-playback-rate="0.52"
+        muted
+        playsinline
+      ></video>
+    </div>
+
+    <div data-hf-id="hf-hcfq" id="s3-lock-focus" class="lock-focus-box" data-layout-ignore></div>
+
+    <div data-hf-id="hf-7dys" id="s3-rail" class="stage-rail">
+      <span data-hf-id="hf-doo7" class="rail-step">Draft</span>
+      <span data-hf-id="hf-k9eq" class="rail-step">→</span>
+      <span data-hf-id="hf-l2to" class="rail-step">Assigned</span>
+      <span data-hf-id="hf-rf5y" class="rail-step">→</span>
+      <span data-hf-id="hf-4roj" id="s3-dispatched" class="rail-step">Dispatched</span>
+    </div>
+
+    <div data-hf-id="hf-n81h" id="s3-badge-guard" class="guard-badge">
+      Capacity &amp; Schedule Lock
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#s3-rig-map",
+      { opacity: 0.78, x: 16 },
+      { opacity: 1, x: 0, duration: 0.34, ease: "power4.out" },
+      0
+    );
+
+    tl.fromTo("#s3-rail", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.2);
+
+    tl.to("#s3-dispatched", { backgroundColor: "#22a06b", color: "#ffffff", padding: "2px 14px", borderRadius: "999px", duration: 0.22 }, 1.8);
+
+    tl.fromTo("#s3-rig-map", { opacity: 1 }, { opacity: 0, duration: 0.24, ease: "power2.in", immediateRender: false }, 4.08);
+    tl.fromTo(
+      "#s3-rig-drawer",
+      { opacity: 0, filter: "blur(4px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.28, ease: "power3.out" },
+      4.1
+    );
+
+    tl.fromTo("#s3-badge-guard", { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.3, ease: "power4.out" }, 6.2);
+
+    tl.fromTo("#s3-lock-focus", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power3.out" }, 9.5);
+
+    tl.fromTo(
+      ["#s3-rail", "#s3-badge-guard", "#s3-lock-focus"],
+      { opacity: 1 },
+      { opacity: 0, duration: 0.2, immediateRender: false },
+      12.78
+    );
+
+    window.__timelines["s3-dispatch"] = tl;
+  </script>
+</template>

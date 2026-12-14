@@ -1,0 +1,126 @@
+<template data-composition-id="a3-runin" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#00A19B; } .dim { color:rgba(236,228,204,.6); }
+.ov { position:absolute; inset:0; pointer-events:none; }
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:0; height:520px; background:linear-gradient(to top, rgba(10,10,8,.85), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:1000px; background:linear-gradient(to right, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:980px; background:linear-gradient(to left, rgba(10,10,8,.9), rgba(10,10,8,0)); }
+.box { position:absolute; background:rgba(10,10,8,.86); border-left:6px solid #FCCE20; padding:22px 30px 24px; opacity:0; }
+.pill { display:inline-block; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:8px 14px; }
+
+.big { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:150px; line-height:.9; color:#ECE4CC; opacity:0; }
+.mid { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:110px; line-height:.92; color:#ECE4CC; opacity:0; }
+.box .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.26em; color:#FCCE20; text-transform:uppercase; }
+.box .v { font-family:"Bebas Neue"; font-size:84px; line-height:.95; color:#ECE4CC; margin-top:6px; }
+.box .s { font-family:"Barlow"; font-weight:500; font-size:28px; color:rgba(236,228,204,.85); margin-top:8px; max-width:720px; }
+.qwrap { position:absolute; inset:0; background:#0A0A08; }
+.qph { position:absolute; left:120px; top:170px; width:620px; height:740px; overflow:hidden; border:1px solid rgba(236,228,204,.3); }
+.qph img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.qtx { position:absolute; left:830px; top:300px; width:900px; }
+.qtx .who { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#00A19B; text-transform:uppercase; margin-bottom:26px; }
+.qtx .q { font-family:"EB Garamond", serif; font-style:italic; font-size:66px; line-height:1.18; color:#ECE4CC; }
+.qtx .q .w { opacity:0; }
+.gridbg { position:absolute; inset:0; background:#0A0A08; background-image:linear-gradient(rgba(252,206,32,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(252,206,32,.05) 1px, transparent 1px); background-size:60px 60px; }
+.htitle { position:absolute; left:120px; top:150px; }
+.htitle .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#FCCE20; }
+.htitle .t { font-family:"Bebas Neue"; font-size:100px; color:#ECE4CC; line-height:.95; margin-top:6px; }
+
+.row { position:absolute; left:640px; display:flex; align-items:center; gap:26px; opacity:0; }
+.row .tag { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.22em; padding:8px 16px; color:#0A0A08; }
+.row .tx { font-family:"Bebas Neue"; font-size:64px; color:#ECE4CC; line-height:1; }
+.sq { width:150px; height:150px; display:flex; align-items:center; justify-content:center; font-family:"Bebas Neue"; font-size:84px; }
+.cap { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.24em; text-transform:uppercase; }
+.chk { display:flex; align-items:center; gap:22px; font-family:"Bebas Neue"; font-size:74px; color:#ECE4CC; opacity:0; line-height:1.05; }
+.chk i { font-style:normal; width:54px; height:54px; border:3px solid #FCCE20; display:flex; align-items:center; justify-content:center; font-size:48px; color:#0A0A08; background:#FCCE20; }
+.box .v { max-width:1500px; }</style>
+<div id="root" data-composition-id="a3-runin" data-width="1920" data-height="1080" data-duration="59.97">
+<video id="c81_madrid" class="clip full" src="assets/clips/c81_madrid.mp4" data-start="0.0" data-duration="3.2" muted playsinline preload="auto" style="z-index:1;"></video><video id="c82_esp_helmet" class="clip full" src="assets/clips/c82_esp_helmet.mp4" data-start="3.2" data-duration="3.7" muted playsinline preload="auto" style="z-index:1;"></video><video id="c83_baku" class="clip full" src="assets/clips/c83_baku.mp4" data-start="6.9" data-duration="3.3" muted playsinline preload="auto" style="z-index:1;"></video><video id="c84_baku_onb" class="clip full" src="assets/clips/c84_baku_onb.mp4" data-start="10.2" data-duration="3.0" muted playsinline preload="auto" style="z-index:1;"></video><video id="c85_cars" class="clip full" src="assets/clips/c85_cars.mp4" data-start="13.2" data-duration="4.0" muted playsinline preload="auto" style="z-index:1;"></video><video id="c86_lights2" class="clip full" src="assets/clips/c86_lights2.mp4" data-start="17.2" data-duration="2.7" muted playsinline preload="auto" style="z-index:1;"></video><video id="c87_sgp" class="clip full" src="assets/clips/c87_sgp.mp4" data-start="19.9" data-duration="3.8" muted playsinline preload="auto" style="z-index:1;"></video><video id="c88_sgp2" class="clip full" src="assets/clips/c88_sgp2.mp4" data-start="23.7" data-duration="4.8" muted playsinline preload="auto" style="z-index:1;"></video><video id="c89_austin" class="clip full" src="assets/clips/c89_austin.mp4" data-start="33.7" data-duration="3.1" muted playsinline preload="auto" style="z-index:1;"></video><video id="c90_garage" class="clip full" src="assets/clips/c90_garage.mp4" data-start="36.8" data-duration="3.4" muted playsinline preload="auto" style="z-index:1;"></video><video id="c91_hug2" class="clip full" src="assets/clips/c91_hug2.mp4" data-start="40.2" data-duration="1.9" muted playsinline preload="auto" style="z-index:1;"></video><video id="c92_helmet_dark" class="clip full" src="assets/clips/c92_helmet_dark.mp4" data-start="53.3" data-duration="3.7" muted playsinline preload="auto" style="z-index:1;"></video><video id="c93_cockpit" class="clip full" src="assets/clips/c93_cockpit.mp4" data-start="57.0" data-duration="2.97" muted playsinline preload="auto" style="z-index:1;"></video><div class="gridbg" id="cmp" style="opacity:0; z-index:8;"><div id="cmp_i" style="position:absolute; inset:0; transform-origin:30% 50%;">
+  <div class="htitle"><div class="k">THE RUN-IN</div><div class="t">EVERY WEEKEND</div></div>
+  <div id="cA" class="box" style="left:160px; bottom:330px; border-left-color:#00A19B; opacity:0;"><div class="k" style="color:#00A19B;">Russell</div><div class="v" style="font-size:96px;">NEEDS SOMETHING<br/>SPECIAL</div></div>
+  <div id="cB" class="box" style="left:1000px; bottom:330px; opacity:0;"><div class="k">Antonelli</div><div class="v" style="font-size:96px;">KEEPS<br/>SCORING</div></div></div></div><div class="gridbg" id="clinch" style="opacity:0; z-index:8;"><div id="clinch_i" style="position:absolute; inset:0; transform-origin:30% 50%;">
+  <div class="htitle"><div class="k">AUSTIN · THE TITLE MATHS</div><div class="t">HE COULD <span class="gold">CLINCH IT HERE</span></div></div>
+  <div style="position:absolute; left:160px; top:420px; width:1560px;">
+    <div id="cr1" style="display:flex; align-items:center; border-top:2px solid rgba(236,228,204,.25); padding:26px 0; opacity:0;">
+      <div style="width:620px;"><div class="cap" style="color:#00A19B;">Russell needed to finish</div><div class="bebas" style="font-size:80px;">P9 OR LOWER</div></div>
+      <div id="cx1" style="opacity:0;"><div class="cap" style="color:rgba(236,228,204,.6);">He finished</div><div class="bebas" style="font-size:80px;">P8 <span style="color:#ECE4CC; opacity:.5;">✕</span></div></div></div>
+    <div id="cr2" style="display:flex; align-items:center; border-top:2px solid rgba(236,228,204,.25); border-bottom:2px solid rgba(236,228,204,.25); padding:26px 0; opacity:0;">
+      <div style="width:620px;"><div class="cap" style="color:#00A19B;">Hamilton needed to finish</div><div class="bebas" style="font-size:80px;">OUTSIDE THE TOP 4</div></div>
+      <div id="cx2" style="opacity:0;"><div class="cap" style="color:rgba(236,228,204,.6);">He finished</div><div class="bebas" style="font-size:80px;">P4 <span style="color:#ECE4CC; opacity:.5;">✕</span></div></div></div>
+    <div id="cmiss" class="bebas gold" style="font-size:84px; margin-top:34px; opacity:0;">BOTH MISS BY A SINGLE PLACE.</div>
+  </div></div></div>
+<div class="ov" style="z-index:6;"><div class="scrim"></div>
+  <div id="v1" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Spain · an early virtual safety car</div><div class="v">JUMPS NORRIS. WINS AGAIN.</div></div>
+  <div id="v2" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Baku · in his words</div><div class="v">“THE WORST WEEKEND OF THE SEASON FOR ME”</div><div class="s">He still salvages fifth</div></div>
+  <div id="v3" class="big">THE RUN-IN.</div>
+  <div id="v4" class="box" style="left:96px; bottom:200px; border-left-color:#00A19B;"><div class="k" style="color:#00A19B;">Next race</div><div class="v">RUSSELL'S ENGINE FAILS</div></div>
+  <div id="v5" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Antonelli</div><div class="v">P2</div></div>
+  <div id="v6" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Singapore · new upgrade · in his words</div><div class="v">“VERY DIFFICULT”</div></div>
+  <div id="v7" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Singapore</div><div class="v">STILL ON THE PODIUM</div><div class="s">Russell finishes ninth</div></div>
+  <div id="v8" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Austin</div><div class="v">LEAD: OVER 100 POINTS</div></div>
+  <div id="v9" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Pole · Toto Wolff calls it</div><div class="v">“A MIRACLE LAP”</div></div>
+  <div id="v10" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Austin</div><div class="v">AND HE WINS</div></div>
+  <div id="v11" class="mid">SO THE CELEBRATION<br/><span class="gold">HAS TO WAIT.</span></div>
+  <div id="v12" class="big">ONE MORE RACE.</div>
+  <div id="v13" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">All he needs now</div><div class="v">NINTH PLACE</div></div>
+</div>
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  const wipe = (sel, at, d = 0.5) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.inOut", transformOrigin: "left center" }, at);
+  rise("#v1", 0.1, 30);
+  out("#v1", 6.66, 0.12);
+  rise("#v2", 6.9, 30);
+  out("#v2", 12.96, 0.12);
+  rise("#v3", 13.2, 30);
+  out("#v3", 14.36, 0.12);
+  rise("#v4", 14.6, 30);
+  out("#v4", 16.96, 0.12);
+  rise("#v5", 17.2, 30);
+  out("#v5", 19.66, 0.12);
+  rise("#v6", 19.9, 30);
+  out("#v6", 24.56, 0.12);
+  rise("#v7", 24.8, 30);
+  out("#v7", 28.36, 0.12);
+  rise("#v8", 33.7, 30);
+  out("#v8", 36.56, 0.12);
+  rise("#v9", 36.8, 30);
+  out("#v9", 39.96, 0.12);
+  rise("#v10", 40.2, 30);
+  out("#v10", 41.96, 0.12);
+  rise("#v11", 53.3, 30);
+  out("#v11", 55.26, 0.12);
+  rise("#v12", 55.5, 30);
+  out("#v12", 56.76, 0.12);
+  rise("#v13", 57.0, 30);
+  tl.to("#cmp", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 28.5); tl.to("#cmp", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 33.7); tl.fromTo("#cmp_i", { scale: 1 }, { scale: 1.035, duration: 5.2, ease: "none" }, 28.5);
+  rise("#cA", 28.7, 24); rise("#cB", 31.3, 24);
+  tl.to("#clinch", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 42.1); tl.to("#clinch", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 53.3); tl.fromTo("#clinch_i", { scale: 1 }, { scale: 1.035, duration: 11.2, ease: "none" }, 42.1);
+  tl.to("#cr1", { opacity: 1, duration: 0.3 }, 45.2); tl.to("#cr2", { opacity: 1, duration: 0.3 }, 47.3);
+  tl.to("#cx1", { opacity: 1, duration: 0.25 }, 50.3); tl.to("#cx2", { opacity: 1, duration: 0.25 }, 50.8);
+  rise("#cmiss", 51.3, 20);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["a3-runin"] = tl;
+  })();
+</script>
+</template>

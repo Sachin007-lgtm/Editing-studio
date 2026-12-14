@@ -1,0 +1,117 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f7f6fa;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .browser-rig {
+      position: absolute;
+      left: 160px;
+      top: 64px;
+      width: 1600px;
+      height: 900px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid #dfd9e6;
+      box-shadow: 0 24px 60px rgba(43, 27, 36, 0.16);
+      background: #ffffff;
+      z-index: 4;
+      opacity: 0;
+    }
+
+    .browser-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1600px;
+      height: 900px;
+      object-fit: cover;
+    }
+
+    .margin-badge {
+      position: absolute;
+      top: 12px;
+      right: 160px;
+      background: #2b2530;
+      color: #ffffff;
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-size: 28px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(43, 27, 36, 0.14);
+      z-index: 12;
+      opacity: 0;
+    }
+
+    .badge-green {
+      border: 1.5px solid #22a06b;
+    }
+
+    .badge-amber {
+      border: 1.5px solid #e08a1e;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s6-billing" data-width="1920" data-height="1080">
+    <!-- Part A (0.0s - 4.85s local = 51.05s - 55.90s global): Billing & Receivables Ageing -->
+    <div id="s6-rig-bill" class="browser-rig">
+      <video
+        id="s6-vid-bill"
+        class="clip browser-video"
+        src="assets/recordings/rec-07-billing-and-roi.mp4"
+        data-start="0"
+        data-duration="4.9"
+        data-media-start="0.8"
+        data-playback-rate="1.15"
+        muted
+        playsinline
+      ></video>
+    </div>
+
+    <!-- Part B (4.85s - 8.60s local = 55.90s - 59.65s global): Revenue vs Fuel Cashflow -->
+    <div id="s6-rig-rev" class="browser-rig">
+      <video
+        id="s6-vid-rev"
+        class="clip browser-video"
+        src="assets/recordings/rec-01b-dashboard.mp4"
+        data-start="4.85"
+        data-hf-media-start-basis="local"
+        data-duration="3.75"
+        data-media-start="0.4"
+        muted
+        playsinline
+      ></video>
+    </div>
+
+    <div id="s6-pill-bill" class="margin-badge badge-green">
+      Customer Statements &amp; Ageing
+    </div>
+
+    <div id="s6-pill-cash" class="margin-badge badge-amber">
+      Clear, Trackable Cashflow
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Part A: Uncropped 1:1 Billing UI arrives cleanly (NO blank cut flash, NO zoom creep)
+    tl.fromTo("#s6-rig-bill", { opacity: 0.78, y: 14 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 0);
+    // 2.45s (53.50s global — right on "customer statements" 53.54s!)
+    tl.fromTo("#s6-pill-bill", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.28, ease: "power3.out" }, 2.42);
+    tl.fromTo("#s6-pill-bill", { opacity: 1 }, { opacity: 0, duration: 0.16, immediateRender: false }, 4.66);
+    tl.fromTo("#s6-rig-bill", { opacity: 1 }, { opacity: 0, duration: 0.18, immediateRender: false }, 4.7);
+
+    // Part B: 4.85s (55.90s global — exact "turning daily fleet miles..." 55.94s!)
+    tl.fromTo("#s6-rig-rev", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 4.85);
+    // 6.80s (57.85s global — exact "clear, trackable cash flow" 57.90s!)
+    tl.fromTo("#s6-pill-cash", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.28, ease: "power3.out" }, 6.75);
+    tl.fromTo("#s6-pill-cash", { opacity: 1 }, { opacity: 0, duration: 0.18, immediateRender: false }, 8.35);
+
+    window.__timelines["s6-billing"] = tl;
+  </script>
+</template>

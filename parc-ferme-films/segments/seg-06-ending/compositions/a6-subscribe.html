@@ -1,0 +1,102 @@
+<template data-composition-id="a6-subscribe" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#00A19B; } .dim { color:rgba(236,228,204,.6); }
+.ov { position:absolute; inset:0; pointer-events:none; }
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:0; height:520px; background:linear-gradient(to top, rgba(10,10,8,.85), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:1000px; background:linear-gradient(to right, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:980px; background:linear-gradient(to left, rgba(10,10,8,.9), rgba(10,10,8,0)); }
+.box { position:absolute; background:rgba(10,10,8,.86); border-left:6px solid #FCCE20; padding:22px 30px 24px; opacity:0; }
+.pill { display:inline-block; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:8px 14px; }
+
+.big { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:150px; line-height:.9; color:#ECE4CC; opacity:0; }
+.mid { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:110px; line-height:.92; color:#ECE4CC; opacity:0; }
+.box .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.26em; color:#FCCE20; text-transform:uppercase; }
+.box .v { font-family:"Bebas Neue"; font-size:84px; line-height:.95; color:#ECE4CC; margin-top:6px; }
+.box .s { font-family:"Barlow"; font-weight:500; font-size:28px; color:rgba(236,228,204,.85); margin-top:8px; max-width:720px; }
+.qwrap { position:absolute; inset:0; background:#0A0A08; }
+.qph { position:absolute; left:120px; top:170px; width:620px; height:740px; overflow:hidden; border:1px solid rgba(236,228,204,.3); }
+.qph img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.qtx { position:absolute; left:830px; top:300px; width:900px; }
+.qtx .who { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#00A19B; text-transform:uppercase; margin-bottom:26px; }
+.qtx .q { font-family:"EB Garamond", serif; font-style:italic; font-size:66px; line-height:1.18; color:#ECE4CC; }
+.qtx .q .w { opacity:0; }
+.gridbg { position:absolute; inset:0; background:#0A0A08; background-image:linear-gradient(rgba(252,206,32,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(252,206,32,.05) 1px, transparent 1px); background-size:60px 60px; }
+.htitle { position:absolute; left:120px; top:150px; }
+.htitle .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#FCCE20; }
+.htitle .t { font-family:"Bebas Neue"; font-size:100px; color:#ECE4CC; line-height:.95; margin-top:6px; }
+
+.sq { width:150px; height:150px; display:flex; align-items:center; justify-content:center; font-family:"Bebas Neue"; font-size:84px; }
+.cap { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.24em; text-transform:uppercase; }
+.chip { font-family:"Bebas Neue"; font-size:56px; padding:10px 24px; line-height:1; }
+
+.chip2 { display:flex; align-items:center; gap:12px; padding:14px 26px 14px 20px; border:2px solid rgba(236,228,204,.4); border-radius:40px;
+         font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.12em; text-transform:uppercase; color:#ECE4CC; opacity:0; transform-origin:50% 100%; }
+.br2 { position:absolute; width:46px; height:46px; border:0 solid #FCCE20; }
+.br2.a { left:0; top:0; border-top-width:3px; border-left-width:3px; } .br2.b { right:0; top:0; border-top-width:3px; border-right-width:3px; }
+.br2.c { left:0; bottom:0; border-bottom-width:3px; border-left-width:3px; } .br2.d { right:0; bottom:0; border-bottom-width:3px; border-right-width:3px; }
+</style>
+<div id="root" data-composition-id="a6-subscribe" data-width="1920" data-height="1080" data-duration="8.0">
+
+<div id="es" style="position:absolute; inset:0;">
+  <div style="position:absolute; left:130px; top:250px; width:820px;">
+    <div id="uk" class="lab gold" style="font-size:26px; letter-spacing:.4em; opacity:0;">Up next on Parc Fermé Films</div>
+    <div id="ut" class="bebas" style="font-size:112px; line-height:.92; margin-top:24px; opacity:0;">THE SEASON F1'S<br/>NEW RULES<br/><span class="gold">TURNED UPSIDE DOWN</span></div>
+    <div id="ul" style="width:110px; height:3px; background:#FCCE20; margin:38px 0 36px; transform-origin:left;"></div>
+    <div id="uc" style="display:flex; gap:16px;"><div id="ch0" class="chip2" style=""><svg viewBox="0 0 24 24" width="34" height="34"><path d="M7 11v9H4v-9h3zm2 9h7.5a2 2 0 0 0 2-1.6l1.2-6A2 2 0 0 0 17.7 10H14l.7-3.4a1.6 1.6 0 0 0-2.9-1.2L9 10.2V20z" fill="currentColor"/></svg>Like</div><div id="ch1" class="chip2" style=""><svg viewBox="0 0 24 24" width="34" height="34"><path d="M14 5l7 7-7 7v-4.2c-5 0-8.3 1.6-10.5 5 .9-5 3.8-9.8 10.5-10.8V5z" fill="currentColor"/></svg>Share</div><div id="ch2" class="chip2" style="background:#FCCE20; color:#0A0A08; border-color:#FCCE20;"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 22a2.2 2.2 0 0 0 2.2-2.2H9.8A2.2 2.2 0 0 0 12 22zm6.5-6V11a6.5 6.5 0 0 0-5-6.3V4a1.5 1.5 0 0 0-3 0v.7a6.5 6.5 0 0 0-5 6.3v5l-2 2v1h17v-1l-2-2z" fill="currentColor"/></svg>Subscribe</div></div>
+    <div id="un" style="font-family:'Barlow'; font-size:26px; color:rgba(236,228,204,.62); margin-top:24px; opacity:0;">Only if you enjoyed this one. Thanks for watching.</div>
+  </div>
+  <div id="tz" style="position:absolute; left:1010px; top:300px; width:800px; height:450px; opacity:0;">
+    <div class="cap" style="position:absolute; left:0; top:-46px; font-size:22px; letter-spacing:.3em; color:rgba(236,228,204,.6);"><span class="gold">▶ TEASER</span> · next film</div>
+    <div style="position:absolute; inset:0; overflow:hidden; background:#000; border:2px solid rgba(252,206,32,.85);">
+      <video id="t1" class="clip" src="assets/clips/t01_grid.mp4" data-start="0.5" data-duration="1.95" muted playsinline preload="auto" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover;"></video>
+      <div id="tart" style="position:absolute; inset:0; background:#1c1d22; opacity:0; overflow:hidden;">
+        <img id="tarti" src="assets/images/art_pf1.png" style="position:absolute; left:50px; top:0; width:700px; transform-origin:50% 10%;" />
+      </div>
+      <video id="t2" class="clip" src="assets/clips/t02_onboard.mp4" data-start="4.65" data-duration="1.6" muted playsinline preload="auto" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover;"></video>
+      <video id="t3" class="clip" src="assets/clips/f04_merc.mp4" data-start="6.25" data-duration="1.75" muted playsinline preload="auto" style="position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover;"></video>
+    </div>
+    <div style="position:absolute; left:0; right:0; bottom:-14px; height:3px; background:rgba(236,228,204,.18);"><div id="tbar" style="height:3px; width:100%; background:#FCCE20; transform-origin:left;"></div></div>
+  </div>
+</div>
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  const wipe = (sel, at, d = 0.5) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.inOut", transformOrigin: "left center" }, at);
+
+  rise("#uk", 0.15, 16, 0.4);
+  rise("#ut", 0.35, 30, 0.6);
+  tl.fromTo("#ul", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 0.9);
+  [0, 1, 2].forEach(i => tl.fromTo("#ch" + i, { opacity: 0, scale: 0.6, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(2.2)" }, 2.1 + i * 0.22));
+  tl.to("#un", { opacity: 1, duration: 0.5 }, 3.0);
+  tl.to("#ch2", { scale: 1.06, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut" }, 3.9);
+  tl.fromTo("#tz", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.45);
+  tl.fromTo("#tbar", { scaleX: 0 }, { scaleX: 1, duration: 7.0, ease: "none" }, 0.5);
+  tl.to("#tart", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 2.45); tl.to("#tart", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 4.65);
+  tl.fromTo("#tarti", { scale: 1.0, y: 0 }, { scale: 1.35, y: 10, duration: 2.2, ease: "power1.inOut" }, 2.45);
+  tl.to("#es", { opacity: 0, duration: 0.5 }, 7.45);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["a6-subscribe"] = tl;
+  })();
+</script>
+</template>

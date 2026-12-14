@@ -1,0 +1,196 @@
+<template data-composition-id="s03-twist-reversal" data-width="1920" data-height="1080">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0a0a0c;
+    }
+    .full-media {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .split-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 72px;
+      background: rgba(8, 8, 10, 0.48);
+      opacity: 0;
+      z-index: 16;
+    }
+    .side-card {
+      width: 580px;
+      background: #f5f0e2;
+      padding: 20px 20px 26px 20px;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.88);
+      text-align: center;
+      opacity: 0;
+    }
+    .side-card img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+    .side-label {
+      margin-top: 16px;
+      font-family: "Archivo Black", "Montserrat", sans-serif;
+      font-size: 40px;
+      color: #161513;
+    }
+    .side-tag {
+      margin-top: 6px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #8b261b;
+    }
+    .scrim-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 240px;
+      background: linear-gradient(to top, rgba(6, 6, 8, 0.82) 0%, rgba(6, 6, 8, 0.25) 58%, transparent 100%);
+      z-index: 18;
+      pointer-events: none;
+    }
+    .rise-danger {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      bottom: 84px;
+      text-align: center;
+      opacity: 0;
+      z-index: 24;
+      font-family: "Archivo Black", "Montserrat", sans-serif;
+      font-size: 56px;
+      letter-spacing: 0.05em;
+      color: #ff4f3d;
+      text-shadow: 0 4px 0 rgba(0, 0, 0, 0.96), 0 8px 24px rgba(0, 0, 0, 0.96);
+    }
+    .ledger-sheet {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 1300px;
+      margin-left: -650px;
+      margin-top: -290px;
+      background: #f5eedb;
+      color: #161513;
+      padding: 44px 52px;
+      border: 2px solid #c9be9f;
+      box-shadow: 0 34px 85px rgba(0, 0, 0, 0.88);
+      z-index: 20;
+    }
+    .ledger-title {
+      font-family: "Archivo Black", "Montserrat", sans-serif;
+      font-size: 44px;
+      border-bottom: 3px solid #161513;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      color: #161513;
+    }
+    .ledger-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      white-space: nowrap;
+      padding: 16px 0;
+      border-bottom: 1px dashed #9d927b;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .ledger-stamp {
+      position: absolute;
+      left: 50%;
+      top: 665px;
+      margin-left: -345px;
+      background: #f5eedb;
+      border: 6px solid #c92a2a;
+      color: #c92a2a;
+      padding: 10px 28px;
+      font-family: "Archivo Black", "Montserrat", sans-serif;
+      font-size: 42px;
+      letter-spacing: 0.08em;
+      opacity: 0;
+      z-index: 25;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s03-twist-reversal" data-width="1920" data-height="1080">
+    <!-- 0.00-3.20s: Pit Reporter & Crew + Champion(0.78s)/Nobody(2.06s) -->
+    <video id="vid-pits-long" class="clip full-media" src="assets/clips/clip_kuhlmann_pits_long.mp4" data-start="0" data-duration="3.20" muted playsinline preload="auto" style="z-index:2;"></video>
+    <!-- 3.20-5.90s: Pro Stock Launch -->
+    <video id="vid-tree-launch" class="clip full-media" src="assets/clips/clip_prostock_launch_tree.mp4" data-start="3.20" data-duration="2.70" muted playsinline preload="auto" style="z-index:3;"></video>
+
+    <div id="split-stage" class="clip split-stage" data-start="0" data-duration="5.90">
+      <div id="card-champ" class="side-card">
+        <img src="assets/images/still-darl-glidden-face.jpg" alt="Bob Glidden" />
+        <div class="side-label">THE CHAMPION</div>
+        <div class="side-tag">199 MPH</div>
+      </div>
+      <div id="card-nobody" class="side-card">
+        <img src="assets/images/still-kuhlmann-face.jpg" alt="Bill Kuhlmann" />
+        <div class="side-label">THE PRIVATEER</div>
+        <div class="side-tag">202.24 MPH</div>
+      </div>
+    </div>
+
+    <!-- 5.90-10.75s: Round 1 Exit ("out of the race(7.94) in the very first round(9.72)") -->
+    <video id="vid-r1-finish" class="clip full-media" src="assets/clips/clip_darl_race_finish.mp4" data-start="5.90" data-duration="4.85" muted playsinline preload="auto" style="z-index:4;"></video>
+    <div id="ovr-r1" class="clip" data-start="5.90" data-duration="4.85" style="position:absolute; inset:0; z-index:14;">
+      <div class="scrim-bottom" data-layout-ignore></div>
+      <div id="lbl-r1" class="rise-danger">Out In Round One</div>
+    </div>
+
+    <!-- 10.75-15.98s: Official Record Ledger ("never(14.86) made the record book(15.68)") -->
+    <div id="beat-ledger" class="clip" data-start="10.75" data-duration="5.23" style="position:absolute; inset:0; z-index:6;">
+      <img src="assets/images/workbench-desk.jpg" class="full-media" data-layout-ignore />
+      <div id="ledger-sheet" class="ledger-sheet">
+        <div class="ledger-title">IHRA &amp; NHRA RECORD BOOKS</div>
+        <div id="ledger-row-1" class="ledger-line"><span>NHRA RECORD</span><span>BOB GLIDDEN · 191.32 MPH</span></div>
+        <div id="ledger-row-2" class="ledger-line"><span>IHRA RECORD (1988)</span><span>RICKIE SMITH · 191.48 MPH</span></div>
+        <div id="ledger-row-3" class="ledger-line" style="color: #8b261b;"><span>DARLINGTON · MAR 1987</span><span>GLIDDEN 199 MPH · ABSENT</span></div>
+      </div>
+      <div id="ledger-stamp" class="ledger-stamp">NEVER MADE THE RECORD BOOK</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // "the champion(0.78)" -> #card-champ rises right at 0.72s
+    // "the nobody(2.06)" -> #card-nobody rises right at 2.00s
+    tl.fromTo("#split-stage", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.inOut" }, 0.65);
+    tl.fromTo("#card-champ", { opacity: 0, y: 44, rotation: -3 }, { opacity: 1, y: 0, rotation: -1.5, duration: 0.38, ease: "power3.out" }, 0.72);
+    tl.fromTo("#card-nobody", { opacity: 0, y: 44, rotation: 3 }, { opacity: 1, y: 0, rotation: 1.5, duration: 0.38, ease: "power3.out" }, 2.00);
+    tl.to("#split-stage", { opacity: 0, y: -14, duration: 0.35, ease: "power2.inOut" }, 5.45);
+
+    // "out of the race(7.94) in the very first round(9.72)" -> rises right at 7.88s
+    tl.fromTo("#lbl-r1", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 7.88);
+    tl.to("#lbl-r1", { opacity: 0, y: -10, duration: 0.30, ease: "power2.inOut" }, 10.35);
+
+    // Ledger glides onto workbench at 10.75; red stamp reveals cleanly on "immortal / never made the record book"
+    tl.fromTo("#beat-ledger", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.inOut" }, 10.75);
+    tl.fromTo("#ledger-sheet", { opacity: 0, y: 70, rotation: 1.5 }, { opacity: 1, y: 0, rotation: -0.6, duration: 0.50, ease: "power3.out" }, 10.80);
+    tl.fromTo("#ledger-row-1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }, 11.40);
+    tl.fromTo("#ledger-row-2", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }, 12.15);
+    tl.fromTo("#ledger-row-3", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }, 12.90);
+    tl.fromTo("#ledger-stamp", { opacity: 0, y: 24, rotation: -4 }, { opacity: 1, y: 0, rotation: -2.8, duration: 0.36, ease: "power3.out" }, 14.30);
+    tl.to("#beat-ledger", { opacity: 0, duration: 0.32, ease: "power2.inOut" }, 15.65);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s03-twist-reversal"] = tl;
+  </script>
+</template>

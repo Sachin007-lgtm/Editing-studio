@@ -1,0 +1,185 @@
+<template data-composition-id="s04-three-questions" data-width="1920" data-height="1080">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0a0a0c;
+    }
+    .full-media {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .q-row {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      top: 320px;
+      display: flex;
+      gap: 44px;
+      z-index: 15;
+    }
+    .q-card {
+      flex: 1;
+      background: #f5eedb;
+      color: #161513;
+      padding: 36px 32px;
+      border-top: 8px solid #ffd400;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.88);
+      text-align: center;
+      opacity: 0;
+    }
+    .q-num {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: #8b261b;
+      margin-bottom: 16px;
+    }
+    .q-text {
+      font-family: "Archivo Black", "Montserrat", sans-serif;
+      font-size: 40px;
+      line-height: 1.22;
+      color: #161513;
+    }
+    .scrim-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 240px;
+      background: linear-gradient(to top, rgba(6, 6, 8, 0.82) 0%, rgba(6, 6, 8, 0.25) 58%, transparent 100%);
+      z-index: 18;
+      pointer-events: none;
+    }
+    .rise-caption {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      bottom: 84px;
+      text-align: center;
+      opacity: 0;
+      z-index: 24;
+      font-family: "Archivo Black", "Montserrat", sans-serif;
+      font-size: 52px;
+      letter-spacing: 0.04em;
+      color: #ffd400;
+      text-shadow: 0 4px 0 rgba(0, 0, 0, 0.96), 0 8px 24px rgba(0, 0, 0, 0.96);
+    }
+    .polaroid-float {
+      position: absolute;
+      left: 50%;
+      top: 120px;
+      width: 780px;
+      margin-left: -390px;
+      background: #f6f1e4;
+      padding: 18px 18px 26px 18px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+      z-index: 20;
+    }
+    .polaroid-float img {
+      width: 100%;
+      height: 490px;
+      object-fit: cover;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s04-three-questions" data-width="1920" data-height="1080">
+    <!-- 0.00-3.80s: 3 Minimal Cards ("answer(1.68) three(1.96) questions(2.34)") -->
+    <div id="beat-q-overview" class="clip" data-start="0" data-duration="3.80" style="position:absolute; inset:0; z-index:2;">
+      <img src="assets/images/workbench-desk.jpg" class="full-media" data-layout-ignore />
+      <div class="q-row">
+        <div id="q-card-1" class="q-card">
+          <div class="q-num">01</div>
+          <div class="q-text">TWO RULE BOOKS</div>
+        </div>
+        <div id="q-card-2" class="q-card">
+          <div class="q-num">02</div>
+          <div class="q-text">PRIVATEER 202.24</div>
+        </div>
+        <div id="q-card-3" class="q-card">
+          <div class="q-num">03</div>
+          <div class="q-text">GLIDDEN'S 199</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3.80-8.60s: Pro Stock Run 1 ("NHRA(4.82) champion racing at an IHRA(7.04) race") -->
+    <video id="vid-q1-race" class="clip full-media" src="assets/clips/clip_prostock_run1.mp4" data-start="3.80" data-duration="4.80" muted playsinline preload="auto" style="z-index:3;"></video>
+    <!-- 8.60-13.00s: Glidden Thunderbird Staging ("with an engine(9.42) far bigger") -->
+    <video id="vid-q1-stage" class="clip full-media" src="assets/clips/clip_glidden_stage_tbird.mp4" data-start="8.60" data-duration="4.40" muted playsinline preload="auto" style="z-index:4;"></video>
+    <div id="ovr-q1" class="clip" data-start="3.80" data-duration="9.20" style="position:absolute; inset:0; z-index:14;">
+      <div id="q1-polaroid" class="polaroid-float">
+        <img id="q1-pol-img" src="assets/images/glidden-working-2005.jpg" alt="Bob Glidden engine bay" />
+      </div>
+      <div class="scrim-bottom" data-layout-ignore></div>
+      <div id="q1-lbl" class="rise-caption">NHRA 500 CU IN vs IHRA NO LIMIT</div>
+    </div>
+
+    <!-- 13.00-16.80s: Pits ("paid(14.48) out of his own pocket(16.26)") -->
+    <video id="vid-q2-race" class="clip full-media" src="assets/clips/clip_kuhlmann_pits.mp4" data-start="13.00" data-duration="3.80" muted playsinline preload="auto" style="z-index:5;"></video>
+    <!-- 16.80-20.10s: Trailer 202.24 More to Come -->
+    <video id="vid-q2-trailer" class="clip full-media" src="assets/clips/clip_kuhlmann_202_trailer.mp4" data-start="16.80" data-duration="3.30" muted playsinline preload="auto" style="z-index:6;"></video>
+    <div id="ovr-q2" class="clip" data-start="13.00" data-duration="7.10" style="position:absolute; inset:0; z-index:15;">
+      <div id="q2-polaroid" class="polaroid-float">
+        <img id="q2-pol-img" src="assets/images/still-kuhlmann-camaro.jpg" alt="Bill Kuhlmann Camaro" />
+      </div>
+      <div class="scrim-bottom" data-layout-ignore></div>
+      <div id="q2-lbl" class="rise-caption">Out Of His Own Pocket</div>
+    </div>
+
+    <!-- 20.10-23.50s: Starting Tree Racing ("Glidden's 199(20.78) at least make history?(22.50)") -->
+    <video id="vid-q3-tree" class="clip full-media" src="assets/clips/clip_gator_tree_race.mp4" data-start="20.10" data-duration="3.40" muted playsinline preload="auto" style="z-index:7;"></video>
+    <!-- 23.50-26.40s: Glidden Chutes ("stranger than you think") -->
+    <video id="vid-q3-chutes" class="clip full-media" src="assets/clips/clip_glidden_chutes.mp4" data-start="23.50" data-duration="2.90" muted playsinline preload="auto" style="z-index:8;"></video>
+    <div id="ovr-q3" class="clip" data-start="20.10" data-duration="6.30" style="position:absolute; inset:0; z-index:16;">
+      <div id="q3-polaroid" class="polaroid-float">
+        <img id="q3-pol-img" src="assets/images/pdf-glidden-wheelsup.png" alt="Bob Glidden Thunderbird" />
+      </div>
+      <div class="scrim-bottom" data-layout-ignore></div>
+      <div id="q3-lbl" class="rise-caption">Did 199 Make History?</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // "three(1.96) questions(2.34)" -> cards rise in sync with "three questions"
+    tl.fromTo("#beat-q-overview", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.inOut" }, 0);
+    tl.fromTo("#q-card-1", { opacity: 0, y: 48, rotation: -3 }, { opacity: 1, y: 0, rotation: -1.6, duration: 0.38, ease: "power3.out" }, 1.45);
+    tl.fromTo("#q-card-2", { opacity: 0, y: 48, rotation: 2 }, { opacity: 1, y: 0, rotation: 0.6, duration: 0.38, ease: "power3.out" }, 1.85);
+    tl.fromTo("#q-card-3", { opacity: 0, y: 48, rotation: 3 }, { opacity: 1, y: 0, rotation: 1.8, duration: 0.38, ease: "power3.out" }, 2.25);
+    tl.to("#beat-q-overview", { opacity: 0, duration: 0.32, ease: "power2.inOut" }, 3.45);
+
+    // "NHRA(4.82)" -> caption rises at 4.78s; "engine(9.42)" -> Polaroid rises at 9.36s
+    tl.fromTo("#q1-lbl", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 4.78);
+    tl.fromTo("#q1-polaroid", { opacity: 0, y: 54, scale: 0.95, rotation: 4 }, { opacity: 1, y: 0, scale: 1, rotation: 1.8, duration: 0.45, ease: "power3.out" }, 9.35);
+    tl.fromTo("#q1-pol-img", { scale: 1 }, { scale: 1.06, duration: 3.3, ease: "sine.inOut" }, 9.35);
+    tl.to("#q1-polaroid", { opacity: 0, y: -20, duration: 0.35, ease: "power2.inOut" }, 12.55);
+    tl.to("#q1-lbl", { opacity: 0, y: -10, duration: 0.32, ease: "power2.inOut" }, 12.55);
+
+    // "paid(14.48)... pocket(16.26)" -> Camaro Polaroid at 13.70, caption rises right at 14.44s!
+    tl.fromTo("#q2-polaroid", { opacity: 0, y: 54, scale: 0.95, rotation: -4 }, { opacity: 1, y: 0, scale: 1, rotation: -1.8, duration: 0.45, ease: "power3.out" }, 13.70);
+    tl.fromTo("#q2-pol-img", { scale: 1 }, { scale: 1.06, duration: 5.8, ease: "sine.inOut" }, 13.70);
+    tl.fromTo("#q2-lbl", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 14.44);
+    tl.to("#q2-polaroid", { opacity: 0, y: -20, duration: 0.35, ease: "power2.inOut" }, 19.65);
+    tl.to("#q2-lbl", { opacity: 0, y: -10, duration: 0.32, ease: "power2.inOut" }, 19.65);
+
+    // "199(20.78) at least make history?(22.50)" -> rises right at 20.72s
+    tl.fromTo("#q3-polaroid", { opacity: 0, y: 54, scale: 0.95, rotation: 3 }, { opacity: 1, y: 0, scale: 1, rotation: 1.5, duration: 0.45, ease: "power3.out" }, 20.25);
+    tl.fromTo("#q3-pol-img", { scale: 1 }, { scale: 1.06, duration: 5.5, ease: "sine.inOut" }, 20.25);
+    tl.fromTo("#q3-lbl", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 20.72);
+    tl.to("#q3-polaroid", { opacity: 0, y: -20, duration: 0.35, ease: "power2.inOut" }, 25.95);
+    tl.to("#q3-lbl", { opacity: 0, y: -10, duration: 0.32, ease: "power2.inOut" }, 25.95);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s04-three-questions"] = tl;
+  </script>
+</template>

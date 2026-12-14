@@ -1,0 +1,23 @@
+{
+ "c10_austria_crash": {
+  "src": "y8aSmmH7iHY",
+  "src_in_orig": 30.5,
+  "src_in": 29.96,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "c12_kimi_onboard25": {
+  "src": "y8aSmmH7iHY",
+  "src_in_orig": 40.5,
+  "src_in": 35.43,
+  "speed": 1.0,
+  "how": "near-5s"
+ },
+ "c16_teammates": {
+  "src": "QGeQCoAp3zI",
+  "src_in_orig": 55.4,
+  "src_in": 55.26,
+  "speed": 1.0,
+  "how": "fit"
+ }
+}

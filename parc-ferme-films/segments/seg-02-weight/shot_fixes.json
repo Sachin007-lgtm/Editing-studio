@@ -1,0 +1,107 @@
+{
+ "e01_melb_aerial": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 319.2,
+  "src_in": 329.5,
+  "speed": 1.0,
+  "how": "near+11s"
+ },
+ "e02_melb_city": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 355.2,
+  "src_in": 347.6,
+  "speed": 1.0,
+  "how": "near-8s"
+ },
+ "e06_jpn_car": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 403.2,
+  "src_in": 405.02,
+  "speed": 1.0,
+  "how": "span2"
+ },
+ "e08_mia_car": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 422.2,
+  "src_in": 412.82,
+  "speed": 1.0,
+  "how": "near-10s"
+ },
+ "e10_head_down": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 436.7,
+  "src_in": 438.34,
+  "speed": 1.0,
+  "how": "near+3s"
+ },
+ "e12_gravel": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 551.2,
+  "src_in": 551.78,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "e13_crash_again": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 263.2,
+  "src_in": 262.6,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "e15_car_corner": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 515.2,
+  "src_in": 525.88,
+  "speed": 1.0,
+  "how": "near+12s"
+ },
+ "e18_toto_meeting": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 475.2,
+  "src_in": 478.7,
+  "speed": 0.98,
+  "how": "near+3s-slow"
+ },
+ "e20_bra_onboard": {
+  "src": "-o7fAgMnOZA",
+  "src_in_orig": 54.2,
+  "src_in": 53.04,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "e24_bra_kimi": {
+  "src": "-o7fAgMnOZA",
+  "src_in_orig": 76.2,
+  "src_in": 76.26,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "e25_toto_shout": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 253.7,
+  "src_in": 249.08,
+  "speed": 1.0,
+  "how": "near-6s"
+ },
+ "e26_kimi_side": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 317.5,
+  "src_in": 323.24,
+  "speed": 0.918,
+  "how": "near+6s-slow"
+ },
+ "e27_merc_star": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 543.2,
+  "src_in": 546.2,
+  "speed": 1.0,
+  "how": "near+4s"
+ },
+ "e28_onboard_new": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 567.2,
+  "src_in": 567.64,
+  "speed": 1.0,
+  "how": "fit"
+ }
+}

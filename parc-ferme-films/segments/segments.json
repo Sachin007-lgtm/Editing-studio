@@ -1,0 +1,37 @@
+[
+ {
+  "id": "seg-00-cold-open",
+  "start": 0,
+  "end": 55.0
+ },
+ {
+  "id": "seg-01-gamble",
+  "start": 55.0,
+  "end": 234.44
+ },
+ {
+  "id": "seg-02-weight",
+  "start": 234.44,
+  "end": 392.13
+ },
+ {
+  "id": "seg-03-reset",
+  "start": 392.13,
+  "end": 812.4
+ },
+ {
+  "id": "seg-04-how",
+  "start": 812.4,
+  "end": 876.2
+ },
+ {
+  "id": "seg-05-crown",
+  "start": 876.2,
+  "end": 972.4
+ },
+ {
+  "id": "seg-06-ending",
+  "start": 972.4,
+  "end": 1037.53
+ }
+]

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape"
+  data-composition-variables='[{"id":"color-ground","type":"color","label":"Ground","default":"#0A0A08"},{"id":"color-gold","type":"color","label":"PFF Gold","default":"#FCCE20"},{"id":"color-cream","type":"color","label":"Cream","default":"#ECE4CC"},{"id":"color-accent","type":"color","label":"Story accent","default":"#00A19B"}]'>
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
+<script src="assets/lib/gsap.min.js"></script>
+
+<style>* { margin:0; padding:0; box-sizing:border-box; } html,body { width:1920px; height:1080px; overflow:hidden; background:#0A0A08; } #root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; }</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="83.518" data-width="1920" data-height="1080">
+<div id="h-s0-open" class="clip" data-composition-id="s0-open" data-composition-src="compositions/s0-open.html" data-start="0.0" data-duration="20.86" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:1; transform:translateX(0px);"></div>
+<div id="h-s1-finish" class="clip" data-composition-id="s1-finish" data-composition-src="compositions/s1-finish.html" data-start="20.86" data-duration="16.24" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:2; transform:translateX(0px);"></div>
+<div id="h-s2-gp" class="clip" data-composition-id="s2-gp" data-composition-src="compositions/s2-gp.html" data-start="37.1" data-duration="21.56" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:3; transform:translateX(0px);"></div>
+<div id="h-s3-question" class="clip" data-composition-id="s3-question" data-composition-src="compositions/s3-question.html" data-start="58.66" data-duration="24.858" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:4; transform:translateX(0px);"></div>
+<div id="h-frame-a" class="clip" data-composition-id="frame-a" data-composition-src="compositions/frame-a.html" data-start="0" data-duration="83.518" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index:500;"></div>
+<audio id="vo" class="clip" src="assets/audio/vo.wav" data-start="0" data-duration="83.518" data-volume="1.0" data-track-index="3"></audio>
+<audio id="bgm" class="clip" src="assets/audio/bgm.wav" data-start="0" data-duration="83.518" data-volume="0.13" data-track-index="4"></audio>
+</div>
+<script>window.__timelines = window.__timelines || {}; window.__timelines["main"] = gsap.timeline({ paused: true });</script>
+</body></html>

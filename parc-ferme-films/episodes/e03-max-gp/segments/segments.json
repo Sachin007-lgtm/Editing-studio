@@ -1,0 +1,51 @@
+[
+ {
+  "id": "seg-00-cold-open",
+  "start": 0.0,
+  "end": 83.518,
+  "dur": 83.518,
+  "words": 249
+ },
+ {
+  "id": "seg-01-voice",
+  "start": 83.518,
+  "end": 237.51,
+  "dur": 153.992,
+  "words": 432
+ },
+ {
+  "id": "seg-02-arguments",
+  "start": 237.51,
+  "end": 473.336,
+  "dur": 235.826,
+  "words": 652
+ },
+ {
+  "id": "seg-03-peak",
+  "start": 473.336,
+  "end": 573.701,
+  "dur": 100.365,
+  "words": 260
+ },
+ {
+  "id": "seg-04-crack",
+  "start": 573.701,
+  "end": 747.06,
+  "dur": 173.359,
+  "words": 485
+ },
+ {
+  "id": "seg-05-last-race",
+  "start": 747.06,
+  "end": 889.953,
+  "dur": 142.893,
+  "words": 392
+ },
+ {
+  "id": "seg-06-ending",
+  "start": 889.953,
+  "end": 997.757,
+  "dur": 107.804,
+  "words": 305
+ }
+]

@@ -1,0 +1,85 @@
+<template data-composition-id="frame-a" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#00A19B; } .dim { color:rgba(236,228,204,.6); }
+.ov { position:absolute; inset:0; pointer-events:none; }
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:0; height:520px; background:linear-gradient(to top, rgba(10,10,8,.85), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:1000px; background:linear-gradient(to right, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:980px; background:linear-gradient(to left, rgba(10,10,8,.9), rgba(10,10,8,0)); }
+.box { position:absolute; background:rgba(10,10,8,.86); border-left:6px solid #FCCE20; padding:22px 30px 24px; opacity:0; }
+.pill { display:inline-block; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:8px 14px; }
+
+#root { background:transparent !important; }
+.sh-t { position:absolute; left:0; right:0; top:0; height:130px; background:linear-gradient(to bottom, rgba(10,10,8,.55), rgba(10,10,8,0)); }
+.sh-b { position:absolute; left:0; right:0; bottom:0; height:110px; background:linear-gradient(to top, rgba(10,10,8,.6), rgba(10,10,8,0)); }
+.br { position:absolute; width:64px; height:64px; border-color:#FCCE20; border-style:solid; border-width:0; }
+.br.tl { left:40px; top:40px; border-top-width:3px; border-left-width:3px; }
+.br.tr { right:40px; top:40px; border-top-width:3px; border-right-width:3px; }
+.br.bl { left:40px; bottom:40px; border-bottom-width:3px; border-left-width:3px; }
+.br.brr { right:40px; bottom:40px; border-bottom-width:3px; border-right-width:3px; }
+.hmark { position:absolute; left:70px; top:62px; display:flex; align-items:center; gap:14px; }
+.hmark img { width:54px; height:54px; }
+.hmark .nm { font-family:"Barlow Condensed"; font-weight:600; font-size:19px; letter-spacing:.34em; color:#ECE4CC; }
+.htag { position:absolute; right:78px; top:76px; font-family:"Barlow Condensed"; font-weight:600; font-size:20px; letter-spacing:.26em; color:rgba(236,228,204,.85); text-transform:uppercase; opacity:0; white-space:nowrap; }
+.htag b { color:#FCCE20; font-weight:600; margin-right:14px; }
+.prog { position:absolute; left:80px; right:80px; bottom:66px; height:2px; background:rgba(236,228,204,.2); }
+.prog .f { position:absolute; left:0; top:0; height:2px; background:#FCCE20; }
+.prog .t { position:absolute; top:-6px; width:2px; height:14px; background:rgba(236,228,204,.45); }
+.prog .t.on { background:#FCCE20; }
+.prog .s { position:absolute; top:-30px; font-family:"Barlow Condensed"; font-weight:600; font-size:17px; letter-spacing:.22em; color:rgba(236,228,204,.72); white-space:nowrap; }
+.prog .s.on { color:#FCCE20; }
+</style>
+<div id="root" data-composition-id="frame-a" data-width="1920" data-height="1080" data-duration="83.518">
+
+<div class="sh-t"></div><div class="sh-b" style="opacity:0"></div>
+<div class="br tl"></div><div class="br tr"></div><div class="br bl"></div><div class="br brr"></div>
+<div class="hmark"><img src="assets/images/pf_logo.png" alt="PF" /><div class="nm">PARC FERMÉ FILMS</div></div>
+<div class="prog" style="opacity:0"><div id="pfill" class="f" style="width:0.000%"></div><div class="t on" style="left:0.000%"></div><div class="s on" style="left:calc(0.000% + 10px)">COLD OPEN</div><div class="t" style="left:14.286%"></div><div class="s" style="left:calc(14.286% + 10px)">I · VOICE IN HIS EAR</div><div class="t" style="left:28.571%"></div><div class="s" style="left:calc(28.571% + 10px)">II · THE ARGUMENTS</div><div class="t" style="left:42.857%"></div><div class="s" style="left:calc(42.857% + 10px)">III · THE PEAK</div><div class="t" style="left:57.143%"></div><div class="s" style="left:calc(57.143% + 10px)">IV · THE CRACK</div><div class="t" style="left:71.429%"></div><div class="s" style="left:calc(71.429% + 10px)">V · THE LAST RACE</div><div class="t" style="left:85.714%"></div><div class="s" style="left:calc(85.714% + 10px)">ENDING</div></div>
+<div id="tg0" class="clip" data-start="0.0" data-duration="20.86" style="position:absolute; inset:0;"><div id="tg0i" class="htag"><b>ABU DHABI GP</b>6 DECEMBER 2026</div></div>
+<div id="tg1" class="clip" data-start="20.86" data-duration="16.24" style="position:absolute; inset:0;"><div id="tg1i" class="htag"><b>ABU DHABI GP</b>FINAL LAPS</div></div>
+<div id="tg2" class="clip" data-start="58.66" data-duration="2.44" style="position:absolute; inset:0;"><div id="tg2i" class="htag"><b>ABU DHABI GP</b>2021</div></div>
+<div id="tg3" class="clip" data-start="61.1" data-duration="2.4" style="position:absolute; inset:0;"><div id="tg3i" class="htag"><b>SPANISH GP</b>2016</div></div>
+<div id="tg4" class="clip" data-start="63.5" data-duration="5.2" style="position:absolute; inset:0;"><div id="tg4i" class="htag"><b>RED BULL</b>TEAM RADIO</div></div>
+<div id="tg5" class="clip" data-start="68.7" data-duration="5.05" style="position:absolute; inset:0;"><div id="tg5i" class="htag"><b>RED BULL</b>2016–2026</div></div>
+<div id="dip" style="position:absolute; inset:0; background:#0A0A08; opacity:0;"></div>
+
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  const wipe = (sel, at, d = 0.5) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.inOut", transformOrigin: "left center" }, at);
+  tl.fromTo("#tg0i", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 0.04);
+  tl.fromTo("#tg1i", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 20.9);
+  tl.fromTo("#tg2i", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 58.699999999999996);
+  tl.fromTo("#tg3i", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 61.14);
+  tl.fromTo("#tg4i", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 63.54);
+  tl.fromTo("#tg5i", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, 68.74000000000001);
+  tl.fromTo("#pfill", { width: "0.000%" }, { width: "14.286%", duration: 83.518, ease: "none" }, 0);
+  tl.fromTo([".prog", ".sh-b"], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.25);
+  tl.to([".prog", ".sh-b"], { opacity: 0, duration: 0.9, ease: "power2.inOut" }, 5.0);
+  tl.fromTo([".prog", ".sh-b"], { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 78.018);
+  tl.to([".prog", ".sh-b"], { opacity: 0, duration: 0.9, ease: "power2.inOut" }, 82.918);
+  tl.fromTo("#dip", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power1.in", immediateRender: false }, 83.068);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["frame-a"] = tl;
+  })();
+</script>
+</template>

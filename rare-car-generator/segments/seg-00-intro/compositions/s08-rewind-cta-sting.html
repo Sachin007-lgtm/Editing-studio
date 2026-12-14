@@ -1,0 +1,213 @@
+<template data-composition-id="s08-rewind-cta-sting" data-width="1920" data-height="1080">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0a0a0c;
+    }
+    .full-media {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .rewind-tag {
+      position: absolute;
+      top: 76px;
+      left: 112px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: #ffd400;
+      letter-spacing: 0.12em;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.95);
+      opacity: 0;
+      z-index: 22;
+    }
+    .like-pill {
+      position: absolute;
+      left: 50%;
+      bottom: 116px;
+      width: 390px;
+      margin-left: -195px;
+      background: #faf5e8;
+      color: #111111;
+      border-radius: 999px;
+      padding: 18px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-family: "Archivo Black", "Montserrat", sans-serif;
+      font-size: 36px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      z-index: 24;
+    }
+    .poll-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(8, 8, 10, 0.42);
+      padding: 0 192px;
+      opacity: 0;
+      z-index: 18;
+    }
+    .poll-options {
+      display: flex;
+      gap: 36px;
+      width: 100%;
+    }
+    .poll-card {
+      flex: 1;
+      background: rgba(12, 12, 16, 0.90);
+      border: 3px solid #ffd400;
+      border-radius: 12px;
+      padding: 44px 28px;
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+    }
+    .poll-label {
+      font-family: "Archivo Black", "Montserrat", sans-serif;
+      font-size: 46px;
+      color: #ffd400;
+    }
+    .sub-pill {
+      position: absolute;
+      left: 50%;
+      bottom: 116px;
+      width: 650px;
+      margin-left: -325px;
+      background: #ffffff;
+      color: #111111;
+      border-radius: 999px;
+      padding: 18px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      white-space: nowrap;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85);
+      font-family: "Montserrat", sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      opacity: 0;
+      z-index: 25;
+    }
+    .sub-btn {
+      background: #cc0000;
+      color: #ffffff;
+      padding: 10px 28px;
+      border-radius: 999px;
+      font-size: 30px;
+      font-weight: 800;
+    }
+    .sting-stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 30;
+    }
+    .sting-badge {
+      width: 390px;
+      height: 390px;
+    }
+    .sting-title {
+      margin-top: 26px;
+      font-family: "Archivo Black", "Montserrat", sans-serif;
+      font-size: 64px;
+      color: #ffd400;
+      letter-spacing: 0.05em;
+      text-shadow: 0 8px 26px rgba(0, 0, 0, 0.92);
+    }
+  </style>
+
+  <div id="root" data-composition-id="s08-rewind-cta-sting" data-width="1920" data-height="1080">
+    <!-- 0.00-3.60s: Scoreboard Rewind (clip=4.20s) -->
+    <video id="vid-scoreboard" class="clip full-media" src="assets/clips/clip_darl_scoreboard.mp4" data-start="0" data-duration="3.60" muted playsinline preload="auto" style="z-index:2;"></video>
+    <!-- 3.60-7.00s: Top Fuel Drag Launch (clip=4.00s) -->
+    <video id="vid-topfuel" class="clip full-media" src="assets/clips/clip_darl_topfuel.mp4" data-start="3.60" data-duration="3.40" muted playsinline preload="auto" style="z-index:3;"></video>
+    <!-- 7.00-10.30s: Glidden Launch ("hit like(7.94) right now") -->
+    <video id="vid-glid-like" class="clip full-media" src="assets/clips/clip_glidden_darl_launch.mp4" data-start="7.00" data-duration="3.30" muted playsinline preload="auto" style="z-index:4;"></video>
+
+    <div id="ovr-like" class="clip" data-start="0" data-duration="10.30" style="position:absolute; inset:0; z-index:14;">
+      <div id="rewind-tag" class="rewind-tag">&#9664;&#9664; REWINDING TAPE</div>
+      <div id="like-pill" class="like-pill">
+        <span style="color:#065fd4;">&#9650;</span>
+        <span>HIT LIKE</span>
+      </div>
+    </div>
+
+    <!-- 10.30-15.60s: Pro Stock Run & Celebration -->
+    <video id="vid-poll-race1" class="clip full-media" src="assets/clips/clip_prostock_long_finish.mp4" data-start="10.30" data-duration="5.30" muted playsinline preload="auto" style="z-index:5;"></video>
+    <!-- 15.60-19.60s: Pro Stock Side Pan ("Bad luck?(15.46) The car?(16.50) rulebook?(17.88)") -->
+    <video id="vid-poll-race2" class="clip full-media" src="assets/clips/clip_prostock_side_pan.mp4" data-start="15.60" data-duration="4.00" muted playsinline preload="auto" style="z-index:6;"></video>
+
+    <div id="poll-stage" class="clip poll-stage" data-start="15.20" data-duration="4.60">
+      <div class="poll-options">
+        <div id="poll-1" class="poll-card"><div class="poll-label">BAD LUCK?</div></div>
+        <div id="poll-2" class="poll-card"><div class="poll-label">THE CAR?</div></div>
+        <div id="poll-3" class="poll-card"><div class="poll-label">RULEBOOK?</div></div>
+      </div>
+    </div>
+
+    <!-- 19.60-25.62s: Pro Stock Launch ("repeating the legend(23.48), subscribe(25.36)") -->
+    <video id="vid-sub-race" class="clip full-media" src="assets/clips/clip_prostock_launch_tree.mp4" data-start="19.60" data-duration="6.02" muted playsinline preload="auto" style="z-index:7;"></video>
+    <div id="ovr-sub" class="clip" data-start="23.70" data-duration="2.00" style="position:absolute; inset:0; z-index:17;">
+      <div id="sub-pill" class="sub-pill">
+        <span>RARE CAR STORYS</span>
+        <span class="sub-btn">SUBSCRIBE</span>
+      </div>
+    </div>
+
+    <!-- 25.62-27.82s: Final RARE Channel Sting ("That's(25.96) what this channel is for") -->
+    <div id="beat-sting" class="clip" data-start="25.62" data-duration="2.20" style="position:absolute; inset:0; z-index:10;">
+      <img src="assets/images/bg-blur-tbird.jpg" class="full-media" data-layout-ignore />
+      <div class="sting-stage">
+        <img id="sting-badge" class="sting-badge" src="assets/images/rare-emblem.svg" alt="RARE CAR STORYS" />
+        <div id="sting-title" class="sting-title" data-hold>RARE CAR STORYS</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // "roll(0.72) the tape back" -> rises right at 0.68s
+    tl.fromTo("#rewind-tag", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 0.68);
+    tl.to("#rewind-tag", { opacity: 0, duration: 0.30, ease: "power2.inOut" }, 3.30);
+
+    // "hit(7.94) like(8.08) right now" -> rises RIGHT at 7.90s!
+    tl.fromTo("#like-pill", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 7.90);
+    tl.to("#like-pill", { opacity: 0, y: 12, duration: 0.30, ease: "power2.inOut" }, 9.95);
+
+    // "Bad luck?(15.46)" -> "The car?(16.50)" -> "rule book?(17.88)" — each card rises ON THE EXACT WORD!
+    tl.fromTo("#poll-stage", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.out" }, 15.25);
+    tl.fromTo("#poll-1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 15.40);
+    tl.fromTo("#poll-2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 16.44);
+    tl.fromTo("#poll-3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 17.82);
+    tl.to("#poll-stage", { opacity: 0, y: -12, duration: 0.35, ease: "power2.inOut" }, 19.35);
+
+    // "repeating the legend(23.84), subscribe(25.36)" -> rises right at 23.80s, stays crisp past subscribe!
+    tl.fromTo("#sub-pill", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 23.80);
+    tl.to("#sub-pill", { opacity: 0, y: 12, duration: 0.28, ease: "power2.inOut" }, 25.38);
+
+    // Final Channel Sting ("That's what this channel is for")
+    tl.fromTo("#beat-sting", { opacity: 0 }, { opacity: 1, duration: 0.32, ease: "power2.inOut" }, 25.62);
+    tl.fromTo("#sting-badge", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.40, ease: "power3.out" }, 25.64);
+    tl.fromTo("#sting-title", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 25.72);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s08-rewind-cta-sting"] = tl;
+  </script>
+</template>

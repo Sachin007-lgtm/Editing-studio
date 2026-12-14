@@ -1,0 +1,284 @@
+{
+ "note": "seg-02 local slots",
+ "clips": [
+  {
+   "id": "e01_melb_aerial",
+   "src": "75g-CHdWTTQ",
+   "src_in": 319.2,
+   "slot": [
+    0,
+    4.0
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e02_melb_city",
+   "src": "75g-CHdWTTQ",
+   "src_in": 355.2,
+   "slot": [
+    4.0,
+    8.0
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e03_aus_wet",
+   "src": "fQ3AR5nxgKs",
+   "src_in": 204.2,
+   "slot": [
+    8.0,
+    10.6
+   ],
+   "crop": "1520:855:100:110"
+  },
+  {
+   "id": "e04_aus_onboard",
+   "src": "fQ3AR5nxgKs",
+   "src_in": 214.2,
+   "slot": [
+    10.6,
+    13.1
+   ],
+   "crop": "1520:855:100:110"
+  },
+  {
+   "id": "e05_jpn_onboard",
+   "src": "T95fN3x0JII",
+   "src_in": 8.3,
+   "slot": [
+    13.1,
+    17.6
+   ],
+   "crop": "1600:900:160:180"
+  },
+  {
+   "id": "e06_jpn_car",
+   "src": "75g-CHdWTTQ",
+   "src_in": 403.2,
+   "slot": [
+    17.6,
+    21.4
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e07_mia_onboard",
+   "src": "vGpGrp2kWvQ",
+   "src_in": 14.3,
+   "slot": [
+    21.4,
+    25.0
+   ],
+   "crop": "1400:788:330:105"
+  },
+  {
+   "id": "e08_mia_car",
+   "src": "75g-CHdWTTQ",
+   "src_in": 422.2,
+   "slot": [
+    25.0,
+    28.96
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e09_can_team",
+   "src": "aGlrGkA49dk",
+   "src_in": 54.2,
+   "slot": [
+    28.96,
+    31.9
+   ]
+  },
+  {
+   "id": "e10_head_down",
+   "src": "75g-CHdWTTQ",
+   "src_in": 436.7,
+   "slot": [
+    31.9,
+    34.5
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e11_imola_onboard",
+   "src": "75g-CHdWTTQ",
+   "src_in": 457.7,
+   "slot": [
+    34.5,
+    37.4
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e12_gravel",
+   "src": "75g-CHdWTTQ",
+   "src_in": 551.2,
+   "slot": [
+    37.4,
+    40.4
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e13_crash_again",
+   "src": "75g-CHdWTTQ",
+   "src_in": 263.2,
+   "slot": [
+    45.5,
+    48.4
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e14_aus_save",
+   "src": "fQ3AR5nxgKs",
+   "src_in": 224.2,
+   "slot": [
+    57.6,
+    60.6
+   ],
+   "crop": "1520:855:100:110"
+  },
+  {
+   "id": "e15_car_corner",
+   "src": "75g-CHdWTTQ",
+   "src_in": 515.2,
+   "slot": [
+    68.1,
+    71.6
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e16_monza_grid",
+   "src": "kGMp1Byuwto",
+   "src_in": 10.7,
+   "slot": [
+    81.5,
+    84.5
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e17_engineers",
+   "src": "75g-CHdWTTQ",
+   "src_in": 463.2,
+   "slot": [
+    94.3,
+    96.1
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e18_toto_meeting",
+   "src": "75g-CHdWTTQ",
+   "src_in": 475.2,
+   "slot": [
+    96.1,
+    99.0
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e19_kimi_face",
+   "src": "75g-CHdWTTQ",
+   "src_in": 533.2,
+   "slot": [
+    99.0,
+    100.8
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e20_bra_onboard",
+   "src": "-o7fAgMnOZA",
+   "src_in": 54.2,
+   "slot": [
+    100.8,
+    103.8
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e21_bra_start",
+   "src": "-o7fAgMnOZA",
+   "src_in": 49.2,
+   "slot": [
+    103.8,
+    108.3
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e22_bra_onboard2",
+   "src": "-o7fAgMnOZA",
+   "src_in": 60.2,
+   "slot": [
+    108.3,
+    112.0
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e23_max_onboard",
+   "src": "-o7fAgMnOZA",
+   "src_in": 91.2,
+   "slot": [
+    112.0,
+    114.5
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e24_bra_kimi",
+   "src": "-o7fAgMnOZA",
+   "src_in": 76.2,
+   "slot": [
+    114.5,
+    117.6
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e25_toto_shout",
+   "src": "75g-CHdWTTQ",
+   "src_in": 253.7,
+   "slot": [
+    117.6,
+    121.78
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e26_kimi_side",
+   "src": "75g-CHdWTTQ",
+   "src_in": 317.5,
+   "slot": [
+    148.5,
+    151.8
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e27_merc_star",
+   "src": "75g-CHdWTTQ",
+   "src_in": 543.2,
+   "slot": [
+    151.8,
+    154.8
+   ],
+   "crop": "1742:980:89:100"
+  },
+  {
+   "id": "e28_onboard_new",
+   "src": "75g-CHdWTTQ",
+   "src_in": 567.2,
+   "slot": [
+    154.8,
+    157.69
+   ],
+   "crop": "1742:980:89:100"
+  }
+ ]
+}

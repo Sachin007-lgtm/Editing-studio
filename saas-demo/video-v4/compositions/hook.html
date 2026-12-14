@@ -1,0 +1,179 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; }
+    .light { position:absolute; inset:0; background:#f6f2f7; overflow:hidden; }
+    .light .o1 { position:absolute; left:-380px; top:-420px; width:1100px; height:1100px; border-radius:50%;
+                 background:radial-gradient(circle, rgba(138,95,120,0.42) 0%, rgba(138,95,120,0) 62%); }
+    .light .o2 { position:absolute; right:-420px; bottom:-520px; width:1200px; height:1200px; border-radius:50%;
+                 background:radial-gradient(circle, rgba(245,166,35,0.40) 0%, rgba(245,166,35,0) 60%); }
+    .light .o3 { position:absolute; right:180px; top:-260px; width:600px; height:600px; border-radius:50%;
+                 background:radial-gradient(circle, rgba(196,140,255,0.22) 0%, rgba(196,140,255,0) 62%); }
+    .light .grid { position:absolute; inset:0; background-image:radial-gradient(rgba(67,43,56,0.10) 1.3px, transparent 1.5px); background-size:30px 30px; }
+    .dark { position:absolute; inset:0; background:#1a1016; overflow:hidden; }
+    .dark .a1 { position:absolute; left:-10%; right:-10%; bottom:-560px; height:1100px; border-radius:50%;
+                background:radial-gradient(ellipse at 50% 50%, rgba(245,166,35,0.55) 0%, rgba(224,138,30,0.18) 35%, rgba(26,16,22,0) 62%); }
+    .dark .a2 { position:absolute; left:-300px; bottom:-500px; width:1300px; height:1000px; border-radius:50%;
+                background:radial-gradient(ellipse, rgba(138,95,120,0.65) 0%, rgba(138,95,120,0) 60%); }
+    .dark .grid { position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size:80px 80px; }
+    .stage { position:absolute; inset:0; perspective:2400px; }
+    .win { position:absolute; left:160px; top:110px; width:1600px; height:900px; border-radius:20px; overflow:hidden; background:#fff;
+           box-shadow:0 0 0 1.5px rgba(67,43,56,0.10), 0 50px 120px rgba(67,43,56,0.26); }
+    .cam { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; }
+    .rec { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+    .poster { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+    .dim { position:absolute; inset:0; background:#f6f2f7; opacity:0; }
+    .lift { position:absolute; overflow:hidden; border-radius:12px; background:#fff; opacity:0; }
+    .lift img { position:absolute; }
+    .ol { position:absolute; overflow:visible; }
+    .ol rect { fill:none; stroke-width:4; }
+    .oltag { position:absolute; font-weight:700; font-size:28px; color:#fff; padding:8px 16px; border-radius:12px; white-space:nowrap; opacity:0; }
+    .kin { position:absolute; left:0; right:0; text-align:center; font-weight:800; letter-spacing:-0.035em; color:#2b1b24; white-space:nowrap; }
+    .kin .w { display:inline-block; margin:0 0.13em; }
+    .acc { background:linear-gradient(100deg, #f5a623 0%, #e08a1e 35%, #8a5f78 70%, #f5a623 100%); background-size:220% 100%;
+           -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .label { position:absolute; left:160px; top:30px; height:58px; display:flex; align-items:center; gap:14px; padding:0 24px 0 12px;
+             background:#fff; border-radius:16px; box-shadow:0 10px 30px rgba(67,43,56,0.12), 0 0 0 1px rgba(67,43,56,0.06);
+             font-weight:800; font-size:30px; color:#2b1b24; white-space:nowrap; opacity:0; }
+    .label .n { font-family:'JetBrains Mono',monospace; font-size:28px; color:#fff; background:#432b38; border-radius:10px; padding:3px 10px; }
+    .cursor { position:absolute; left:0; top:0; width:76px; height:76px; opacity:0; z-index:50; filter:drop-shadow(0 8px 14px rgba(0,0,0,0.35)); }
+    .cursor .hand { transform-origin:30% 10%; }
+    .tag { position:absolute; display:flex; flex-direction:column; gap:4px; padding:16px 22px; background:#fff; border-radius:18px;
+           box-shadow:0 20px 50px rgba(67,43,56,0.20), 0 0 0 1px rgba(67,43,56,0.06); opacity:0; white-space:nowrap; }
+    .tag .k { font-size:28px; font-weight:600; color:#6b5a66; }
+    .tag .v { font-size:40px; font-weight:800; color:#2b1b24; letter-spacing:-0.02em; }
+    .tag .v.mono { font-family:'JetBrains Mono',monospace; font-size:36px; }
+    .chip { position:absolute; display:flex; align-items:center; gap:12px; padding:14px 22px; border-radius:999px; font-weight:800; font-size:30px;
+            white-space:nowrap; opacity:0; box-shadow:0 16px 40px rgba(67,43,56,0.20); }
+    .dot { width:16px; height:16px; border-radius:50%; display:inline-block; }
+    .star { position:absolute; left:860px; top:440px; width:200px; height:200px; opacity:0; }
+    .check { position:absolute; width:180px; height:180px; border-radius:50%; opacity:0;
+             background:radial-gradient(circle at 35% 30%, rgba(255,255,255,0.95), rgba(222,247,234,0.85) 60%, rgba(34,160,107,0.35));
+             box-shadow:0 20px 60px rgba(34,160,107,0.45), inset 0 0 0 3px rgba(255,255,255,0.9); }
+    .check svg { position:absolute; inset:0; }
+    .conf { position:absolute; width:16px; height:26px; border-radius:4px; opacity:0; }
+
+    .bub { position:absolute; }
+    .bub-in { position:absolute; inset:0; border-radius:50%; background:rgba(255,255,255,0.96); box-shadow:0 24px 60px rgba(0,0,0,0.45), inset 0 0 0 2px rgba(255,255,255,0.8); }
+    .bub-in svg { position:absolute; left:22%; top:22%; width:56%; height:56%; }
+    .badge { position:absolute; right:-6px; top:-6px; min-width:40px; height:40px; padding:0 10px; border-radius:20px; background:#e0473f; color:#fff;
+             font-weight:800; font-size:24px; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(224,71,63,0.5); }
+    .slot { position:absolute; left:0; right:0; top:470px; height:150px; text-align:center; }
+    .slot .sw { position:absolute; left:0; right:0; top:0; font-size:132px; font-weight:800; letter-spacing:-0.04em; color:#fff; opacity:0; white-space:nowrap; }
+
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+        <div class="dark"><div class="a2" id="hook-a2"></div><div class="a1" id="hook-a1"></div><div class="grid"></div></div>
+    <div class="bub" style="filter:blur(3px); opacity:0.45;" id="hook-far0" data-x="1" style="left:225.0px; top:165.0px; width:70px; height:70px;"><div class="bub-in" id="hook-far0-i"><svg viewBox="0 0 48 48" style="color:#4f8cff"><path d="M6 18h22v18H6z M28 24h9l6 7v5H28z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><circle cx="14" cy="38" r="4.5" fill="#fff" stroke="currentColor" stroke-width="3.5"/><circle cx="36" cy="38" r="4.5" fill="#fff" stroke="currentColor" stroke-width="3.5"/></svg></div></div>
+    <div class="bub" style="filter:blur(3px); opacity:0.45;" id="hook-far1" data-x="1" style="left:1668.0px; top:148.0px; width:64px; height:64px;"><div class="bub-in" id="hook-far1-i"><svg viewBox="0 0 48 48" style="color:#e0473f"><path d="M11 6h26v36l-5-3-4 3-4-3-4 3-4-3-5 3z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M17 16h14M17 23h14M17 30h8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></div></div>
+    <div class="bub" style="filter:blur(3px); opacity:0.45;" id="hook-far2" data-x="1" style="left:150.0px; top:870.0px; width:60px; height:60px;"><div class="bub-in" id="hook-far2-i"><svg viewBox="0 0 48 48" style="color:#25a2e0"><path d="M7 10h34v22H22l-9 8v-8H7z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><circle cx="17" cy="21" r="2.4" fill="currentColor"/><circle cx="24" cy="21" r="2.4" fill="currentColor"/><circle cx="31" cy="21" r="2.4" fill="currentColor"/></svg></div></div>
+    <div class="bub" style="filter:blur(3px); opacity:0.45;" id="hook-far3" data-x="1" style="left:1704.0px; top:894.0px; width:72px; height:72px;"><div class="bub-in" id="hook-far3-i"><svg viewBox="0 0 48 48" style="color:#e08a1e"><path d="M10 42V10h18v32z M28 20h5l4 5v12a3 3 0 0 1-6 0v-7h-3" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M15 16h8v7h-8z" fill="currentColor"/></svg></div></div>
+    <div class="bub" style="filter:blur(3px); opacity:0.45;" id="hook-far4" data-x="1" style="left:953.0px; top:83.0px; width:54px; height:54px;"><div class="bub-in" id="hook-far4-i"><svg viewBox="0 0 48 48" style="color:#1f8f4e"><path d="M8 8h32v32H8z M8 18h32 M8 28h32 M20 8v32" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg></div></div>
+    <div class="bub" style="filter:blur(3px); opacity:0.45;" id="hook-far5" data-x="1" style="left:971.0px; top:971.0px; width:58px; height:58px;"><div class="bub-in" id="hook-far5-i"><svg viewBox="0 0 48 48" style="color:#8a5f78"><circle cx="24" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M8 42c2-9 8-13 16-13s14 4 16 13" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></div></div>
+    <div class="kin" id="hook-eb" style="top:346.52px; font-size:54px; color:rgba(255,255,255,0.75); z-index:30;"><span class="w" id="hook-eb-0"><span class="ch">Y</span><span class="ch">o</span><span class="ch">u</span><span class="ch">r</span></span><span class="w" id="hook-eb-1"><span class="ch">f</span><span class="ch">l</span><span class="ch">e</span><span class="ch">e</span><span class="ch">t</span><span class="ch">,</span></span><span class="w" id="hook-eb-2"><span class="ch">e</span><span class="ch">v</span><span class="ch">e</span><span class="ch">r</span><span class="ch">y</span></span><span class="w" id="hook-eb-3"><span class="ch">d</span><span class="ch">a</span><span class="ch">y</span><span class="ch">:</span></span><span class="caret" id="hook-eb-c" style="display:inline-block; width:0.07em; height:0.9em; background:#f5a623; margin-left:0.06em; vertical-align:-0.08em;"></span></div>
+    <div class="kin" id="hook-eb2" style="top:346.52px; font-size:54px; color:rgba(255,255,255,0.75); z-index:30;"><span class="w" id="hook-eb2-0"><span class="ch">S</span><span class="ch">c</span><span class="ch">a</span><span class="ch">t</span><span class="ch">t</span><span class="ch">e</span><span class="ch">r</span><span class="ch">e</span><span class="ch">d</span></span><span class="w" id="hook-eb2-1"><span class="ch">a</span><span class="ch">c</span><span class="ch">r</span><span class="ch">o</span><span class="ch">s</span><span class="ch">s</span></span><span class="caret" id="hook-eb2-c" style="display:inline-block; width:0.07em; height:0.9em; background:#f5a623; margin-left:0.06em; vertical-align:-0.08em;"></span></div>
+    <div class="slot"><div class="sw" id="hook-s0">Trucks</div><div class="sw" id="hook-s1">Drivers</div><div class="sw" id="hook-s2">Fuel slips</div><div class="sw acc" id="hook-s3">Unpaid bills</div><div class="sw" id="hook-s4">Phone calls</div><div class="sw" id="hook-s5">Chats</div><div class="sw acc" id="hook-s6">Spreadsheets</div></div>
+    <div class="bub" id="hook-b0" style="left:345.0px; top:225.0px; width:150px; height:150px;"><div class="bub-in" id="hook-b0-i"><svg viewBox="0 0 48 48" style="color:#4f8cff"><path d="M6 18h22v18H6z M28 24h9l6 7v5H28z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><circle cx="14" cy="38" r="4.5" fill="#fff" stroke="currentColor" stroke-width="3.5"/><circle cx="36" cy="38" r="4.5" fill="#fff" stroke="currentColor" stroke-width="3.5"/></svg></div></div>
+    <div class="bub" id="hook-b1" style="left:1430.0px; top:220.0px; width:140px; height:140px;"><div class="bub-in" id="hook-b1-i"><svg viewBox="0 0 48 48" style="color:#8a5f78"><circle cx="24" cy="16" r="8" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M8 42c2-9 8-13 16-13s14 4 16 13" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></div></div>
+    <div class="bub" id="hook-b2" style="left:290.0px; top:690.0px; width:140px; height:140px;"><div class="bub-in" id="hook-b2-i"><svg viewBox="0 0 48 48" style="color:#e08a1e"><path d="M10 42V10h18v32z M28 20h5l4 5v12a3 3 0 0 1-6 0v-7h-3" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M15 16h8v7h-8z" fill="currentColor"/></svg></div></div>
+    <div class="bub" id="hook-b3" style="left:1475.0px; top:695.0px; width:150px; height:150px;"><div class="bub-in" id="hook-b3-i"><svg viewBox="0 0 48 48" style="color:#e0473f"><path d="M11 6h26v36l-5-3-4 3-4-3-4 3-4-3-5 3z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M17 16h14M17 23h14M17 30h8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></div></div>
+    <div class="bub" id="hook-b4" style="left:700.0px; top:110.0px; width:120px; height:120px;"><div class="bub-in" id="hook-b4-i"><svg viewBox="0 0 48 48" style="color:#22a06b"><path d="M14 6l7 1 3 9-5 3c2 5 5 8 10 10l3-5 9 3 1 7c-1 3-4 5-7 5C21 39 9 27 9 13c0-3 2-6 5-7z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg><span class="badge" data-layout-ignore id="hook-b4-b">3</span></div></div>
+    <div class="bub" id="hook-b5" style="left:1145.0px; top:815.0px; width:130px; height:130px;"><div class="bub-in" id="hook-b5-i"><svg viewBox="0 0 48 48" style="color:#25a2e0"><path d="M7 10h34v22H22l-9 8v-8H7z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><circle cx="17" cy="21" r="2.4" fill="currentColor"/><circle cx="24" cy="21" r="2.4" fill="currentColor"/><circle cx="31" cy="21" r="2.4" fill="currentColor"/></svg><span class="badge" data-layout-ignore id="hook-b5-b">14</span></div></div>
+    <div class="bub" id="hook-b6" style="left:1120.0px; top:100.0px; width:120px; height:120px;"><div class="bub-in" id="hook-b6-i"><svg viewBox="0 0 48 48" style="color:#1f8f4e"><path d="M8 8h32v32H8z M8 18h32 M8 28h32 M20 8v32" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg><span class="badge" data-layout-ignore id="hook-b6-b">!</span></div></div>
+    <div id="hook-spark" style="position:absolute; left:930px; top:510px; width:60px; height:60px; border-radius:50%; background:radial-gradient(circle, #fff 0%, #f5a623 40%, rgba(245,166,35,0) 70%); opacity:0;"></div>
+  </div>
+  <script>
+    function fmtIN(n){ const s=String(n); if(s.length<=3) return s; const last=s.slice(-3); let rest=s.slice(0,-3); const parts=[]; while(rest.length>2){ parts.unshift(rest.slice(-2)); rest=rest.slice(0,-2); } if(rest) parts.unshift(rest); return parts.join(",")+","+last; }
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hook-a1", {x:-60}, {x:60, duration:8.84, ease:"none"}, 0);
+    tl.fromTo("#hook-far0", {x:0, y:0}, {x:-60, y:40, duration:8.2, ease:"none"}, 0);
+    tl.to("#hook-far0", {x:700, y:340, scale:0, opacity:0, duration:0.55, ease:"power3.in"}, 8.2);
+    tl.fromTo("#hook-far1", {x:0, y:0}, {x:0, y:-40, duration:8.2, ease:"none"}, 0);
+    tl.to("#hook-far1", {x:-740, y:360, scale:0, opacity:0, duration:0.55, ease:"power3.in"}, 8.2);
+    tl.fromTo("#hook-far2", {x:0, y:0}, {x:60, y:40, duration:8.2, ease:"none"}, 0);
+    tl.to("#hook-far2", {x:780, y:-360, scale:0, opacity:0, duration:0.55, ease:"power3.in"}, 8.2);
+    tl.fromTo("#hook-far3", {x:0, y:0}, {x:-60, y:-40, duration:8.2, ease:"none"}, 0);
+    tl.to("#hook-far3", {x:-780, y:-390, scale:0, opacity:0, duration:0.55, ease:"power3.in"}, 8.2);
+    tl.fromTo("#hook-far4", {x:0, y:0}, {x:0, y:40, duration:8.2, ease:"none"}, 0);
+    tl.to("#hook-far4", {x:-20, y:430, scale:0, opacity:0, duration:0.55, ease:"power3.in"}, 8.2);
+    tl.fromTo("#hook-far5", {x:0, y:0}, {x:60, y:-40, duration:8.2, ease:"none"}, 0);
+    tl.to("#hook-far5", {x:-40, y:-460, scale:0, opacity:0, duration:0.55, ease:"power3.in"}, 8.2);
+    tl.set("#hook-eb .ch", {opacity:0}, 0);
+    tl.set("#hook-eb-c", {opacity:0}, 0);
+    tl.set("#hook-eb-c", {opacity:1}, 0.15);
+    tl.to("#hook-eb-0 .ch", {opacity:1, duration:0.01, stagger:0.035}, 0.15);
+    tl.to("#hook-eb-1 .ch", {opacity:1, duration:0.01, stagger:0.035}, 0.29);
+    tl.to("#hook-eb-2 .ch", {opacity:1, duration:0.01, stagger:0.035}, 0.5);
+    tl.to("#hook-eb-3 .ch", {opacity:1, duration:0.01, stagger:0.035}, 0.675);
+    tl.to("#hook-eb-c", {opacity:0, duration:0.01}, 1.065);
+    tl.to("#hook-eb-c", {opacity:1, duration:0.01}, 1.345);
+    tl.to("#hook-eb-c", {opacity:0, duration:0.01}, 1.625);
+    tl.to("#hook-eb-c", {opacity:1, duration:0.01}, 1.905);
+    tl.to("#hook-eb-c", {opacity:0, duration:0.01}, 2.185);
+    tl.to("#hook-eb-c", {opacity:1, duration:0.01}, 2.465);
+    tl.to("#hook-eb", {opacity:0, filter:"blur(12px)", duration:0.22, ease:"power2.in"}, 5.35);
+    tl.set("#hook-eb2 .ch", {opacity:0}, 0);
+    tl.set("#hook-eb2-c", {opacity:0}, 0);
+    tl.set("#hook-eb2-c", {opacity:1}, 5.5);
+    tl.to("#hook-eb2-0 .ch", {opacity:1, duration:0.01, stagger:0.035}, 5.5);
+    tl.to("#hook-eb2-1 .ch", {opacity:1, duration:0.01, stagger:0.035}, 5.815);
+    tl.to("#hook-eb2-c", {opacity:0, duration:0.01}, 6.275);
+    tl.to("#hook-eb2-c", {opacity:1, duration:0.01}, 6.555);
+    tl.to("#hook-eb2-c", {opacity:0, duration:0.01}, 6.835);
+    tl.to("#hook-eb2-c", {opacity:1, duration:0.01}, 7.115);
+    tl.to("#hook-eb2-c", {opacity:0, duration:0.01}, 7.395);
+    tl.to("#hook-eb2-c", {opacity:1, duration:0.01}, 7.675);
+    tl.to("#hook-eb2", {opacity:0, filter:"blur(12px)", duration:0.22, ease:"power2.in"}, 8.2);
+    tl.fromTo("#hook-s0", {opacity:0, y:120, filter:"blur(16px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:0.32, ease:"expo.out"}, 2.12);
+    tl.to("#hook-s0", {opacity:0, y:-120, filter:"blur(16px)", duration:0.2, ease:"power3.in"}, 2.9);
+    tl.fromTo("#hook-s1", {opacity:0, y:120, filter:"blur(16px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:0.32, ease:"expo.out"}, 3.02);
+    tl.to("#hook-s1", {opacity:0, y:-120, filter:"blur(16px)", duration:0.2, ease:"power3.in"}, 3.68);
+    tl.fromTo("#hook-s2", {opacity:0, y:120, filter:"blur(16px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:0.32, ease:"expo.out"}, 3.8);
+    tl.to("#hook-s2", {opacity:0, y:-120, filter:"blur(16px)", duration:0.2, ease:"power3.in"}, 4.56);
+    tl.fromTo("#hook-s3", {opacity:0, y:120, filter:"blur(16px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:0.32, ease:"expo.out"}, 4.68);
+    tl.to("#hook-s3", {opacity:0, y:-120, filter:"blur(16px)", duration:0.2, ease:"power3.in"}, 5.28);
+    tl.fromTo("#hook-s3", {backgroundPosition:"100% 0%"}, {backgroundPosition:"0% 0%", duration:1.0, ease:"power2.out"}, 4.68);
+    tl.fromTo("#hook-s4", {opacity:0, y:120, filter:"blur(16px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:0.32, ease:"expo.out"}, 5.96);
+    tl.to("#hook-s4", {opacity:0, y:-120, filter:"blur(16px)", duration:0.2, ease:"power3.in"}, 6.9);
+    tl.fromTo("#hook-s5", {opacity:0, y:120, filter:"blur(16px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:0.32, ease:"expo.out"}, 7.02);
+    tl.to("#hook-s5", {opacity:0, y:-120, filter:"blur(16px)", duration:0.2, ease:"power3.in"}, 7.52);
+    tl.fromTo("#hook-s6", {opacity:0, y:120, filter:"blur(16px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:0.32, ease:"expo.out"}, 7.64);
+    tl.to("#hook-s6", {opacity:0, y:-120, filter:"blur(16px)", duration:0.2, ease:"power3.in"}, 8.08);
+    tl.fromTo("#hook-s6", {backgroundPosition:"100% 0%"}, {backgroundPosition:"0% 0%", duration:1.0, ease:"power2.out"}, 7.64);
+    tl.fromTo("#hook-b0-i", {scale:0, rotation:-25}, {scale:1, rotation:0, duration:0.55, ease:"back.out(1.9)"}, 2.12);
+    tl.fromTo("#hook-b0", {x:0, y:0}, {x:-40, y:30, duration:6.08, ease:"sine.inOut"}, 2.12);
+    tl.fromTo("#hook-b1-i", {scale:0, rotation:-25}, {scale:1, rotation:0, duration:0.55, ease:"back.out(1.9)"}, 3.02);
+    tl.fromTo("#hook-b1", {x:0, y:0}, {x:40, y:-30, duration:5.18, ease:"sine.inOut"}, 3.02);
+    tl.fromTo("#hook-b2-i", {scale:0, rotation:-25}, {scale:1, rotation:0, duration:0.55, ease:"back.out(1.9)"}, 3.8);
+    tl.fromTo("#hook-b2", {x:0, y:0}, {x:-40, y:-30, duration:4.4, ease:"sine.inOut"}, 3.8);
+    tl.fromTo("#hook-b3-i", {scale:0, rotation:-25}, {scale:1, rotation:0, duration:0.55, ease:"back.out(1.9)"}, 4.68);
+    tl.fromTo("#hook-b3", {x:0, y:0}, {x:40, y:30, duration:3.52, ease:"sine.inOut"}, 4.68);
+    tl.fromTo("#hook-b4-i", {scale:0, rotation:-25}, {scale:1, rotation:0, duration:0.55, ease:"back.out(1.9)"}, 5.96);
+    tl.fromTo("#hook-b4", {x:0, y:0}, {x:-40, y:-30, duration:2.24, ease:"sine.inOut"}, 5.96);
+    tl.fromTo("#hook-b4-b", {scale:0}, {scale:1, duration:0.35, ease:"back.out(3)"}, 6.31);
+    tl.fromTo("#hook-b5-i", {scale:0, rotation:-25}, {scale:1, rotation:0, duration:0.55, ease:"back.out(1.9)"}, 7.02);
+    tl.fromTo("#hook-b5", {x:0, y:0}, {x:40, y:-30, duration:1.18, ease:"sine.inOut"}, 7.02);
+    tl.fromTo("#hook-b5-b", {scale:0}, {scale:1, duration:0.35, ease:"back.out(3)"}, 7.37);
+    tl.fromTo("#hook-b6-i", {scale:0, rotation:-25}, {scale:1, rotation:0, duration:0.55, ease:"back.out(1.9)"}, 7.64);
+    tl.fromTo("#hook-b6", {x:0, y:0}, {x:-40, y:30, duration:0.56, ease:"sine.inOut"}, 7.64);
+    tl.fromTo("#hook-b6-b", {scale:0}, {scale:1, duration:0.35, ease:"back.out(3)"}, 7.99);
+    tl.to("#hook-b0-i", {rotation:-8, duration:0.06, ease:"power1.inOut", yoyo:true, repeat:3}, 5.7);
+    tl.to("#hook-b0-i", {rotation:8, duration:0.06, ease:"power1.inOut", yoyo:true, repeat:3}, 6.6);
+    tl.to("#hook-b0-i", {rotation:-8, duration:0.06, ease:"power1.inOut", yoyo:true, repeat:3}, 7.5);
+    tl.to("#hook-b1-i", {rotation:-8, duration:0.06, ease:"power1.inOut", yoyo:true, repeat:3}, 6.15);
+    tl.to("#hook-b1-i", {rotation:8, duration:0.06, ease:"power1.inOut", yoyo:true, repeat:3}, 7.05);
+    tl.to("#hook-b1-i", {rotation:-8, duration:0.06, ease:"power1.inOut", yoyo:true, repeat:3}, 7.95);
+    tl.to("#hook-b2-i", {rotation:-8, duration:0.06, ease:"power1.inOut", yoyo:true, repeat:3}, 6.6);
+    tl.to("#hook-b2-i", {rotation:8, duration:0.06, ease:"power1.inOut", yoyo:true, repeat:3}, 7.5);
+    tl.to("#hook-b3-i", {rotation:-8, duration:0.06, ease:"power1.inOut", yoyo:true, repeat:3}, 7.05);
+    tl.to("#hook-b3-i", {rotation:8, duration:0.06, ease:"power1.inOut", yoyo:true, repeat:3}, 7.95);
+    tl.to("#hook-b0-i", {x:540, y:240, scale:0.05, opacity:0, duration:0.55, ease:"power3.in"}, 8.2);
+    tl.to("#hook-b1-i", {x:-540, y:250, scale:0.05, opacity:0, duration:0.55, ease:"power3.in"}, 8.23);
+    tl.to("#hook-b2-i", {x:600, y:-220, scale:0.05, opacity:0, duration:0.55, ease:"power3.in"}, 8.26);
+    tl.to("#hook-b3-i", {x:-590, y:-230, scale:0.05, opacity:0, duration:0.55, ease:"power3.in"}, 8.29);
+    tl.to("#hook-b4-i", {x:200, y:370, scale:0.05, opacity:0, duration:0.55, ease:"power3.in"}, 8.2);
+    tl.to("#hook-b5-i", {x:-250, y:-340, scale:0.05, opacity:0, duration:0.55, ease:"power3.in"}, 8.23);
+    tl.to("#hook-b6-i", {x:-220, y:380, scale:0.05, opacity:0, duration:0.55, ease:"power3.in"}, 8.26);
+    tl.fromTo("#hook-spark", {opacity:0, scale:0.2}, {opacity:1, scale:2.4, duration:0.3, ease:"power2.out"}, 8.5);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

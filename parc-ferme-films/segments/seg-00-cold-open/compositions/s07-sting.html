@@ -1,0 +1,54 @@
+<template data-composition-id="s07-sting" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#00A19B; } .dim { color:rgba(236,228,204,.6); }
+.ov { position:absolute; inset:0; pointer-events:none; }
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:0; height:520px; background:linear-gradient(to top, rgba(10,10,8,.85), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:1000px; background:linear-gradient(to right, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:980px; background:linear-gradient(to left, rgba(10,10,8,.9), rgba(10,10,8,0)); }
+.box { position:absolute; background:rgba(10,10,8,.86); border-left:6px solid #FCCE20; padding:22px 30px 24px; opacity:0; }
+.pill { display:inline-block; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:8px 14px; }
+</style>
+<div id="root" data-composition-id="s07-sting" data-width="1920" data-height="1080" data-duration="2.55">
+
+<div id="wm" style="position:absolute; left:420px; top:300px; width:1080.0px; height:450.0px;">
+  <div id="wm_bar" style="position:absolute; left:0; top:0; width:15.0px; height:440.0px; background:#FCCE20; border-radius:3.0px; transform-origin:top;"></div>
+  <div id="wm_t1" style="position:absolute; left:62.0px; top:-28.0px; font-family:'Bebas Neue'; font-size:262.0px; line-height:1; color:#ECE4CC; letter-spacing:.005em; text-shadow:8.0px 8.0px 0 #4A3300; white-space:nowrap;">PARC FERMÉ</div>
+  <div id="wm_t2" style="position:absolute; left:62.0px; top:236.0px; font-family:'Bebas Neue'; font-size:128.0px; line-height:1; color:#FCCE20; letter-spacing:.52em; white-space:nowrap;">FILMS</div>
+  <div id="wm_ln" style="position:absolute; left:615.0px; top:302.0px; width:437.0px; height:4.0px; background:#FCCE20; transform-origin:left;"></div>
+  <div id="wm_tg" style="position:absolute; left:64.0px; top:408.0px; font-family:'Barlow'; font-weight:500; font-size:31.0px; letter-spacing:.3em; color:#9A917A; white-space:nowrap;">FORMULA 1 STORIES, TOLD LIKE FILMS</div>
+</div>
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  const wipe = (sel, at, d = 0.5) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.inOut", transformOrigin: "left center" }, at);
+
+  tl.fromTo("#wm_bar", { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "power3.inOut" }, 0.05);
+  tl.fromTo("#wm_t1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 0.25);
+  tl.fromTo("#wm_t2", { opacity: 0, letterSpacing: "1.1em" }, { opacity: 1, letterSpacing: "0.52em", duration: 0.7, ease: "power3.out" }, 0.5);
+  tl.fromTo("#wm_ln", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power2.out" }, 0.75);
+  tl.fromTo("#wm_tg", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 1.0);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["s07-sting"] = tl;
+  })();
+</script>
+</template>

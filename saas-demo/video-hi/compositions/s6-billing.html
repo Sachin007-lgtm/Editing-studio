@@ -1,0 +1,112 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f7f6fa;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .browser-rig {
+      position: absolute;
+      left: 160px;
+      top: 64px;
+      width: 1600px;
+      height: 900px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid #dfd9e6;
+      box-shadow: 0 24px 60px rgba(43, 27, 36, 0.16);
+      background: #ffffff;
+      z-index: 4;
+      opacity: 0;
+    }
+
+    .browser-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1600px;
+      height: 900px;
+      object-fit: cover;
+    }
+
+    .margin-badge {
+      position: absolute;
+      top: 12px;
+      right: 160px;
+      background: #2b2530;
+      color: #ffffff;
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-size: 28px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(43, 27, 36, 0.14);
+      z-index: 12;
+      opacity: 0;
+    }
+
+    .badge-green {
+      border: 1.5px solid #22a06b;
+    }
+
+    .badge-amber {
+      border: 1.5px solid #e08a1e;
+    }
+  </style>
+
+  <div data-hf-id="hf-yk4s" id="root" data-composition-id="s6-billing" data-width="1920" data-height="1080">
+    <div data-hf-id="hf-g3tl" id="s6-rig-bill" class="browser-rig">
+      <video data-hf-id="hf-hntq"
+        id="s6-vid-bill"
+        class="clip browser-video"
+        src="assets/recordings/rec-07-billing-and-roi.mp4"
+        data-start="0"
+        data-duration="5.8"
+        data-media-start="0.8"
+        data-playback-rate="1.05"
+        muted
+        playsinline
+      ></video>
+    </div>
+
+    <div data-hf-id="hf-a6r5" id="s6-rig-rev" class="browser-rig">
+      <video data-hf-id="hf-f6sa"
+        id="s6-vid-rev"
+        class="clip browser-video"
+        src="assets/recordings/rec-01b-dashboard.mp4"
+        data-start="5.75"
+        data-hf-media-start-basis="local"
+        data-duration="6.15"
+        data-media-start="0.4"
+        data-playback-rate="0.62"
+        muted
+        playsinline
+      ></video>
+    </div>
+
+    <div data-hf-id="hf-va7x" id="s6-pill-bill" class="margin-badge badge-green">
+      Customer Statements &amp; Ageing
+    </div>
+
+    <div data-hf-id="hf-h6q1" id="s6-pill-cash" class="margin-badge badge-amber">
+      Clear, Trackable Cashflow
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s6-rig-bill", { opacity: 0.78, y: 14 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 0);
+    tl.fromTo("#s6-pill-bill", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.28, ease: "power3.out" }, 2.6);
+    tl.fromTo("#s6-pill-bill", { opacity: 1 }, { opacity: 0, duration: 0.16, immediateRender: false }, 5.56);
+    tl.fromTo("#s6-rig-bill", { opacity: 1 }, { opacity: 0, duration: 0.18, immediateRender: false }, 5.6);
+
+    tl.fromTo("#s6-rig-rev", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 5.75);
+    tl.fromTo("#s6-pill-cash", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.28, ease: "power3.out" }, 9.2);
+    tl.fromTo("#s6-pill-cash", { opacity: 1 }, { opacity: 0, duration: 0.18, immediateRender: false }, 11.6);
+
+    window.__timelines["s6-billing"] = tl;
+  </script>
+</template>

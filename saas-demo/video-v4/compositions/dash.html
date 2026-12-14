@@ -1,0 +1,126 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; }
+    .light { position:absolute; inset:0; background:#f6f2f7; overflow:hidden; }
+    .light .o1 { position:absolute; left:-380px; top:-420px; width:1100px; height:1100px; border-radius:50%;
+                 background:radial-gradient(circle, rgba(138,95,120,0.42) 0%, rgba(138,95,120,0) 62%); }
+    .light .o2 { position:absolute; right:-420px; bottom:-520px; width:1200px; height:1200px; border-radius:50%;
+                 background:radial-gradient(circle, rgba(245,166,35,0.40) 0%, rgba(245,166,35,0) 60%); }
+    .light .o3 { position:absolute; right:180px; top:-260px; width:600px; height:600px; border-radius:50%;
+                 background:radial-gradient(circle, rgba(196,140,255,0.22) 0%, rgba(196,140,255,0) 62%); }
+    .light .grid { position:absolute; inset:0; background-image:radial-gradient(rgba(67,43,56,0.10) 1.3px, transparent 1.5px); background-size:30px 30px; }
+    .dark { position:absolute; inset:0; background:#1a1016; overflow:hidden; }
+    .dark .a1 { position:absolute; left:-10%; right:-10%; bottom:-560px; height:1100px; border-radius:50%;
+                background:radial-gradient(ellipse at 50% 50%, rgba(245,166,35,0.55) 0%, rgba(224,138,30,0.18) 35%, rgba(26,16,22,0) 62%); }
+    .dark .a2 { position:absolute; left:-300px; bottom:-500px; width:1300px; height:1000px; border-radius:50%;
+                background:radial-gradient(ellipse, rgba(138,95,120,0.65) 0%, rgba(138,95,120,0) 60%); }
+    .dark .grid { position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size:80px 80px; }
+    .stage { position:absolute; inset:0; perspective:2400px; }
+    .win { position:absolute; left:160px; top:110px; width:1600px; height:900px; border-radius:20px; overflow:hidden; background:#fff;
+           box-shadow:0 0 0 1.5px rgba(67,43,56,0.10), 0 50px 120px rgba(67,43,56,0.26); }
+    .cam { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; }
+    .rec { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+    .poster { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+    .dim { position:absolute; inset:0; background:#f6f2f7; opacity:0; }
+    .lift { position:absolute; overflow:hidden; border-radius:12px; background:#fff; opacity:0; }
+    .lift img { position:absolute; }
+    .ol { position:absolute; overflow:visible; }
+    .ol rect { fill:none; stroke-width:4; }
+    .oltag { position:absolute; font-weight:700; font-size:28px; color:#fff; padding:8px 16px; border-radius:12px; white-space:nowrap; opacity:0; }
+    .kin { position:absolute; left:0; right:0; text-align:center; font-weight:800; letter-spacing:-0.035em; color:#2b1b24; white-space:nowrap; }
+    .kin .w { display:inline-block; margin:0 0.13em; }
+    .acc { background:linear-gradient(100deg, #f5a623 0%, #e08a1e 35%, #8a5f78 70%, #f5a623 100%); background-size:220% 100%;
+           -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .label { position:absolute; left:160px; top:30px; height:58px; display:flex; align-items:center; gap:14px; padding:0 24px 0 12px;
+             background:#fff; border-radius:16px; box-shadow:0 10px 30px rgba(67,43,56,0.12), 0 0 0 1px rgba(67,43,56,0.06);
+             font-weight:800; font-size:30px; color:#2b1b24; white-space:nowrap; opacity:0; }
+    .label .n { font-family:'JetBrains Mono',monospace; font-size:28px; color:#fff; background:#432b38; border-radius:10px; padding:3px 10px; }
+    .cursor { position:absolute; left:0; top:0; width:76px; height:76px; opacity:0; z-index:50; filter:drop-shadow(0 8px 14px rgba(0,0,0,0.35)); }
+    .cursor .hand { transform-origin:30% 10%; }
+    .tag { position:absolute; display:flex; flex-direction:column; gap:4px; padding:16px 22px; background:#fff; border-radius:18px;
+           box-shadow:0 20px 50px rgba(67,43,56,0.20), 0 0 0 1px rgba(67,43,56,0.06); opacity:0; white-space:nowrap; }
+    .tag .k { font-size:28px; font-weight:600; color:#6b5a66; }
+    .tag .v { font-size:40px; font-weight:800; color:#2b1b24; letter-spacing:-0.02em; }
+    .tag .v.mono { font-family:'JetBrains Mono',monospace; font-size:36px; }
+    .chip { position:absolute; display:flex; align-items:center; gap:12px; padding:14px 22px; border-radius:999px; font-weight:800; font-size:30px;
+            white-space:nowrap; opacity:0; box-shadow:0 16px 40px rgba(67,43,56,0.20); }
+    .dot { width:16px; height:16px; border-radius:50%; display:inline-block; }
+    .star { position:absolute; left:860px; top:440px; width:200px; height:200px; opacity:0; }
+    .check { position:absolute; width:180px; height:180px; border-radius:50%; opacity:0;
+             background:radial-gradient(circle at 35% 30%, rgba(255,255,255,0.95), rgba(222,247,234,0.85) 60%, rgba(34,160,107,0.35));
+             box-shadow:0 20px 60px rgba(34,160,107,0.45), inset 0 0 0 3px rgba(255,255,255,0.9); }
+    .check svg { position:absolute; inset:0; }
+    .conf { position:absolute; width:16px; height:26px; border-radius:4px; opacity:0; }
+
+  </style>
+  <div id="root" data-composition-id="dash" data-width="1920" data-height="1080">
+        <div class="light"><div class="o1" id="dash-o1"></div><div class="o2" id="dash-o2"></div><div class="o3"></div><div class="grid"></div></div>
+    <div class="stage" id="dash-win-stage"><div class="win" id="dash-win" style="left:160px;">
+      <div class="cam" id="dash-win-cam"><video id="dash-v" class="clip rec" src="assets/recordings/demo.mp4" muted playsinline data-start="0.0" data-duration="10.7" data-media-start="15.95" data-playback-rate="1.2" data-track-index="1"></video></div><div class="dim" id="dash-win-dim"></div></div></div>
+    <div class="label" id="dash-lab1"><span class="n">02</span>Dashboard</div>
+    <div class="kin" id="dash-kin2" style="top:485.6px; font-size:120px; color:#2b1b24; z-index:30;"><span class="w" id="dash-kin2-0">What</span><span class="w" id="dash-kin2-1">matters</span><span class="w acc" id="dash-kin2-2">today</span></div>
+    <div class="lift" id="dash-lift3" style="left:476.665px; top:351.666px; width:276.666px; height:143.333px; z-index:20;"><img src="assets/stills/dash.png" alt="" style="width:1599.994px; height:899.996px; left:-316.665px; top:-241.666px;" /></div>
+    <div class="lift" id="dash-lift4" style="left:1056.663px; top:351.666px; width:276.666px; height:143.333px; z-index:20;"><img src="assets/stills/dash.png" alt="" style="width:1599.994px; height:899.996px; left:-896.663px; top:-241.666px;" /></div>
+    <div class="lift" id="dash-lift5" style="left:476.665px; top:210.0px; width:1146.662px; height:124.999px; z-index:20;"><img src="assets/stills/dash.png" alt="" style="width:1599.994px; height:899.996px; left:-316.665px; top:-100.0px;" /></div>
+    <svg class="ol" id="dash-ol6" style="left:1428.995px; top:262.333px; width:178.666px; height:88.666px; z-index:15; filter:drop-shadow(0 0 10px #f5a623);" viewBox="0 0 178.666 88.666"><rect x="2" y="2" width="174.666" height="84.666" rx="12" stroke="#f5a623" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <div class="oltag" id="dash-ol6t" style="left:1428.995px; top:204.333px; background:#f5a623; z-index:16;">Receipts flagged</div>
+    <div class="lift" id="dash-lift7" style="left:1246.662px; top:418.332px; width:376.665px; height:288.332px; z-index:20;"><img src="assets/stills/dash2.png" alt="" style="width:1599.994px; height:899.996px; left:-1086.662px; top:-308.332px;" /></div>
+    <div class="chip" id="dash-chip8" style="left:1330px; top:330px; background:#fff; color:#2b1b24; z-index:26;"><span class="dot" style="background:#22a06b"></span>Live ETA · 42 min</div>
+    <div class="cursor" id="dash-cur9"><div class="hand" id="dash-cur9h"><svg viewBox="0 0 64 64" width="76" height="76"><path d="M24 6c-3 0-5 2-5 5v24l-5-5c-2-2-5-2-7 0s-2 5 0 7l14 15c3 3 7 5 11 5h6c8 0 14-6 14-14V27c0-3-2-5-5-5s-5 2-5 5v-2c0-3-2-5-5-5s-5 2-5 5v-1c0-3-2-5-5-5-1 0-2 0-3 1V11c0-3-2-5-5-5z" fill="#fff" stroke="#1d1218" stroke-width="3" stroke-linejoin="round"/></svg></div></div>
+  </div>
+  <script>
+    function fmtIN(n){ const s=String(n); if(s.length<=3) return s; const last=s.slice(-3); let rest=s.slice(0,-3); const parts=[]; while(rest.length>2){ parts.unshift(rest.slice(-2)); rest=rest.slice(0,-2); } if(rest) parts.unshift(rest); return parts.join(",")+","+last; }
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#dash-o1", {x:0, y:0}, {x:120, y:60, duration:10.7, ease:"none"}, 0);
+    tl.fromTo("#dash-o2", {x:0, y:0}, {x:-140, y:-40, duration:10.7, ease:"none"}, 0);
+    tl.set("#dash-win-cam", {x:0.0, y:0.0, scale:0.83333}, 0);
+    tl.set("#dash-win", {x:0, y:0, scale:1, rotationY:0, rotationX:0, opacity:1}, 0);
+    tl.set("#dash-win", {x:2300, rotationY:-28, opacity:1}, 0.0);
+    tl.to("#dash-win", {x:0, rotationY:0, duration:0.5, ease:"expo.out"}, 0.0);
+    tl.fromTo("#dash-lab1", {opacity:0, clipPath:"inset(0 100% 0 0 round 16px)"}, {opacity:1, clipPath:"inset(0 0% 0 0 round 16px)", duration:0.5, ease:"expo.out"}, 0.25);
+    tl.to("#dash-lab1", {opacity:0, duration:0.18}, 10.45);
+    tl.to("#dash-win-dim", {opacity:0.8, duration:0.3, ease:"power2.inOut"}, 0.75);
+    tl.fromTo("#dash-kin2-0", {opacity:0, filter:"blur(14px)", scale:1.08}, {opacity:1, filter:"blur(0px)", scale:1, duration:0.22, ease:"power3.out"}, 0.9);
+    tl.fromTo("#dash-kin2-1", {opacity:0, filter:"blur(14px)", scale:1.08}, {opacity:1, filter:"blur(0px)", scale:1, duration:0.22, ease:"power3.out"}, 1.16);
+    tl.fromTo("#dash-kin2-2", {opacity:0, filter:"blur(14px)", scale:1.08}, {opacity:1, filter:"blur(0px)", scale:1, duration:0.22, ease:"power3.out"}, 1.48);
+    tl.fromTo("#dash-kin2-2", {backgroundPosition:"100% 0%"}, {backgroundPosition:"0% 0%", duration:1.2, ease:"power2.out"}, 1.48);
+    tl.to("#dash-kin2", {opacity:0, filter:"blur(12px)", duration:0.22, ease:"power2.in"}, 2.3);
+    tl.to("#dash-win-dim", {opacity:0.0, duration:0.3, ease:"power2.inOut"}, 2.3);
+    tl.to("#dash-win-dim", {opacity:0.72, duration:0.4, ease:"power2.inOut"}, 2.5);
+    tl.set("#dash-lift3", {opacity:0, x:0, y:0, scale:1, rotationY:0, boxShadow:"0 0px 0px rgba(67,43,56,0), 0 0 0 0px rgba(138,95,120,0)"}, 0);
+    tl.set("#dash-lift3", {opacity:1}, 2.54);
+    tl.to("#dash-lift3", {x:-144.998, y:136.668, scale:1.75, rotationY:14, boxShadow:"0 30px 90px rgba(67,43,56,0.38), 0 0 0 2px rgba(138,95,120,0.55)", duration:0.7, ease:"expo.out"}, 2.54);
+    tl.to("#dash-lift3", {y:"-=60", scale:1.4875, opacity:0, duration:0.28, ease:"power3.in"}, 5.95);
+    tl.set("#dash-lift4", {opacity:0, x:0, y:0, scale:1, rotationY:0, boxShadow:"0 0px 0px rgba(67,43,56,0), 0 0 0 0px rgba(138,95,120,0)"}, 0);
+    tl.set("#dash-lift4", {opacity:1}, 3.66);
+    tl.to("#dash-lift4", {x:-234.996, y:186.668, scale:1.75, rotationY:0, boxShadow:"0 30px 90px rgba(34,160,107,0.35), 0 0 0 2px rgba(34,160,107,0.8)", duration:0.7, ease:"expo.out"}, 3.66);
+    tl.to("#dash-lift4", {y:"-=60", scale:1.4875, opacity:0, duration:0.28, ease:"power3.in"}, 6.0);
+    tl.set("#dash-lift5", {opacity:0, x:0, y:0, scale:1, rotationY:0, boxShadow:"0 0px 0px rgba(67,43,56,0), 0 0 0 0px rgba(138,95,120,0)"}, 0);
+    tl.set("#dash-lift5", {opacity:1}, 4.82);
+    tl.to("#dash-lift5", {x:50.004, y:57.501, scale:1.05, rotationY:-6, boxShadow:"0 30px 90px rgba(224,138,30,0.40), 0 0 0 2px rgba(245,166,35,0.85)", duration:0.7, ease:"expo.out"}, 4.82);
+    tl.to("#dash-lift5", {y:"-=60", scale:0.8925, opacity:0, duration:0.28, ease:"power3.in"}, 6.05);
+    tl.to("#dash-win-dim", {opacity:0.0, duration:0.4, ease:"power2.inOut"}, 6.1);
+    tl.set("#dash-ol6", {opacity:1}, 0);
+    tl.to("#dash-ol6 rect", {strokeDashoffset:0, duration:0.55, ease:"power2.out"}, 7.25);
+    tl.to("#dash-ol6", {opacity:0, duration:0.25}, 7.9);
+    tl.fromTo("#dash-ol6t", {opacity:0, y:12}, {opacity:1, y:0, duration:0.35, ease:"back.out(1.7)"}, 7.5);
+    tl.to("#dash-ol6t", {opacity:0, duration:0.2}, 7.9);
+    tl.to("#dash-win-dim", {opacity:0.72, duration:0.4, ease:"power2.inOut"}, 7.9);
+    tl.set("#dash-lift7", {opacity:0, x:0, y:0, scale:1, rotationY:0, boxShadow:"0 0px 0px rgba(67,43,56,0), 0 0 0 0px rgba(138,95,120,0)"}, 0);
+    tl.set("#dash-lift7", {opacity:1}, 7.96);
+    tl.to("#dash-lift7", {x:-474.995, y:7.502, scale:1.9, rotationY:0, boxShadow:"0 30px 90px rgba(224,138,30,0.40), 0 0 0 2px rgba(245,166,35,0.85)", duration:0.7, ease:"expo.out"}, 7.96);
+    tl.to("#dash-lift7", {x:0, y:0, scale:1, rotationY:0, boxShadow:"0 0px 0px rgba(67,43,56,0), 0 0 0 0px rgba(138,95,120,0)", duration:0.45, ease:"power3.inOut"}, 10.15);
+    tl.set("#dash-lift7", {opacity:0}, 10.61);
+    tl.fromTo("#dash-chip8", {opacity:0, scale:0.5}, {opacity:1, scale:1, duration:0.45, ease:"back.out(2)"}, 8.6);
+    tl.to("#dash-chip8", {opacity:0, scale:0.8, duration:0.2}, 10.1);
+    tl.to("#dash-win-dim", {opacity:0.0, duration:0.3, ease:"power2.inOut"}, 10.15);
+    tl.set("#dash-cur9", {x:1479, y:1195, opacity:0}, 0);
+    tl.to("#dash-cur9", {opacity:1, duration:0.15}, 9.87);
+    tl.to("#dash-cur9", {x:226.5, y:245.0, duration:0.5, ease:"power3.inOut"}, 9.87);
+    tl.to("#dash-cur9h", {scale:0.8, duration:0.07, ease:"power2.in"}, 10.42);
+    tl.to("#dash-cur9h", {scale:1, duration:0.2, ease:"back.out(2)"}, 10.49);
+    tl.to("#dash-cur9", {opacity:0, duration:0.15}, 10.62);
+    tl.to("#dash-win", {x:-2300, rotationY:28, duration:0.26, ease:"power3.in"}, 10.48);
+    window.__timelines["dash"] = tl;
+  </script>
+</template>

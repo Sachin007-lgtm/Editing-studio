@@ -1,0 +1,100 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .caption-slot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0 220px;
+      opacity: 0;
+      visibility: hidden;
+      overflow: visible;
+    }
+
+    .caption-pill {
+      display: inline-block;
+      background: rgba(34, 21, 29, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 10px 24px;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #ffffff;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+    }
+
+    .cap-accent {
+      color: #f5a623;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div id="cap-container"></div>
+  </div>
+
+  <script>
+    const GROUPS = [
+      { start: 0.08, end: 2.82, text: 'Still running a commercial fleet on <span class="cap-accent">WhatsApp threads,</span>' },
+      { start: 3.06, end: 4.72, text: 'spreadsheets, and <span class="cap-accent">guesswork?</span>' },
+      { start: 5.02, end: 7.12, text: 'One <span class="cap-accent">missed permit</span> or double-booked truck' },
+      { start: 7.12, end: 9.02, text: 'stalls your entire route.' },
+      { start: 9.88, end: 12.98, text: 'Meet <span class="cap-accent">Veyora</span> — the smart transport operations platform' },
+      { start: 12.98, end: 16.34, text: 'built to run your entire fleet from one unified console,' },
+      { start: 16.68, end: 18.96, text: '<span class="cap-accent">zero GPS hardware</span> required to start.' },
+      { start: 19.54, end: 23.08, text: 'Plan and dispatch trips in seconds on an interactive route map.' },
+      { start: 23.44, end: 27.08, text: 'Veyora automatically enforces capacity, prevents double-booking,' },
+      { start: 27.10, end: 29.32, text: 'and <span class="cap-accent">locks vehicles</span> while they’re in transit.' },
+      { start: 29.96, end: 32.10, text: 'Never risk a roadside penalty again.' },
+      { start: 32.50, end: 35.62, text: '<span class="cap-accent">Expired driver licenses</span> are blocked automatically at dispatch,' },
+      { start: 35.80, end: 39.62, text: 'while vehicle documents and <span class="cap-accent">fuel receipts</span> stay verified and audit-ready.' },
+      { start: 40.20, end: 43.18, text: 'Your drivers don’t need separate logins or training.' },
+      { start: 43.42, end: 46.52, text: 'Register a driver, hand over their <span class="cap-accent">one-time APK credentials,</span>' },
+      { start: 46.70, end: 50.56, text: 'and get live GPS tracking — even recovering <span class="cap-accent">offline dead zones.</span>' },
+      { start: 51.22, end: 55.72, text: 'Every completed delivery flows straight into <span class="cap-accent">statements and receivables ageing,</span>' },
+      { start: 55.90, end: 59.38, text: 'turning daily fleet miles into clear, trackable <span class="cap-accent">cashflow.</span>' },
+      { start: 59.84, end: 62.28, text: 'Stop chasing spreadsheets and <span class="cap-accent">stalled trucks.</span>' },
+      { start: 62.54, end: 65.64, text: 'Dispatch smarter and keep every route moving with <span class="cap-accent">Veyora.</span>' },
+      { start: 65.88, end: 69.30, text: 'Visit <span class="cap-accent">veyora-ai.me</span> to book your live demo.' }
+    ];
+
+    const container = document.getElementById("cap-container");
+    const tl = gsap.timeline({ paused: true });
+
+    GROUPS.forEach((g, idx) => {
+      const slot = document.createElement("div");
+      slot.id = `cap-g-${idx}`;
+      slot.className = "caption-slot";
+      slot.innerHTML = `<div class="caption-pill" data-layout-allow-on-face>${g.text}</div>`;
+      container.appendChild(slot);
+
+      tl.set(slot, { visibility: "visible" }, g.start);
+      tl.fromTo(
+        slot,
+        { opacity: 0, y: 6 },
+        { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" },
+        g.start
+      );
+      tl.to(
+        slot,
+        { opacity: 0, duration: 0.12, ease: "power2.in" },
+        g.end - 0.12
+      );
+      tl.set(slot, { opacity: 0, visibility: "hidden" }, g.end);
+    });
+
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

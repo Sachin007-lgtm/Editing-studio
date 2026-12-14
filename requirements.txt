@@ -1,0 +1,15 @@
+# Core video, audio, transcription & cutting tools
+faster-whisper>=1.0.0
+numpy>=1.26.0
+Pillow>=10.0.0
+yt-dlp>=2024.12.0
+
+# Parc Ferme Films 3D car & article capture tools
+trimesh>=4.0.0
+websocket-client>=1.7.0
+
+# YouTube research tools
+google-api-python-client>=2.100.0
+
+# Optional cloud rendering (Modal.com)
+modal>=0.64.0

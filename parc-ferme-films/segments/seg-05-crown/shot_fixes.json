@@ -1,0 +1,93 @@
+{
+ "k01_mex": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 919.2,
+  "src_in": 917.04,
+  "speed": 1.0,
+  "how": "near-2s"
+ },
+ "k03_helmet": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 927.2,
+  "src_in": 927.86,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "k04_eyes": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 923.2,
+  "src_in": 924.0,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "k07_leclerc": {
+  "src": "tIiRK7hKScU",
+  "src_in_orig": 279.2,
+  "src_in": 279.88,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "k09_cockpit": {
+  "src": "tIiRK7hKScU",
+  "src_in_orig": 415.2,
+  "src_in": 417.04,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "k10_fist": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 931.2,
+  "src_in": 927.86,
+  "speed": 0.928,
+  "how": "run2@-3s"
+ },
+ "k11_hugflag": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 939.2,
+  "src_in": 941.28,
+  "speed": 0.85,
+  "how": "manual"
+ },
+ "k12_flag2": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 959.2,
+  "src_in": 960.14,
+  "speed": 1.0,
+  "how": "span2"
+ },
+ "k13_champagne": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 947.2,
+  "src_in": 961.74,
+  "speed": 1.0,
+  "how": "near+15s"
+ },
+ "k14_shoulders": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 950.4,
+  "src_in": 951.06,
+  "speed": 1.0,
+  "how": "span3"
+ },
+ "k16_handshake": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 943.2,
+  "src_in": 945.02,
+  "speed": 1.0,
+  "how": "span2"
+ },
+ "k17_hug": {
+  "src": "tIiRK7hKScU",
+  "src_in_orig": 435.2,
+  "src_in": 433.14,
+  "speed": 1.0,
+  "how": "fit"
+ },
+ "k18_team": {
+  "src": "75g-CHdWTTQ",
+  "src_in_orig": 963.2,
+  "src_in": 961.96,
+  "speed": 1.0,
+  "how": "span2"
+ }
+}

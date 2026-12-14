@@ -1,0 +1,89 @@
+<template data-composition-id="s02-mexico" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#00A19B; } .dim { color:rgba(236,228,204,.6); }
+.ov { position:absolute; inset:0; pointer-events:none; }
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:0; height:520px; background:linear-gradient(to top, rgba(10,10,8,.85), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:1000px; background:linear-gradient(to right, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:980px; background:linear-gradient(to left, rgba(10,10,8,.9), rgba(10,10,8,0)); }
+.box { position:absolute; background:rgba(10,10,8,.86); border-left:6px solid #FCCE20; padding:22px 30px 24px; opacity:0; }
+.pill { display:inline-block; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:8px 14px; }
+
+.title { position:absolute; left:96px; top:620px; opacity:0; }
+.box { position:absolute; right:96px; top:250px; width:430px; background:rgba(10,10,8,.86); border-top:3px solid #FCCE20; padding:26px 30px 18px; opacity:0; }
+.row { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1px solid rgba(236,228,204,.16); padding:14px 0; opacity:0; }
+.row .k { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:rgba(236,228,204,.7); }
+.row .v { font-family:"Bebas Neue"; font-size:72px; line-height:.9; color:#ECE4CC; }
+.row.hi .v { color:#FCCE20; font-size:110px; }
+.rec { position:absolute; left:96px; top:236px; width:620px; background:rgba(10,10,8,.9); border-left:6px solid #FCCE20; padding:30px 36px 32px; opacity:0; }
+</style>
+<div id="root" data-composition-id="s02-mexico" data-width="1920" data-height="1080" data-duration="12.9">
+
+<video id="v-c05" class="clip full" src="assets/clips/c05_mex_aerial.mp4" data-start="0" data-duration="2.9" muted playsinline preload="auto" style="z-index:1;"></video>
+<video id="v-c06" class="clip full" src="assets/clips/c06_mex_grid.mp4" data-start="2.9" data-duration="2.65" muted playsinline preload="auto" style="z-index:2;"></video>
+<video id="v-c07" class="clip full" src="assets/clips/c07_mex_corner.mp4" data-start="5.55" data-duration="2.95" muted playsinline preload="auto" style="z-index:3;"></video>
+<video id="v-c08" class="clip full" src="assets/clips/c08_vettel_face.mp4" data-start="8.5" data-duration="4.4" muted playsinline preload="auto" style="z-index:4;"></video>
+<div class="ov" style="z-index:10;">
+  <div id="t-scrim" class="scrim" style="opacity:0;"></div>
+  <div id="t-mex" class="title">
+    <div class="lab gold" style="font-size:22px; margin-bottom:10px;">Autódromo Hermanos Rodríguez</div>
+    <div class="bebas" style="font-size:180px;">MEXICO CITY</div>
+  </div>
+  <div id="bx" class="box">
+    <div class="lab" style="font-size:26px; color:#FCCE20; margin-bottom:6px;">Title decider</div>
+    <div id="r1" class="row"><div class="k">AGE</div><div class="v">20</div></div>
+    <div id="r2" class="row"><div class="k">GRID</div><div class="v">P4</div></div>
+    <div id="r3" class="row hi"><div class="k">NEEDS</div><div class="v">P9</div></div>
+  </div>
+  <div id="rec" class="rec">
+    <div class="lab gold" style="font-size:20px;">The record</div>
+    <div class="bebas" style="font-size:78px; margin:10px 0 6px;">YOUNGEST WORLD CHAMPION</div>
+    <div style="font-size:28px; font-weight:500;">Sebastian Vettel · Abu Dhabi 2010</div>
+    <div style="display:flex; gap:44px; margin-top:26px;">
+      <div><div class="lab" style="font-size:24px; color:rgba(236,228,204,.6);">Age</div><div class="bebas gold" style="font-size:64px;">23Y 134D</div></div>
+      <div id="rec-yrs" style="opacity:0;"><div class="lab" style="font-size:24px; color:rgba(236,228,204,.6);">Stood for</div><div class="bebas gold" style="font-size:64px;"><span id="yrs">0</span> YEARS</div></div>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  const wipe = (sel, at, d = 0.5) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.inOut", transformOrigin: "left center" }, at);
+
+  tl.fromTo("#t-scrim", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.02);
+  rise("#t-mex", 0.06, 50, 0.5); out("#t-mex", 2.70); tl.to("#t-scrim", { opacity: 0, duration: 0.3 }, 2.70);
+  rise("#bx", 2.90, 30, 0.4);
+  rise("#r1", 3.02, 24, 0.34);      // "20-year-old" 15.16
+  rise("#r2", 4.24, 24, 0.34);      // "fourth" 16.38
+  rise("#r3", 6.16, 24, 0.38);      // "ninth" 18.30
+  out("#bx", 8.30, 0.28);
+  rise("#rec", 8.54, 40, 0.45);     // "breaks" 20.68 -> 8.58
+  rise("#rec-yrs", 11.20, 20, 0.34);// "16" 23.34
+  const yrs = { v: 0 };
+  tl.fromTo(yrs, { v: 0 }, { v: 16, duration: 0.6, ease: "power2.out", onUpdate: () => { document.getElementById("yrs").textContent = Math.round(yrs.v); } }, 11.20);
+  out("#rec", 12.55, 0.3);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["s02-mexico"] = tl;
+  })();
+</script>
+</template>

@@ -1,0 +1,55 @@
+<template data-composition-id="s06-questions" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#00A19B; } .dim { color:rgba(236,228,204,.6); }
+.ov { position:absolute; inset:0; pointer-events:none; }
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:0; height:520px; background:linear-gradient(to top, rgba(10,10,8,.85), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:1000px; background:linear-gradient(to right, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:980px; background:linear-gradient(to left, rgba(10,10,8,.9), rgba(10,10,8,0)); }
+.box { position:absolute; background:rgba(10,10,8,.86); border-left:6px solid #FCCE20; padding:22px 30px 24px; opacity:0; }
+.pill { display:inline-block; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:8px 14px; }
+
+.pills { position:absolute; left:0; right:0; top:470px; display:flex; justify-content:center; gap:28px; }
+.pill { font-family:"Barlow Condensed"; font-weight:600; font-size:34px; letter-spacing:.2em; color:#FCCE20; padding:16px 30px 14px; border:2px solid #FCCE20; background:rgba(10,10,8,.78); opacity:0; }
+</style>
+<div id="root" data-composition-id="s06-questions" data-width="1920" data-height="1080" data-duration="4.15">
+
+<video id="v-c16" class="clip full" src="assets/clips/c16_teammates.mp4" data-start="0" data-duration="1.8" muted playsinline preload="auto" style="z-index:1;"></video>
+<video id="v-c17" class="clip full" src="assets/clips/c17_kimi_hug.mp4" data-start="1.8" data-duration="2.35" muted playsinline preload="auto" style="z-index:2;"></video>
+<div class="ov" style="z-index:10; background:rgba(10,10,8,.28);">
+  <div class="pills"><div id="p1" class="pill">THE RULES?</div><div id="p2" class="pill">THE MINDSET?</div><div id="p3" class="pill">THE TEAM?</div></div>
+</div>
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  const wipe = (sel, at, d = 0.5) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.inOut", transformOrigin: "left center" }, at);
+
+  rise("#p1", 0.52, 34, 0.36);   // "story" 48.86
+  rise("#p2", 1.04, 34, 0.36);   // "how" 49.38
+  rise("#p3", 2.50, 34, 0.36);   // "nobody" 50.84
+  out(".pill", 3.88, 0.25);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["s06-questions"] = tl;
+  })();
+</script>
+</template>

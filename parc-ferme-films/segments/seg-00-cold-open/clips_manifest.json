@@ -1,0 +1,140 @@
+{
+ "note": "slot = [start,end) on the cold-open timeline (s). src_in = source timestamp (s). crop = ffmpeg crop before scaling (removes broadcast bugs). All clips <= 5 s on screen.",
+ "clips": [
+  {
+   "id": "c01_merc_car",
+   "src": "tIiRK7hKScU",
+   "src_in": 382.6,
+   "slot": [
+    0.0,
+    2.8
+   ],
+   "line": "He had the fastest car in Formula One.",
+   "crop": "1560:878:360:100"
+  },
+  {
+   "id": "c02_russell_aus",
+   "src": "lL_d84cN1UY",
+   "src_in": 90.0,
+   "slot": [
+    2.8,
+    4.6
+   ],
+   "line": "So did his team-mate."
+  },
+  {
+   "id": "c03_kimi_arms",
+   "src": "tIiRK7hKScU",
+   "src_in": 441.95,
+   "slot": [
+    4.6,
+    7.7
+   ],
+   "line": "Only one of them became world champion"
+  },
+  {
+   "id": "c04_kimi_cockpit",
+   "src": "tIiRK7hKScU",
+   "src_in": 418.5,
+   "slot": [
+    7.7,
+    12.1
+   ],
+   "crop": "1440:810:400:150",
+   "line": "the teenager almost nobody picked"
+  },
+  {
+   "id": "c05_mex_aerial",
+   "src": "tIiRK7hKScU",
+   "src_in": 20.0,
+   "slot": [
+    12.1,
+    15.0
+   ],
+   "line": "Mexico City. November 2026."
+  },
+  {
+   "id": "c06_mex_grid",
+   "src": "tIiRK7hKScU",
+   "src_in": 0.5,
+   "slot": [
+    15.0,
+    17.65
+   ],
+   "line": "lines up fourth on the grid"
+  },
+  {
+   "id": "c07_mex_corner",
+   "src": "tIiRK7hKScU",
+   "src_in": 28.5,
+   "slot": [
+    17.65,
+    20.6
+   ],
+   "line": "needs just ninth place"
+  },
+  {
+   "id": "c08_vettel_face",
+   "src": "z34G8Qv4ZiM",
+   "src_in": 141.3,
+   "slot": [
+    20.6,
+    25.0
+   ],
+   "line": "breaks a record that has stood for sixteen years",
+   "crop": "1280:720:320:40"
+  },
+  {
+   "id": "c10_austria_crash",
+   "src": "y8aSmmH7iHY",
+   "src_in": 30.5,
+   "slot": [
+    25.0,
+    29.8
+   ],
+   "line": "afraid he might lose his seat",
+   "crop": "1360:765:100:170"
+  },
+  {
+   "id": "c11_hamilton_merc",
+   "src": "8LUn5MfOm4Q",
+   "src_in": 106.6,
+   "slot": [
+    29.8,
+    32.0
+   ],
+   "line": "He had replaced Lewis Hamilton."
+  },
+  {
+   "id": "c12_kimi_onboard25",
+   "src": "y8aSmmH7iHY",
+   "src_in": 40.5,
+   "slot": [
+    32.0,
+    35.4
+   ],
+   "line": "for months, in his own words",
+   "crop": "1360:765:100:170"
+  },
+  {
+   "id": "c16_teammates",
+   "src": "QGeQCoAp3zI",
+   "src_in": 55.4,
+   "slot": [
+    48.3,
+    50.1
+   ],
+   "line": "This is the story of how."
+  },
+  {
+   "id": "c17_kimi_hug",
+   "src": "tIiRK7hKScU",
+   "src_in": 452.5,
+   "slot": [
+    50.1,
+    52.45
+   ],
+   "line": "why almost nobody saw it coming"
+  }
+ ]
+}

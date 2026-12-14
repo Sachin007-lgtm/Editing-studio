@@ -1,0 +1,88 @@
+<template data-composition-id="a1-ladder" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#00A19B; } .dim { color:rgba(236,228,204,.6); }
+.ov { position:absolute; inset:0; pointer-events:none; }
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:0; height:520px; background:linear-gradient(to top, rgba(10,10,8,.85), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:1000px; background:linear-gradient(to right, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:980px; background:linear-gradient(to left, rgba(10,10,8,.9), rgba(10,10,8,0)); }
+.box { position:absolute; background:rgba(10,10,8,.86); border-left:6px solid #FCCE20; padding:22px 30px 24px; opacity:0; }
+.pill { display:inline-block; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:8px 14px; }
+
+.big { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:150px; line-height:.9; color:#ECE4CC; opacity:0; }
+.mid { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:110px; line-height:.92; color:#ECE4CC; opacity:0; }
+.box .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.26em; color:#FCCE20; text-transform:uppercase; }
+.box .v { font-family:"Bebas Neue"; font-size:84px; line-height:.95; color:#ECE4CC; margin-top:6px; }
+.box .s { font-family:"Barlow"; font-weight:500; font-size:28px; color:rgba(236,228,204,.85); margin-top:8px; max-width:720px; }
+.qwrap { position:absolute; inset:0; background:#0A0A08; }
+.qph { position:absolute; left:120px; top:170px; width:620px; height:740px; overflow:hidden; border:1px solid rgba(236,228,204,.3); }
+.qph img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.qtx { position:absolute; left:830px; top:300px; width:900px; }
+.qtx .who { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#00A19B; text-transform:uppercase; margin-bottom:26px; }
+.qtx .q { font-family:"EB Garamond", serif; font-style:italic; font-size:66px; line-height:1.18; color:#ECE4CC; }
+.qtx .q .w { opacity:0; }
+.gridbg { position:absolute; inset:0; background:#0A0A08; background-image:linear-gradient(rgba(252,206,32,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(252,206,32,.05) 1px, transparent 1px); background-size:60px 60px; }
+.htitle { position:absolute; left:120px; top:150px; }
+.htitle .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#FCCE20; }
+.htitle .t { font-family:"Bebas Neue"; font-size:100px; color:#ECE4CC; line-height:.95; margin-top:6px; }
+</style>
+<div id="root" data-composition-id="a1-ladder" data-width="1920" data-height="1080" data-duration="13.8">
+
+<div class="gridbg"></div>
+<div id="lad" style="position:absolute; inset:0;"><div id="Lr0" style="position:absolute; left:200px; bottom:220px; width:250px; height:150px; border:2px solid rgba(236,228,204,.25); background:rgba(236,228,204,.04);"><div id="Lf0" style="position:absolute; inset:0; background:#FCCE20; transform-origin:bottom;"></div><div style="position:absolute; left:20px; top:16px; font-family:Bebas Neue; font-size:76px; color:#0A0A08; mix-blend-mode:normal;" id="Lc0">F4</div></div><div id="Ln0" class="lab" style="position:absolute; left:200px; bottom:172px; font-size:28px; color:rgba(236,228,204,.7); opacity:0;">Formula 4</div>
+<div id="Lr1" style="position:absolute; left:500px; bottom:220px; width:250px; height:245px; border:2px solid rgba(236,228,204,.25); background:rgba(236,228,204,.04);"><div id="Lf1" style="position:absolute; inset:0; background:#FCCE20; transform-origin:bottom;"></div><div style="position:absolute; left:20px; top:16px; font-family:Bebas Neue; font-size:76px; color:#0A0A08; mix-blend-mode:normal;" id="Lc1">FR</div></div><div id="Ln1" class="lab" style="position:absolute; left:500px; bottom:172px; font-size:28px; color:rgba(236,228,204,.7); opacity:0;">Regional</div>
+<div id="Lr2" style="position:absolute; left:800px; bottom:220px; width:250px; height:340px; border:2px solid rgba(236,228,204,.25); background:rgba(236,228,204,.04);"><div id="Lf2" style="position:absolute; inset:0; background:#FCCE20; transform-origin:bottom;"></div><div style="position:absolute; left:20px; top:16px; font-family:Bebas Neue; font-size:76px; color:#0A0A08; mix-blend-mode:normal;" id="Lc2">F3</div></div><div id="Ln2" class="lab" style="position:absolute; left:800px; bottom:172px; font-size:28px; color:rgba(236,228,204,.7); opacity:0;">Formula 3</div>
+<div id="Lr3" style="position:absolute; left:1100px; bottom:220px; width:250px; height:435px; border:2px solid rgba(236,228,204,.25); background:rgba(236,228,204,.04);"><div id="Lf3" style="position:absolute; inset:0; background:#FCCE20; transform-origin:bottom;"></div><div style="position:absolute; left:20px; top:16px; font-family:Bebas Neue; font-size:76px; color:#0A0A08; mix-blend-mode:normal;" id="Lc3">F2</div></div><div id="Ln3" class="lab" style="position:absolute; left:1100px; bottom:172px; font-size:28px; color:rgba(236,228,204,.7); opacity:0;">Formula 2</div>
+<div id="Lr4" style="position:absolute; left:1400px; bottom:220px; width:250px; height:530px; border:2px solid rgba(236,228,204,.25); background:rgba(236,228,204,.04);"><div id="Lf4" style="position:absolute; inset:0; background:#ECE4CC; transform-origin:bottom;"></div><div style="position:absolute; left:20px; top:16px; font-family:Bebas Neue; font-size:76px; color:#0A0A08; mix-blend-mode:normal;" id="Lc4">F1</div></div><div id="Ln4" class="lab" style="position:absolute; left:1400px; bottom:172px; font-size:28px; color:rgba(236,228,204,.7); opacity:0;">Formula 1</div></div>
+<div class="htitle" id="lt"><div class="k">HOW IT NORMALLY WORKS</div><div class="t">THE LADDER TO F1</div></div>
+<div id="lnote" class="box" style="left:120px; bottom:600px; border-left-color:#ECE4CC;"><div class="k" style="color:#ECE4CC;">Most drivers</div><div class="v" style="font-size:60px;">YEARS ON IT</div><div class="s">Most never reach the top.</div></div>
+
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  const wipe = (sel, at, d = 0.5) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.inOut", transformOrigin: "left center" }, at);
+
+  tl.set("#lad [id^=Lf]", { scaleY: 0 }, 0);
+  rise("#lt", 0.25, 30);
+  tl.fromTo("#lad", { scale: 1.0 }, { scale: 1.04, duration: 13.8, ease: "none", transformOrigin: "50% 80%" }, 0);
+  tl.fromTo("#Lr0", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.51);
+  tl.to("#Lf0", { scaleY: 1, duration: 0.45, ease: "power3.out" }, 3.71);
+  rise("#Ln0", 3.76, 12, 0.3);
+  tl.fromTo("#Lr1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 4.29);
+  tl.to("#Lf1", { scaleY: 1, duration: 0.45, ease: "power3.out" }, 4.49);
+  rise("#Ln1", 4.54, 12, 0.3);
+  tl.fromTo("#Lr2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 6.41);
+  tl.to("#Lf2", { scaleY: 1, duration: 0.45, ease: "power3.out" }, 6.61);
+  rise("#Ln2", 6.66, 12, 0.3);
+  tl.fromTo("#Lr3", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 7.89);
+  tl.to("#Lf3", { scaleY: 1, duration: 0.45, ease: "power3.out" }, 8.09);
+  rise("#Ln3", 8.14, 12, 0.3);
+  tl.fromTo("#Lr4", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 9.75);
+  rise("#Ln4", 10.0, 12, 0.3);
+  tl.set("#Lc4", { color: "#ECE4CC" }, 0);
+  rise("#lnote", 9.3, 24);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["a1-ladder"] = tl;
+  })();
+</script>
+</template>

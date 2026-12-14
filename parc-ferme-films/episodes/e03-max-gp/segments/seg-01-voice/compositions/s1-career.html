@@ -1,0 +1,188 @@
+<template data-composition-id="s1-career" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#00A19B; } .dim { color:rgba(236,228,204,.6); }
+.ov { position:absolute; inset:0; pointer-events:none; }
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:0; height:520px; background:linear-gradient(to top, rgba(10,10,8,.85), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:1000px; background:linear-gradient(to right, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:980px; background:linear-gradient(to left, rgba(10,10,8,.9), rgba(10,10,8,0)); }
+.box { position:absolute; background:rgba(10,10,8,.86); border-left:6px solid #FCCE20; padding:22px 30px 24px; opacity:0; }
+.pill { display:inline-block; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:8px 14px; }
+
+.big { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:150px; line-height:.9; color:#ECE4CC; opacity:0; }
+.mid { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:110px; line-height:.92; color:#ECE4CC; opacity:0; }
+.box .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.26em; color:#FCCE20; text-transform:uppercase; }
+.box .v { font-family:"Bebas Neue"; font-size:84px; line-height:.95; color:#ECE4CC; margin-top:6px; }
+.box .s { font-family:"Barlow"; font-weight:500; font-size:28px; color:rgba(236,228,204,.85); margin-top:8px; max-width:720px; }
+.qwrap { position:absolute; inset:0; background:#0A0A08; }
+.qph { position:absolute; left:120px; top:170px; width:620px; height:740px; overflow:hidden; border:1px solid rgba(236,228,204,.3); }
+.qph img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.qtx { position:absolute; left:830px; top:300px; width:900px; }
+.qtx .who { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#00A19B; text-transform:uppercase; margin-bottom:26px; }
+.qtx .q { font-family:"EB Garamond", serif; font-style:italic; font-size:66px; line-height:1.18; color:#ECE4CC; }
+.qtx .q .w { opacity:0; }
+.gridbg { position:absolute; inset:0; background:#0A0A08; background-image:linear-gradient(rgba(252,206,32,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(252,206,32,.05) 1px, transparent 1px); background-size:60px 60px; }
+.htitle { position:absolute; left:120px; top:150px; }
+.htitle .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#FCCE20; }
+.htitle .t { font-family:"Bebas Neue"; font-size:100px; color:#ECE4CC; line-height:.95; margin-top:6px; }
+
+.sq { width:150px; height:150px; display:flex; align-items:center; justify-content:center; font-family:"Bebas Neue"; font-size:84px; }
+.cap { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.24em; text-transform:uppercase; }
+.chip { font-family:"Bebas Neue"; font-size:56px; padding:10px 24px; line-height:1; }
+
+.g-bg { position:absolute; inset:0; background:#0A0A08; background-image:linear-gradient(rgba(252,206,32,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(252,206,32,.045) 1px, transparent 1px); background-size:60px 60px; }
+.g-ring { position:absolute; border-radius:50%; border:2px solid rgba(252,206,32,.09); }
+.sl { transform:skewX(-7deg); transform-origin:left bottom; display:inline-block; }
+.pn-k { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.3em; color:#FCCE20; text-transform:uppercase; }
+.pn-h { font-family:"Bebas Neue"; font-size:170px; line-height:.86; color:#ECE4CC; white-space:nowrap; }
+.pn-s { font-family:"Barlow"; font-weight:500; font-size:32px; color:rgba(236,228,204,.78); margin-top:14px; max-width:760px; line-height:1.25; }
+.pn-box { position:absolute; left:1000px; top:230px; width:800px; height:450px; overflow:hidden; background:#000; border:2px solid rgba(252,206,32,.8); }
+.pn-box img, .pn-box video { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.pn-cap { position:absolute; left:1000px; top:698px; width:800px; text-align:right; font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.2em; color:rgba(236,228,204,.7); text-transform:uppercase; }
+.tr { position:absolute; left:120px; right:120px; top:860px; height:2px; background:rgba(236,228,204,.22); }
+.tr .f { position:absolute; left:0; top:0; height:2px; background:#FCCE20; width:0; }
+.tr .d { position:absolute; top:-7px; width:16px; height:16px; margin-left:-8px; border-radius:50%; background:#0A0A08; border:2px solid rgba(236,228,204,.45); }
+.tr .d.on { border-color:#FCCE20; background:#FCCE20; }
+.tr .n { position:absolute; top:22px; transform:translateX(-50%); font-family:"Barlow Condensed"; font-weight:600; font-size:20px; letter-spacing:.2em; color:rgba(236,228,204,.7); white-space:nowrap; text-transform:uppercase; }
+.tr .dt { position:absolute; top:48px; transform:translateX(-50%); font-family:"Barlow"; font-size:16px; color:rgba(236,228,204,.45); white-space:nowrap; }
+.tr .tg { position:absolute; top:-54px; transform:translateX(-50%); font-family:"Barlow Condensed"; font-weight:600; font-size:22px; letter-spacing:.18em; padding:5px 10px; white-space:nowrap; opacity:0; }
+.pu { position:absolute; left:110px; bottom:150px; opacity:0; }
+.pu .n { font-family:"Bebas Neue"; font-size:330px; line-height:.8; color:#ECE4CC; white-space:nowrap; }
+.pu .u { font-family:"Bebas Neue"; color:#FCCE20; }
+.pu .l { font-family:"Barlow Condensed"; font-weight:600; font-size:40px; letter-spacing:.28em; color:#FCCE20; text-transform:uppercase; margin-top:18px; }
+.pu-sc { position:absolute; left:0; bottom:0; width:1300px; height:760px; background:radial-gradient(ellipse at 0% 100%, rgba(10,10,8,.85) 0%, rgba(10,10,8,.55) 40%, rgba(10,10,8,0) 70%); opacity:0; }
+.kn { position:absolute; display:flex; flex-wrap:wrap; align-items:baseline; column-gap:22px; row-gap:0; opacity:1; }
+.kn .w { display:inline-block; opacity:0; text-shadow:0 6px 30px rgba(0,0,0,.65); }
+.kn .B { font-family:"Bebas Neue"; font-size:150px; line-height:.9; color:#ECE4CC; }
+.kn .s { font-family:"Barlow"; font-weight:600; font-style:italic; font-size:60px; line-height:1.2; margin-bottom:14px; color:#ECE4CC; }
+.kn .gd { color:#FCCE20; }
+.qt-ph { position:absolute; left:140px; top:190px; width:560px; height:690px; overflow:hidden; background:#16171a; }
+.qt-ph img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.qt-ph:after { content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(10,10,8,.5), rgba(10,10,8,0) 40%); }
+.qt-r { position:absolute; left:790px; top:210px; width:1000px; }
+.qt-src { font-family:"Barlow Condensed"; font-weight:600; font-size:26px; letter-spacing:.3em; color:#FCCE20; text-transform:uppercase; }
+.qt-nm { font-family:"Bebas Neue"; font-size:104px; line-height:.9; color:#ECE4CC; margin-top:10px; }
+.qt-q { font-family:"EB Garamond", serif; font-style:italic; font-size:60px; line-height:1.17; color:rgba(236,228,204,.95); margin-top:34px; }
+.qt-q .w { opacity:0; } .qt-q .h { color:#FCCE20; }
+.qt-wv { position:absolute; left:790px; top:850px; height:60px; display:flex; align-items:center; gap:5px; }
+.qt-wv i { display:block; width:6px; height:60px; background:rgba(252,206,32,.75); transform:scaleY(.08); }
+.tb { position:absolute; left:220px; top:170px; width:1480px; }
+.tb-t { display:flex; align-items:center; gap:20px; }
+.tb-t .b { width:10px; height:64px; background:#FCCE20; }
+.tb-t .x { font-family:"Bebas Neue"; font-size:84px; color:#ECE4CC; }
+.tb-k { font-family:"Barlow Condensed"; font-weight:600; font-size:24px; letter-spacing:.3em; color:rgba(236,228,204,.6); text-transform:uppercase; margin:10px 0 30px 30px; }
+.tb-r { position:relative; display:grid; align-items:center; height:78px; padding:0 30px; border-bottom:1px solid rgba(236,228,204,.12); font-family:"Barlow Condensed"; font-weight:600; font-size:38px; letter-spacing:.08em; color:#ECE4CC; text-transform:uppercase; opacity:0; }
+.tb-r.hd { height:50px; font-size:22px; letter-spacing:.26em; color:rgba(236,228,204,.55); opacity:1; }
+.tb-r .hl { position:absolute; inset:0; background:#FCCE20; transform-origin:left; transform:scaleX(0); z-index:-1; }
+.vs { position:absolute; top:250px; width:760px; text-align:center; }
+.vs .n { font-family:"Bebas Neue"; font-size:400px; line-height:.85; }
+.vs .l { font-family:"Barlow Condensed"; font-weight:600; font-size:42px; letter-spacing:.26em; text-transform:uppercase; margin-top:20px; }
+.vs .s { font-family:"Barlow"; font-size:30px; color:rgba(236,228,204,.6); margin-top:10px; }
+.sb { position:absolute; left:160px; width:1600px; height:120px; display:flex; overflow:hidden; border:2px solid rgba(236,228,204,.25); }
+.sb .a { height:100%; background:#ECE4CC; display:flex; align-items:center; padding-left:28px; font-family:"Bebas Neue"; font-size:72px; color:#0A0A08; white-space:nowrap; overflow:hidden; }
+.sb .e { flex:1; height:100%; background:#FCCE20; display:flex; align-items:center; justify-content:flex-end; padding-right:28px; font-family:"Bebas Neue"; font-size:72px; color:#0A0A08; white-space:nowrap; overflow:hidden; }
+.ar-card { position:absolute; left:260px; top:170px; width:1400px; background:#f4f1ea; border-top:6px solid #FCCE20; box-shadow:0 40px 90px rgba(0,0,0,.6); opacity:0; }
+.ar-card .hd { display:flex; justify-content:space-between; align-items:center; padding:22px 40px; background:#16171a; }
+.ar-card .hd .o { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#FCCE20; text-transform:uppercase; }
+.ar-card .hd .d { font-family:"Barlow Condensed"; font-weight:600; font-size:24px; letter-spacing:.2em; color:rgba(236,228,204,.7); text-transform:uppercase; }
+.ar-card .bd { position:relative; padding:30px 40px 40px; }
+.ar-card .bd img { display:block; width:1320px; }
+.ar-card .mk { position:absolute; background:rgba(252,206,32,.42); box-shadow:0 0 0 3px #FCCE20; border-radius:2px; transform-origin:left; transform:scaleX(0); mix-blend-mode:multiply; }
+.ck { position:absolute; left:160px; top:360px; }
+.ck .it { display:flex; align-items:center; gap:30px; margin-bottom:40px; opacity:0; }
+.ck .nb { width:92px; height:92px; border:3px solid #FCCE20; display:flex; align-items:center; justify-content:center; font-family:"Bebas Neue"; font-size:64px; color:#FCCE20; flex:none; }
+.ck .tx { font-family:"Bebas Neue"; font-size:84px; line-height:.95; color:#ECE4CC; }
+.ck .sx { font-family:"Barlow"; font-size:30px; color:rgba(236,228,204,.7); margin-top:6px; }
+
+.crim { color:#E10600; }
+.pap { color:#FF8000; }
+.radio-bar { position:absolute; left:120px; top:160px; display:flex; align-items:center; gap:14px; }
+.radio-dot { width:14px; height:14px; border-radius:50%; background:#E10600; }
+</style>
+<div id="root" data-composition-id="s1-career" data-width="1920" data-height="1080" data-duration="50.58">
+<video id="c09a" class="clip full" src="assets/clips/c09a.mp4" data-start="28.64" data-duration="2.64" muted playsinline preload="auto" style="z-index:1;"></video><video id="c09b" class="clip full" src="assets/clips/c09b.mp4" data-start="31.28" data-duration="2.7" muted playsinline preload="auto" style="z-index:1;"></video><video id="c09c" class="clip full" src="assets/clips/c09c.mp4" data-start="33.98" data-duration="2.8" muted playsinline preload="auto" style="z-index:1;"></video><div id="pn1" style="position:absolute; inset:0; opacity:0; z-index:6;"><div class="g-bg"></div><div class="g-ring" style="left:1180px; top:-260px; width:1200px; height:1200px;"></div><div class="g-ring" style="left:1330px; top:-110px; width:900px; height:900px;"></div><div id="pn1k" class="pn-k" style="position:absolute; left:120px; top:250px; opacity:0;">Background</div><div style="position:absolute; left:120px; top:330px; width:860px; height:420px;"><div id="pn1h0" style="position:absolute; left:0; top:0; opacity:0;"><div class="pn-h sl" style="color:#ECE4CC; font-size:132px;">GIANPIERO LAMBIASE</div><div class="pn-s">Did not arrive at that job by chance</div></div><div id="pn1h1" style="position:absolute; left:0; top:0; opacity:0;"><div class="pn-h sl" style="color:#FCCE20; font-size:132px;">ENGLAND · ITALY</div><div class="pn-s">Born in England to Italian parents</div></div><div id="pn1h2" style="position:absolute; left:0; top:0; opacity:0;"><div class="pn-h sl" style="color:#ECE4CC; font-size:132px;">UCL · LONDON</div><div class="pn-s">Studied mechanical engineering</div></div></div><div id="pn1bx" class="pn-box" style="opacity:0;"><div id="pn1m0" style="position:absolute; inset:0; opacity:0;"><img id="pn1mi0" src="assets/images/ph_gp.jpg" style="object-position:50% 20%;"/></div><div id="pn1m1" style="position:absolute; inset:0; opacity:0;"><img id="pn1mi1" src="assets/images/ph_gp.jpg" style="object-position:50% 15%;"/></div><div id="pn1m2" style="position:absolute; inset:0; opacity:0;"><img id="pn1mi2" src="assets/images/ph_gp.jpg" style="object-position:50% 25%;"/></div></div><div id="pn1c0" class="pn-cap" style="opacity:0;">Gianpiero Lambiase</div></div><div id="pn2" style="position:absolute; inset:0; opacity:0; z-index:6;"><div class="g-bg"></div><div class="g-ring" style="left:1180px; top:-260px; width:1200px; height:1200px;"></div><div class="g-ring" style="left:1330px; top:-110px; width:900px; height:900px;"></div><div id="pn2k" class="pn-k" style="position:absolute; left:120px; top:250px; opacity:0;">The Apprenticeship · 2005–2014</div><div style="position:absolute; left:120px; top:330px; width:860px; height:420px;"><div id="pn2h0" style="position:absolute; left:0; top:0; opacity:0;"><div class="pn-h sl" style="color:#FCCE20; font-size:140px;">2005 · JORDAN</div><div class="pn-s">Data engineer — reading the numbers behind the race engineer</div></div><div id="pn2h1" style="position:absolute; left:0; top:0; opacity:0;"><div class="pn-h sl" style="color:#ECE4CC; font-size:140px;">TEN YEARS</div><div class="pn-s">Same Silverstone team · four different names</div></div></div><div id="pn2bx" class="pn-box" style="opacity:0;"><div id="pn2m0" style="position:absolute; inset:0; opacity:0;"><video id="p01" class="clip" src="assets/clips/p01.mp4" data-start="11.26" data-duration="3.02" muted playsinline preload="auto"></video></div><div id="pn2m1" style="position:absolute; inset:0; opacity:0;"><video id="p02" class="clip" src="assets/clips/p02.mp4" data-start="14.28" data-duration="3.5" muted playsinline preload="auto"></video></div><div id="pn2m2" style="position:absolute; inset:0; opacity:0;"><video id="p03" class="clip" src="assets/clips/p03.mp4" data-start="17.78" data-duration="3.5" muted playsinline preload="auto"></video></div><div id="pn2m3" style="position:absolute; inset:0; opacity:0;"><video id="p04" class="clip" src="assets/clips/p04.mp4" data-start="21.28" data-duration="3.5" muted playsinline preload="auto"></video></div><div id="pn2m4" style="position:absolute; inset:0; opacity:0;"><video id="p05" class="clip" src="assets/clips/p05.mp4" data-start="24.78" data-duration="3.86" muted playsinline preload="auto"></video></div></div><div id="pn2c0" class="pn-cap" style="opacity:0;">Silverstone · Jordan to Force India</div><div id="tr1" class="tr" style="opacity:0;"><div id="tr1f" class="f"></div><div id="tr1d0" class="d" style="left:0.000%"></div><div class="n" style="left:0.000%">JORDAN</div><div class="dt" style="left:0.000%">2005</div><div id="tr1d1" class="d" style="left:33.333%"></div><div class="n" style="left:33.333%">MIDLAND</div><div class="dt" style="left:33.333%">2006</div><div id="tr1d2" class="d" style="left:66.667%"></div><div class="n" style="left:66.667%">SPYKER</div><div class="dt" style="left:66.667%">2007</div><div id="tr1d3" class="d" style="left:100.000%"></div><div class="n" style="left:100.000%">FORCE INDIA</div><div class="dt" style="left:100.000%">2008–14</div><div id="tr1t0" class="tg" style="left:0.000%; background:#FCCE20; color:#0A0A08;">DATA ENGINEER</div><div id="tr1t1" class="tg" style="left:33.333%; background:#ECE4CC; color:#0A0A08;">MIDLAND</div><div id="tr1t2" class="tg" style="left:66.667%; background:#ECE4CC; color:#0A0A08;">SPYKER</div><div id="tr1t3" class="tg" style="left:100.000%; background:#E10600; color:#ECE4CC;">10 YEARS</div></div></div><div id="k6_sc" class="pu-sc" style="z-index:7;"></div><div id="k6" class="kn" style="left:110px; bottom:170px; width:1500px; z-index:7;"><span id="k6w0" class="w s gd">2009 · SPA:</span><div style="flex-basis:100%; height:0;"></div><span id="k6w2" class="w B">FORCE INDIA'S FIRST POLE</span><span id="k6w3" class="w B gd">AND FIRST PODIUM.</span></div><div id="pn3" style="position:absolute; inset:0; opacity:0; z-index:6;"><div class="g-bg"></div><div class="g-ring" style="left:1180px; top:-260px; width:1200px; height:1200px;"></div><div class="g-ring" style="left:1330px; top:-110px; width:900px; height:900px;"></div><div id="pn3k" class="pn-k" style="position:absolute; left:120px; top:250px; opacity:0;">Rising Through the Paddock</div><div style="position:absolute; left:120px; top:330px; width:860px; height:420px;"><div id="pn3h0" style="position:absolute; left:0; top:0; opacity:0;"><div class="pn-h sl" style="color:#FCCE20; font-size:132px;">2010 · RACE ENGINEER</div><div class="pn-s">Liuzzi · di Resta · Sergio Pérez</div></div><div id="pn3h1" style="position:absolute; left:0; top:0; opacity:0;"><div class="pn-h sl" style="color:#ECE4CC; font-size:132px;">SERGIO PÉREZ</div><div class="pn-s">Force India · 2014</div></div><div id="pn3h2" style="position:absolute; left:0; top:0; opacity:0;"><div class="pn-h sl" style="color:#E10600; font-size:132px;">2015 · RED BULL</div><div class="pn-s">Race engineer to Daniil Kvyat</div></div></div><div id="pn3bx" class="pn-box" style="opacity:0;"><div id="pn3m0" style="position:absolute; inset:0; opacity:0;"><img id="pn3mi0" src="assets/images/ph_fisichella.jpg" style="object-position:50% 25%;"/></div><div id="pn3m1" style="position:absolute; inset:0; opacity:0;"><img id="pn3mi1" src="assets/images/ph_perez.jpg" style="object-position:50% 25%;"/></div><div id="pn3m2" style="position:absolute; inset:0; opacity:0;"><img id="pn3mi2" src="assets/images/ph_kvyat.jpg" style="object-position:50% 25%;"/></div></div><div id="pn3c0" class="pn-cap" style="opacity:0;">Giancarlo Fisichella · 2009</div><div id="pn3c1" class="pn-cap" style="opacity:0;">Sergio Pérez · Force India</div><div id="pn3c2" class="pn-cap" style="opacity:0;">Daniil Kvyat · Red Bull 2015</div></div>
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  const wipe = (sel, at, d = 0.5) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.inOut", transformOrigin: "left center" }, at);
+  tl.fromTo("#pn1", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 0.0);
+  tl.to("#pn1", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 10.96);
+  tl.fromTo("#pn1bx", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+  rise("#pn1k", 0.05, 20);
+  tl.fromTo("#pn1mi0", { scale: 1.0 }, { scale: 1.07, duration: 4.68, ease: "none" }, 0.0);
+  tl.set("#pn1m0", { opacity: 1 }, 0.0); tl.to("#pn1m0", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 4.68);
+  tl.fromTo("#pn1mi1", { scale: 1.0 }, { scale: 1.07, duration: 3.6, ease: "none" }, 4.68);
+  tl.to("#pn1m1", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 4.68); tl.to("#pn1m1", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 8.28);
+  tl.fromTo("#pn1mi2", { scale: 1.0 }, { scale: 1.07, duration: 2.98, ease: "none" }, 8.28);
+  tl.to("#pn1m2", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 8.28); tl.to("#pn1m2", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 11.26);
+  tl.fromTo("#pn1h0", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 0.13);
+  tl.to("#pn1h0", { opacity: 0, y: -18, duration: 0.2, ease: "power2.in" }, 3.422);
+  tl.fromTo("#pn1h1", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 3.622);
+  tl.to("#pn1h1", { opacity: 0, y: -18, duration: 0.2, ease: "power2.in" }, 8.022);
+  tl.fromTo("#pn1h2", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 8.222);
+  tl.set("#pn1c0", { opacity: 1 }, 0.0); tl.to("#pn1c0", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 11.26);
+  tl.fromTo("#pn2", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 11.26);
+  tl.to("#pn2", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 28.34);
+  tl.fromTo("#pn2bx", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 11.36);
+  rise("#pn2k", 11.31, 20);
+  tl.to("#pn2m0", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 11.26); tl.to("#pn2m0", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 14.28);
+  tl.to("#pn2m1", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 14.28); tl.to("#pn2m1", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 17.78);
+  tl.to("#pn2m2", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 17.78); tl.to("#pn2m2", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 21.28);
+  tl.to("#pn2m3", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 21.28); tl.to("#pn2m3", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 24.78);
+  tl.to("#pn2m4", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 24.78); tl.to("#pn2m4", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 28.64);
+  tl.fromTo("#pn2h0", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 11.36);
+  tl.to("#pn2h0", { opacity: 0, y: -18, duration: 0.2, ease: "power2.in" }, 21.962);
+  tl.fromTo("#pn2h1", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 22.162);
+  tl.to("#pn2c0", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 11.26); tl.to("#pn2c0", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 28.64);
+  tl.to("#tr1", { opacity: 1, duration: 0.4 }, 11.46);
+  tl.to("#tr1f", { width: "0.000%", duration: 0.5, ease: "power2.inOut" }, 12.422); tl.set("#tr1d0", { className: "d on" }, 12.722); tl.fromTo("#tr1t0", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 12.722);
+  tl.to("#tr1f", { width: "33.333%", duration: 0.5, ease: "power2.inOut" }, 25.842); tl.set("#tr1d1", { className: "d on" }, 26.142); tl.fromTo("#tr1t1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 26.142);
+  tl.to("#tr1f", { width: "66.667%", duration: 0.5, ease: "power2.inOut" }, 26.682); tl.set("#tr1d2", { className: "d on" }, 26.982); tl.fromTo("#tr1t2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 26.982);
+  tl.to("#tr1f", { width: "100.000%", duration: 0.5, ease: "power2.inOut" }, 27.382); tl.set("#tr1d3", { className: "d on" }, 27.682); tl.fromTo("#tr1t3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 27.682);
+  tl.to("#k6_sc", { opacity: 1, duration: 0.3 }, 28.502);
+  tl.fromTo("#k6w0", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 28.602);
+  tl.fromTo("#k6w2", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 33.062);
+  tl.fromTo("#k6w3", { opacity: 0, y: 34, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 34.822);
+  tl.to("#k6, #k6_sc", { opacity: 0, duration: 0.22 }, 36.56);
+  tl.fromTo("#pn3", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 36.78);
+  tl.to("#pn3", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 50.28);
+  tl.fromTo("#pn3bx", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 36.88);
+  rise("#pn3k", 36.83, 20);
+  tl.fromTo("#pn3mi0", { scale: 1.0 }, { scale: 1.07, duration: 4.3, ease: "none" }, 36.78);
+  tl.to("#pn3m0", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 36.78); tl.to("#pn3m0", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 41.08);
+  tl.fromTo("#pn3mi1", { scale: 1.0 }, { scale: 1.07, duration: 4.8, ease: "none" }, 41.08);
+  tl.to("#pn3m1", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 41.08); tl.to("#pn3m1", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 45.88);
+  tl.fromTo("#pn3mi2", { scale: 1.0 }, { scale: 1.07, duration: 4.7, ease: "none" }, 45.88);
+  tl.to("#pn3m2", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 45.88); tl.to("#pn3m2", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 50.58);
+  tl.fromTo("#pn3h0", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 36.88);
+  tl.to("#pn3h0", { opacity: 0, y: -18, duration: 0.2, ease: "power2.in" }, 44.502);
+  tl.fromTo("#pn3h1", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 44.702);
+  tl.to("#pn3h1", { opacity: 0, y: -18, duration: 0.2, ease: "power2.in" }, 45.902);
+  tl.fromTo("#pn3h2", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 46.102);
+  tl.to("#pn3c0", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 36.78); tl.to("#pn3c0", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 41.08);
+  tl.to("#pn3c1", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 41.08); tl.to("#pn3c1", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 45.88);
+  tl.to("#pn3c2", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 45.88); tl.to("#pn3c2", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 50.58);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["s1-career"] = tl;
+  })();
+</script>
+</template>

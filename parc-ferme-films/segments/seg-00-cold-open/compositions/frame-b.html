@@ -1,0 +1,77 @@
+<template data-composition-id="frame-b" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#2FD5C6; }
+.ov { position:absolute; inset:0; pointer-events:none; }
+/* lower-left strap, sits inside the 2.39:1 band (y 138..942) */
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:138px; height:380px; background:linear-gradient(to top, rgba(10,10,8,.82), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:980px; background:linear-gradient(to right, rgba(10,10,8,.86), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:900px; background:linear-gradient(to left, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+
+#root { background:transparent !important; }
+.lb { position:absolute; left:0; right:0; height:138px; background:#0A0A08; }
+.lb.top { top:0; } .lb.bot { bottom:0; border-top:1px solid rgba(252,206,32,.55); }
+.chap { position:absolute; top:54px; font-family:"Barlow Condensed"; font-weight:600; font-size:24px; letter-spacing:.42em; color:rgba(236,228,204,.6); }
+.slug { position:absolute; left:96px; bottom:44px; font-family:"EB Garamond", serif; font-style:italic; font-size:38px; color:#ECE4CC; }
+.mono { position:absolute; right:96px; bottom:50px; font-family:"Bebas Neue"; font-size:34px; letter-spacing:.18em; color:#FCCE20; }
+</style>
+<div id="root" data-composition-id="frame-b" data-width="1920" data-height="1080" data-duration="55.0">
+
+<div class="lb top"></div><div class="lb bot"></div>
+<div class="chap" style="left:96px;">PARC FERMÉ FILMS</div>
+<div class="chap" style="right:96px;">COLD OPEN</div>
+<div id="sl0" class="clip slug" data-start="0.0" data-duration="2.8"><span id="sl0t" style="display:inline-block;">Mexico City Grand Prix · 2026</span></div>
+<div id="sl1" class="clip slug" data-start="2.8" data-duration="1.8"><span id="sl1t" style="display:inline-block;">Australian Grand Prix · 2026</span></div>
+<div id="sl2" class="clip slug" data-start="4.6" data-duration="7.5"><span id="sl2t" style="display:inline-block;">Mexico City Grand Prix · 2026</span></div>
+<div id="sl3" class="clip slug" data-start="12.1" data-duration="8.5"><span id="sl3t" style="display:inline-block;">Mexico City · November 2026</span></div>
+<div id="sl4" class="clip slug" data-start="20.6" data-duration="4.4"><span id="sl4t" style="display:inline-block;">Abu Dhabi · 2010</span></div>
+<div id="sl5" class="clip slug" data-start="25.0" data-duration="4.8"><span id="sl5t" style="display:inline-block;">Austrian Grand Prix · 2025</span></div>
+<div id="sl6" class="clip slug" data-start="29.8" data-duration="2.2"><span id="sl6t" style="display:inline-block;">Abu Dhabi · 2024</span></div>
+<div id="sl7" class="clip slug" data-start="32.0" data-duration="3.4"><span id="sl7t" style="display:inline-block;">Austrian Grand Prix · 2025</span></div>
+<div id="sl8" class="clip slug" data-start="35.4" data-duration="3.3"><span id="sl8t" style="display:inline-block;">In his own words.</span></div>
+<div id="sl9" class="clip slug" data-start="38.7" data-duration="7.7"><span id="sl9t" style="display:inline-block;">Illustrative model · not to scale</span></div>
+<div id="sl10" class="clip slug" data-start="46.4" data-duration="1.9"><span id="sl10t" style="display:inline-block;">Source: PlanetF1.com</span></div>
+<div id="sl11" class="clip slug" data-start="48.3" data-duration="1.8"><span id="sl11t" style="display:inline-block;">Mercedes TeamMates · 2025</span></div>
+<div id="sl12" class="clip slug" data-start="50.1" data-duration="2.35"><span id="sl12t" style="display:inline-block;">Mexico City · 2026</span></div>
+<div class="mono">P · F · F</div>
+
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  tl.fromTo("#sl0t", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 0.05);
+  tl.fromTo("#sl1t", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 2.8499999999999996);
+  tl.fromTo("#sl2t", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 4.6499999999999995);
+  tl.fromTo("#sl3t", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 12.15);
+  tl.fromTo("#sl4t", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 20.650000000000002);
+  tl.fromTo("#sl5t", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 25.05);
+  tl.fromTo("#sl6t", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 29.85);
+  tl.fromTo("#sl7t", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 32.05);
+  tl.fromTo("#sl8t", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 35.449999999999996);
+  tl.fromTo("#sl9t", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 38.75);
+  tl.fromTo("#sl10t", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 46.449999999999996);
+  tl.fromTo("#sl11t", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 48.349999999999994);
+  tl.fromTo("#sl12t", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 50.15);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["frame-b"] = tl;
+  })();
+</script>
+</template>

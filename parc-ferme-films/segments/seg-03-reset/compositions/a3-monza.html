@@ -1,0 +1,183 @@
+<template data-composition-id="a3-monza" data-width="1920" data-height="1080">
+<style>
+@font-face { font-family: "Bebas Neue"; src: url('assets/fonts/BebasNeue-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 400; src: url('assets/fonts/Barlow-Regular.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url('assets/fonts/Barlow-Medium.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url('assets/fonts/Barlow-SemiBold.ttf'); }
+@font-face { font-family: "Barlow"; font-weight: 700; src: url('assets/fonts/Barlow-Bold.ttf'); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url('assets/fonts/BarlowCondensed-SemiBold.ttf'); }
+
+* { margin:0; padding:0; box-sizing:border-box; }
+#root { position:relative; width:1920px; height:1080px; overflow:hidden; background:#0A0A08; color:#ECE4CC; font-family:"Barlow", sans-serif; }
+.full { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+.bebas { font-family:"Bebas Neue", sans-serif; font-weight:400; line-height:.9; letter-spacing:.01em; }
+.lab { font-family:"Barlow Condensed", sans-serif; font-weight:600; text-transform:uppercase; letter-spacing:.26em; }
+.quote { font-family:"EB Garamond", serif; font-style:italic; font-weight:400; }
+.gold { color:#FCCE20; } .teal { color:#00A19B; } .dim { color:rgba(236,228,204,.6); }
+.ov { position:absolute; inset:0; pointer-events:none; }
+.strap { position:absolute; left:96px; bottom:178px; display:flex; align-items:stretch; opacity:0; }
+.strap .bar { width:6px; background:#FCCE20; margin-right:20px; }
+.strap .t1 { font-family:"Bebas Neue"; font-size:64px; line-height:.95; color:#ECE4CC; }
+.strap .t2 { font-family:"Barlow Condensed"; font-weight:600; font-size:28px; letter-spacing:.24em; color:#FCCE20; text-transform:uppercase; margin-top:6px; }
+.scrim { position:absolute; left:0; right:0; bottom:0; height:520px; background:linear-gradient(to top, rgba(10,10,8,.85), rgba(10,10,8,0)); }
+.scrim-l { position:absolute; left:0; top:0; bottom:0; width:1000px; background:linear-gradient(to right, rgba(10,10,8,.88), rgba(10,10,8,0)); }
+.scrim-r { position:absolute; right:0; top:0; bottom:0; width:980px; background:linear-gradient(to left, rgba(10,10,8,.9), rgba(10,10,8,0)); }
+.box { position:absolute; background:rgba(10,10,8,.86); border-left:6px solid #FCCE20; padding:22px 30px 24px; opacity:0; }
+.pill { display:inline-block; font-family:"Barlow Condensed"; font-weight:600; letter-spacing:.2em; text-transform:uppercase; padding:8px 14px; }
+
+.big { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:150px; line-height:.9; color:#ECE4CC; opacity:0; }
+.mid { position:absolute; left:96px; bottom:200px; font-family:"Bebas Neue"; font-size:110px; line-height:.92; color:#ECE4CC; opacity:0; }
+.box .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.26em; color:#FCCE20; text-transform:uppercase; }
+.box .v { font-family:"Bebas Neue"; font-size:84px; line-height:.95; color:#ECE4CC; margin-top:6px; }
+.box .s { font-family:"Barlow"; font-weight:500; font-size:28px; color:rgba(236,228,204,.85); margin-top:8px; max-width:720px; }
+.qwrap { position:absolute; inset:0; background:#0A0A08; }
+.qph { position:absolute; left:120px; top:170px; width:620px; height:740px; overflow:hidden; border:1px solid rgba(236,228,204,.3); }
+.qph img { position:absolute; left:0; top:0; width:100%; height:100%; object-fit:cover; }
+.qtx { position:absolute; left:830px; top:300px; width:900px; }
+.qtx .who { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#00A19B; text-transform:uppercase; margin-bottom:26px; }
+.qtx .q { font-family:"EB Garamond", serif; font-style:italic; font-size:66px; line-height:1.18; color:#ECE4CC; }
+.qtx .q .w { opacity:0; }
+.gridbg { position:absolute; inset:0; background:#0A0A08; background-image:linear-gradient(rgba(252,206,32,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(252,206,32,.05) 1px, transparent 1px); background-size:60px 60px; }
+.htitle { position:absolute; left:120px; top:150px; }
+.htitle .k { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.3em; color:#FCCE20; }
+.htitle .t { font-family:"Bebas Neue"; font-size:100px; color:#ECE4CC; line-height:.95; margin-top:6px; }
+
+.row { position:absolute; left:640px; display:flex; align-items:center; gap:26px; opacity:0; }
+.row .tag { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.22em; padding:8px 16px; color:#0A0A08; }
+.row .tx { font-family:"Bebas Neue"; font-size:64px; color:#ECE4CC; line-height:1; }
+.sq { width:150px; height:150px; display:flex; align-items:center; justify-content:center; font-family:"Bebas Neue"; font-size:84px; }
+.cap { font-family:"Barlow Condensed"; font-weight:600; font-size:30px; letter-spacing:.24em; text-transform:uppercase; }
+.chk { display:flex; align-items:center; gap:22px; font-family:"Bebas Neue"; font-size:74px; color:#ECE4CC; opacity:0; line-height:1.05; }
+.chk i { font-style:normal; width:54px; height:54px; border:3px solid #FCCE20; display:flex; align-items:center; justify-content:center; font-size:48px; color:#0A0A08; background:#FCCE20; }
+</style>
+<div id="root" data-composition-id="a3-monza" data-width="1920" data-height="1080" data-duration="104.0">
+<video id="c55_frecce" class="clip full" src="assets/clips/c55_frecce.mp4" data-start="0.0" data-duration="1.7" muted playsinline preload="auto" style="z-index:1;"></video><video id="c56_banking" class="clip full" src="assets/clips/c56_banking.mp4" data-start="1.7" data-duration="2.6" muted playsinline preload="auto" style="z-index:1;"></video><video id="c57_crash24" class="clip full" src="assets/clips/c57_crash24.mp4" data-start="4.3" data-duration="3.6" muted playsinline preload="auto" style="z-index:1;"></video><video id="c58_lights" class="clip full" src="assets/clips/c58_lights.mp4" data-start="7.9" data-duration="3.1" muted playsinline preload="auto" style="z-index:1;"></video><video id="c59_start_onb" class="clip full" src="assets/clips/c59_start_onb.mp4" data-start="11.0" data-duration="2.9" muted playsinline preload="auto" style="z-index:1;"></video><video id="c60_lec_crash" class="clip full" src="assets/clips/c60_lec_crash.mp4" data-start="13.9" data-duration="3.6" muted playsinline preload="auto" style="z-index:1;"></video><video id="c61_restart" class="clip full" src="assets/clips/c61_restart.mp4" data-start="17.5" data-duration="4.6" muted playsinline preload="auto" style="z-index:1;"></video><video id="c62_climb" class="clip full" src="assets/clips/c62_climb.mp4" data-start="22.1" data-duration="4.6" muted playsinline preload="auto" style="z-index:1;"></video><video id="c63_climb2" class="clip full" src="assets/clips/c63_climb2.mp4" data-start="26.7" data-duration="2.0" muted playsinline preload="auto" style="z-index:1;"></video><video id="c64_twomercs" class="clip full" src="assets/clips/c64_twomercs.mp4" data-start="28.7" data-duration="3.9" muted playsinline preload="auto" style="z-index:1;"></video><video id="c65_twomercs2" class="clip full" src="assets/clips/c65_twomercs2.mp4" data-start="32.6" data-duration="2.3" muted playsinline preload="auto" style="z-index:1;"></video><video id="c66_vsc" class="clip full" src="assets/clips/c66_vsc.mp4" data-start="46.0" data-duration="3.1" muted playsinline preload="auto" style="z-index:1;"></video><video id="c67_pit" class="clip full" src="assets/clips/c67_pit.mp4" data-start="49.1" data-duration="2.3" muted playsinline preload="auto" style="z-index:1;"></video><video id="c68_twomercs3" class="clip full" src="assets/clips/c68_twomercs3.mp4" data-start="51.4" data-duration="1.6" muted playsinline preload="auto" style="z-index:1;"></video><video id="c69_lap49" class="clip full" src="assets/clips/c69_lap49.mp4" data-start="58.7" data-duration="2.5" muted playsinline preload="auto" style="z-index:1;"></video><video id="c70_dive" class="clip full" src="assets/clips/c70_dive.mp4" data-start="61.2" data-duration="2.4" muted playsinline preload="auto" style="z-index:1;"></video><video id="c71_gravel" class="clip full" src="assets/clips/c71_gravel.mp4" data-start="63.6" data-duration="1.9" muted playsinline preload="auto" style="z-index:1;"></video><video id="c72_rejoin" class="clip full" src="assets/clips/c72_rejoin.mp4" data-start="65.5" data-duration="1.2" muted playsinline preload="auto" style="z-index:1;"></video><video id="c73_pass" class="clip full" src="assets/clips/c73_pass.mp4" data-start="66.7" data-duration="3.8" muted playsinline preload="auto" style="z-index:1;"></video><video id="c74_lead" class="clip full" src="assets/clips/c74_lead.mp4" data-start="70.5" data-duration="1.6" muted playsinline preload="auto" style="z-index:1;"></video><video id="c75_flag" class="clip full" src="assets/clips/c75_flag.mp4" data-start="72.1" data-duration="2.8" muted playsinline preload="auto" style="z-index:1;"></video><video id="c76_armsup" class="clip full" src="assets/clips/c76_armsup.mp4" data-start="74.9" data-duration="4.9" muted playsinline preload="auto" style="z-index:1;"></video><video id="c77_podium" class="clip full" src="assets/clips/c77_podium.mp4" data-start="79.8" data-duration="3.6" muted playsinline preload="auto" style="z-index:1;"></video><video id="c78_hug" class="clip full" src="assets/clips/c78_hug.mp4" data-start="83.4" data-duration="3.4" muted playsinline preload="auto" style="z-index:1;"></video><video id="c79_flares" class="clip full" src="assets/clips/c79_flares.mp4" data-start="86.8" data-duration="3.9" muted playsinline preload="auto" style="z-index:1;"></video><video id="c80_champagne" class="clip full" src="assets/clips/c80_champagne.mp4" data-start="90.7" data-duration="4.9" muted playsinline preload="auto" style="z-index:1;"></video><div class="gridbg" id="radio" style="opacity:0; z-index:8;"><div id="radio_i" style="position:absolute; inset:0; transform-origin:30% 50%;">
+  <div class="htitle"><div class="k">TEAM RADIO · LAP 16 ONWARDS</div><div class="t">MERCEDES DON'T WANT <span class="gold">A FIGHT</span></div></div>
+  <div style="position:absolute; left:160px; top:380px; display:flex; gap:8px; align-items:center; height:130px;"><div class="wv" style="width:10px; height:30px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:67px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:104px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:51px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:88px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:35px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:72px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:109px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:56px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:93px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:40px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:77px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:114px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:61px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:98px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:45px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:82px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:119px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:66px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:103px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:50px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:87px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:34px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:71px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:108px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:55px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:92px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:39px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:76px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:113px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:60px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:97px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:44px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:81px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:118px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:65px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:102px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:49px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:86px; background:#00A19B; opacity:.7;"></div><div class="wv" style="width:10px; height:33px; background:#00A19B; opacity:.7;"></div></div>
+  <div style="position:absolute; left:160px; top:560px;">
+    <div id="ra1" class="bebas" style="font-size:78px; line-height:1.15; opacity:0;"><span class="gold">›</span> STOP YO-YOING</div><div id="ra2" class="bebas" style="font-size:78px; line-height:1.15; opacity:0;"><span class="gold">›</span> HOLD POSITION</div><div id="ra3" class="bebas" style="font-size:78px; line-height:1.15; opacity:0;"><span class="gold">›</span> LET RUSSELL BUILD A GAP</div><div id="ra4" class="bebas" style="font-size:78px; line-height:1.15; opacity:0;"><span class="gold">›</span> IF HE CAN'T → <span style="color:#00A19B;">WE SWAP YOU</span></div>
+  </div>
+  <div class="cap" style="position:absolute; left:1100px; top:400px; color:rgba(236,228,204,.6);">The instructions, in short</div></div></div><div class="gridbg" id="chase" style="opacity:0; z-index:8;"><div id="chase_i" style="position:absolute; inset:0; transform-origin:30% 50%;">
+  <div class="htitle"><div class="k">GAP TO RUSSELL · FRESH TYRES VS OLD</div><div class="t">THE <span class="gold">CHASE</span></div></div>
+  <svg style="position:absolute; left:0; top:0;" width="1920" height="1080">
+    <line x1="200" y1="900" x2="1700" y2="900" stroke="rgba(236,228,204,.3)" stroke-width="2"/>
+    <polyline id="gline" points="300,490 1500,850" pathLength="1" fill="none" stroke="#FCCE20" stroke-width="7" stroke-dasharray="1" stroke-dashoffset="1"/>
+    <circle id="gd1" cx="300" cy="490" r="16" fill="#FCCE20" opacity="0"/><circle id="gd2" cx="1500" cy="850" r="16" fill="#FCCE20" opacity="0"/>
+  </svg>
+  <div id="gt1" style="position:absolute; left:340px; top:310px; opacity:0;"><div class="bebas" style="font-size:110px;">10.0 S</div><div class="cap gold">Lap 37</div></div>
+  <div id="gt2" style="position:absolute; left:1240px; top:640px; opacity:0;"><div class="bebas" style="font-size:110px;">&lt;1.0 S</div><div class="cap gold">Lap 47</div></div></div></div><div class="gridbg" id="asc" style="opacity:0; z-index:8;"><div id="asc_i" style="position:absolute; inset:0; transform-origin:30% 50%;">
+  <div class="htitle"><div class="k">MOST WINS IN ONE SEASON · ITALIAN DRIVER</div><div class="t">A RECORD FROM <span class="gold">1952</span></div></div>
+  <div style="position:absolute; left:160px; top:420px;">
+    <div class="cap" style="color:#ECE4CC;">Alberto Ascari · 1952</div>
+    <div style="display:flex; gap:16px; margin:16px 0 60px;"><div class="sq" style="width:110px; height:110px; font-size:60px; background:rgba(236,228,204,.16); color:#ECE4CC;">1</div><div class="sq" style="width:110px; height:110px; font-size:60px; background:rgba(236,228,204,.16); color:#ECE4CC;">2</div><div class="sq" style="width:110px; height:110px; font-size:60px; background:rgba(236,228,204,.16); color:#ECE4CC;">3</div><div class="sq" style="width:110px; height:110px; font-size:60px; background:rgba(236,228,204,.16); color:#ECE4CC;">4</div><div class="sq" style="width:110px; height:110px; font-size:60px; background:rgba(236,228,204,.16); color:#ECE4CC;">5</div><div class="sq" style="width:110px; height:110px; font-size:60px; background:rgba(236,228,204,.16); color:#ECE4CC;">6</div></div>
+    <div class="cap gold">Kimi Antonelli · 2026 · after Monza</div>
+    <div style="display:flex; gap:16px; margin-top:16px;"><div id="aw0" class="sq" style="width:110px; height:110px; font-size:60px; background:#FCCE20; color:#0A0A08; opacity:0;">1</div><div id="aw1" class="sq" style="width:110px; height:110px; font-size:60px; background:#FCCE20; color:#0A0A08; opacity:0;">2</div><div id="aw2" class="sq" style="width:110px; height:110px; font-size:60px; background:#FCCE20; color:#0A0A08; opacity:0;">3</div><div id="aw3" class="sq" style="width:110px; height:110px; font-size:60px; background:#FCCE20; color:#0A0A08; opacity:0;">4</div><div id="aw4" class="sq" style="width:110px; height:110px; font-size:60px; background:#FCCE20; color:#0A0A08; opacity:0;">5</div><div id="aw5" class="sq" style="width:110px; height:110px; font-size:60px; background:#FCCE20; color:#0A0A08; opacity:0;">6</div><div id="aw6" class="sq" style="width:110px; height:110px; font-size:60px; background:#FCCE20; color:#0A0A08; opacity:0;">7</div></div>
+  </div></div></div>
+<div class="ov" style="z-index:6;"><div class="scrim"></div>
+  <div id="trk" style="position:absolute; left:96px; top:150px; opacity:0; text-shadow:0 4px 24px rgba(0,0,0,.85);"><div class="cap gold">Antonelli · position</div><div style="position:relative; height:150px; width:300px;"><div id="pp19" class="bebas" style="position:absolute; left:0; top:0; font-size:150px; line-height:1; opacity:0; color:#ECE4CC;">P19</div><div id="pp12" class="bebas" style="position:absolute; left:0; top:0; font-size:150px; line-height:1; opacity:0; color:#ECE4CC;">P12</div><div id="pp6" class="bebas" style="position:absolute; left:0; top:0; font-size:150px; line-height:1; opacity:0; color:#ECE4CC;">P6</div><div id="pp2" class="bebas" style="position:absolute; left:0; top:0; font-size:150px; line-height:1; opacity:0; color:#ECE4CC;">P2</div><div id="pp1" class="bebas" style="position:absolute; left:0; top:0; font-size:150px; line-height:1; opacity:0; color:#FCCE20;">P1</div></div></div>
+  <div id="z1" class="mid">AND THEN…</div>
+  <div id="z2" class="big">MONZA.</div>
+  <div id="z3" class="big gold">HOME.</div>
+  <div id="z4" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Monza · where his F1 story began</div><div class="v">WITH A CRASH</div></div>
+  <div id="z5" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Engine penalty</div><div class="v">STARTS 19TH</div></div>
+  <div id="z6" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Lap 2</div><div class="v">RED FLAG</div><div class="s">Charles Leclerc crashes his Ferrari</div></div>
+  <div id="z7" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">In just two laps</div><div class="v">+7 PLACES</div></div>
+  <div id="z8" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Restart</div><div class="v">MEDIUM TYRES · STILL CLIMBING</div></div>
+  <div id="z9" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Lap 16</div><div class="v">RIGHT BEHIND HIS TEAMMATE</div></div>
+  <div id="y1" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Lap 28</div><div class="v">VIRTUAL SAFETY CAR</div></div>
+  <div id="y2" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Antonelli</div><div class="v">PITS FOR FRESH TYRES</div></div>
+  <div id="y3" class="box" style="left:96px; bottom:200px; border-left-color:#00A19B;"><div class="k" style="color:#00A19B;">Russell</div><div class="v">STAYS OUT ON OLD ONES</div></div>
+  <div id="y4" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Lap 49</div><div class="v">FOUR LAPS TO GO</div></div>
+  <div id="y5" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">First chicane</div><div class="v">HE DIVES FOR THE LEAD</div></div>
+  <div id="y6" class="big">INTO THE <span class="gold">GRAVEL.</span></div>
+  <div id="y7" class="mid">HE REJOINS.</div>
+  <div id="y8" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">One lap later · the run to Ascari</div><div class="v">HE TAKES THE LEAD</div></div>
+  <div id="y9" class="big">THIS TIME, <span class="gold">FOR GOOD.</span></div>
+  <div id="x1" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Italian Grand Prix · 2026</div><div class="v">WINS BY 3.8 SECONDS</div></div>
+  <div id="x2" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">From 19th on the grid</div><div class="v">2ND-LOWEST START EVER TO WIN</div></div>
+  <div id="x3" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Mercedes 1-2</div><div class="v">ANTONELLI · RUSSELL · VERSTAPPEN</div></div>
+  <div id="x4" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Championship lead</div><div class="v">+66 POINTS</div></div>
+  <div id="x5" class="box" style="left:96px; bottom:200px; border-left-color:#00A19B;"><div class="k" style="color:#00A19B;">The first since 1966</div><div class="v">AN ITALIAN WINS AT MONZA</div></div>
+  <div id="x6" class="box" style="left:96px; bottom:200px; border-left-color:#FCCE20;"><div class="k">Italian drivers in Formula 1</div><div class="v">THE 50TH GRAND PRIX WIN</div></div>
+</div>
+</div>
+<script>
+  (function () {
+  const tl = gsap.timeline({ paused: true });
+  const rise = (sel, at, y = 44, d = 0.42) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, at);
+  const out = (sel, at, d = 0.3) => tl.to(sel, { opacity: 0, y: -12, duration: d, ease: "power2.inOut" }, at);
+  const wipe = (sel, at, d = 0.5) => tl.fromTo(sel, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power3.inOut", transformOrigin: "left center" }, at);
+  tl.to("#trk", { opacity: 1, duration: 0.3 }, 8.0); tl.to("#trk", { opacity: 0, duration: 0.2 }, 74.7); tl.to("#trk", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 34.9); tl.to("#trk", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 46.0); tl.to("#trk", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 53.0); tl.to("#trk", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 58.7);
+  tl.to("#pp19", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 7.9); tl.to("#pp19", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 18.8);
+  tl.to("#pp12", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 18.8); tl.to("#pp12", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 26.7);
+  tl.to("#pp6", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 26.7); tl.to("#pp6", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 28.7);
+  tl.to("#pp2", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 28.7); tl.to("#pp2", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 66.7);
+  tl.to("#pp1", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 66.7);
+  tl.fromTo("#pp1", { scale: 1.3 }, { scale: 1, duration: 0.4, ease: "power3.out" }, 66.7);
+  rise("#z1", 0.1, 30);
+  out("#z1", 1.46, 0.12);
+  rise("#z2", 1.7, 30);
+  out("#z2", 2.56, 0.12);
+  rise("#z3", 2.8, 30);
+  out("#z3", 4.06, 0.12);
+  rise("#z4", 4.3, 30);
+  out("#z4", 7.66, 0.12);
+  rise("#z5", 8.0, 30);
+  out("#z5", 10.76, 0.12);
+  rise("#z6", 11.0, 30);
+  out("#z6", 18.56, 0.12);
+  rise("#z7", 18.8, 30);
+  out("#z7", 22.76, 0.12);
+  rise("#z8", 23.0, 30);
+  out("#z8", 28.46, 0.12);
+  rise("#z9", 28.7, 30);
+  out("#z9", 34.76, 0.12);
+  rise("#y1", 46.0, 30);
+  out("#y1", 48.86, 0.12);
+  rise("#y2", 49.1, 30);
+  out("#y2", 51.16, 0.12);
+  rise("#y3", 51.4, 30);
+  out("#y3", 52.86, 0.12);
+  rise("#y4", 58.7, 30);
+  out("#y4", 60.96, 0.12);
+  rise("#y5", 61.2, 30);
+  out("#y5", 63.36, 0.12);
+  rise("#y6", 63.6, 30);
+  out("#y6", 65.26, 0.12);
+  rise("#y7", 65.5, 30);
+  out("#y7", 66.46, 0.12);
+  rise("#y8", 66.7, 30);
+  out("#y8", 70.26, 0.12);
+  rise("#y9", 70.5, 30);
+  out("#y9", 71.86, 0.12);
+  rise("#x1", 72.1, 30);
+  out("#x1", 74.66, 0.12);
+  rise("#x2", 74.9, 30);
+  out("#x2", 79.56, 0.12);
+  rise("#x3", 79.8, 30);
+  out("#x3", 83.16, 0.12);
+  rise("#x4", 83.4, 30);
+  out("#x4", 86.56, 0.12);
+  rise("#x5", 86.8, 30);
+  out("#x5", 90.46, 0.12);
+  rise("#x6", 90.7, 30);
+  out("#x6", 95.46, 0.12);
+  tl.to("#radio", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 34.9); tl.to("#radio", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 46.0); tl.fromTo("#radio_i", { scale: 1 }, { scale: 1.035, duration: 11.1, ease: "none" }, 34.9);
+  rise("#ra1", 37.4, 20);
+  rise("#ra2", 39.0, 20);
+  rise("#ra3", 40.3, 20);
+  rise("#ra4", 42.5, 20);
+  tl.fromTo(".wv", { scaleY: 0.3 }, { scaleY: 1, duration: 0.35, stagger: { each: 0.03, repeat: 15, yoyo: true } }, 35.1);
+  tl.to("#chase", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 53.0); tl.to("#chase", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 58.7); tl.fromTo("#chase_i", { scale: 1 }, { scale: 1.035, duration: 5.7, ease: "none" }, 53.0);
+  tl.to("#gd1", { opacity: 1, duration: 0.2 }, 54.1); tl.to("#gt1", { opacity: 1, duration: 0.3 }, 54.2);
+  tl.to("#gline", { strokeDashoffset: 0, duration: 2.0, ease: "power1.inOut" }, 54.5);
+  tl.to("#gd2", { opacity: 1, duration: 0.2 }, 56.5); tl.to("#gt2", { opacity: 1, duration: 0.3 }, 56.6);
+  tl.to("#asc", { opacity: 1, duration: 0.3, ease: "power1.inOut" }, 95.6); tl.to("#asc", { opacity: 0, duration: 0.3, ease: "power1.inOut" }, 104.0); tl.fromTo("#asc_i", { scale: 1 }, { scale: 1.035, duration: 8.4, ease: "none" }, 95.6);
+  tl.to(["#aw0","#aw1","#aw2","#aw3","#aw4","#aw5"], { opacity: 1, duration: 0.2, stagger: 0.12 }, 96.7);
+  tl.fromTo("#aw6", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power3.out" }, 98.3);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["a3-monza"] = tl;
+  })();
+</script>
+</template>

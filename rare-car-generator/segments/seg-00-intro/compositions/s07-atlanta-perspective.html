@@ -1,0 +1,123 @@
+<template data-composition-id="s07-atlanta-perspective" data-width="1920" data-height="1080">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    #root {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #0a0a0c;
+    }
+    .full-media {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .polaroid {
+      position: absolute;
+      left: 50%;
+      top: 120px;
+      width: 820px;
+      margin-left: -410px;
+      background: #f6f1e4;
+      padding: 18px 18px 26px 18px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+      z-index: 20;
+    }
+    .polaroid img {
+      width: 100%;
+      height: 510px;
+      object-fit: cover;
+      display: block;
+    }
+    .scrim-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 240px;
+      background: linear-gradient(to top, rgba(6, 6, 8, 0.82) 0%, rgba(6, 6, 8, 0.25) 58%, transparent 100%);
+      z-index: 18;
+      pointer-events: none;
+    }
+    .rise-caption {
+      position: absolute;
+      left: 192px;
+      right: 192px;
+      bottom: 84px;
+      text-align: center;
+      opacity: 0;
+      z-index: 24;
+      font-family: "Archivo Black", "Montserrat", sans-serif;
+      font-size: 56px;
+      letter-spacing: 0.04em;
+      color: #ffd400;
+      text-shadow: 0 4px 0 rgba(0, 0, 0, 0.96), 0 8px 24px rgba(0, 0, 0, 0.96);
+    }
+    .hero-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(8, 8, 10, 0.45);
+      opacity: 0;
+      z-index: 26;
+    }
+    .hero-big {
+      font-family: "Archivo Black", "Montserrat", sans-serif;
+      font-size: 112px;
+      color: #ffd400;
+      letter-spacing: 0.04em;
+      text-shadow: 0 8px 34px rgba(0, 0, 0, 0.96);
+    }
+  </style>
+
+  <div id="root" data-composition-id="s07-atlanta-perspective" data-width="1920" data-height="1080">
+    <!-- 0.00-4.80s: Engine Crew (clip=5.50s) -->
+    <video id="vid-gator-crew" class="clip full-media" src="assets/clips/clip_gator_crew.mp4" data-start="0" data-duration="4.80" muted playsinline preload="auto" style="z-index:2;"></video>
+    <!-- 4.80-9.00s: Pro Stock Run & Celebration (clip=12.00s) -->
+    <video id="vid-long-finish" class="clip full-media" src="assets/clips/clip_prostock_long_finish.mp4" data-start="4.80" data-duration="4.20" muted playsinline preload="auto" style="z-index:3;"></video>
+
+    <!-- Spoken triggers: "Atlanta(1.74)" -> Polaroid rises; "11(6.96) months later(7.78)" -> caption rises -->
+    <div id="ovr-atl" class="clip" data-start="1.60" data-duration="7.30" style="position:absolute; inset:0; z-index:13;">
+      <div id="atl-pol" class="polaroid">
+        <img id="atl-img" src="assets/images/pdf-glidden-engine-crew.png" alt="Bob Glidden and crew" />
+      </div>
+      <div class="scrim-bottom" data-layout-ignore></div>
+      <div id="lbl-11m" class="rise-caption">11 Months Later</div>
+    </div>
+
+    <!-- 9.00-13.20s: Pro Stock Side Pan (clip=7.47s) -->
+    <video id="vid-side-short" class="clip full-media" src="assets/clips/clip_prostock_side_pan.mp4" data-start="9.00" data-duration="4.20" muted playsinline preload="auto" style="z-index:4;"></video>
+    <!-- 13.20-16.60s: Glidden Talking (clip=8.00s) -->
+    <video id="vid-glidden-end" class="clip full-media" src="assets/clips/clip_glidden_talk.mp4" data-start="13.20" data-duration="3.40" muted playsinline preload="auto" style="z-index:5;"></video>
+
+    <!-- Spoken trigger: "one(14.56) mile an hour short(15.52)" -> rises right at 14.50s! -->
+    <div id="short-hero" class="clip hero-wrap" data-start="14.40" data-duration="2.20">
+      <div id="short-big" class="hero-big">1 MPH SHORT</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // "Atlanta(1.74)" -> Polaroid glides in right at 1.70s; "11(6.96) months later" -> rises right at 6.92s!
+    tl.fromTo("#atl-pol", { opacity: 0, y: 56, scale: 0.96, rotation: -3 }, { opacity: 1, y: 0, scale: 1, rotation: -1.4, duration: 0.45, ease: "power3.out" }, 1.70);
+    tl.fromTo("#atl-img", { scale: 1 }, { scale: 1.07, duration: 6.8, ease: "sine.inOut" }, 1.70);
+    tl.fromTo("#lbl-11m", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 6.92);
+    tl.to("#atl-pol", { opacity: 0, y: -20, duration: 0.35, ease: "power2.inOut" }, 8.50);
+    tl.to("#lbl-11m", { opacity: 0, y: -10, duration: 0.32, ease: "power2.inOut" }, 8.50);
+
+    // "one(14.56) mile an hour short(15.52)" -> rises right at 14.50s (holds 2.10s cleanly!)
+    tl.fromTo("#short-hero", { opacity: 0 }, { opacity: 1, duration: 0.30, ease: "power2.out" }, 14.45);
+    tl.fromTo("#short-big", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 14.50);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s07-atlanta-perspective"] = tl;
+  </script>
+</template>

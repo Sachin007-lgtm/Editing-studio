@@ -1,0 +1,122 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; font-family:'Inter',sans-serif; }
+    .light { position:absolute; inset:0; background:#f6f2f7; overflow:hidden; }
+    .light .o1 { position:absolute; left:-380px; top:-420px; width:1100px; height:1100px; border-radius:50%;
+                 background:radial-gradient(circle, rgba(138,95,120,0.42) 0%, rgba(138,95,120,0) 62%); }
+    .light .o2 { position:absolute; right:-420px; bottom:-520px; width:1200px; height:1200px; border-radius:50%;
+                 background:radial-gradient(circle, rgba(245,166,35,0.40) 0%, rgba(245,166,35,0) 60%); }
+    .light .o3 { position:absolute; right:180px; top:-260px; width:600px; height:600px; border-radius:50%;
+                 background:radial-gradient(circle, rgba(196,140,255,0.22) 0%, rgba(196,140,255,0) 62%); }
+    .light .grid { position:absolute; inset:0; background-image:radial-gradient(rgba(67,43,56,0.10) 1.3px, transparent 1.5px); background-size:30px 30px; }
+    .dark { position:absolute; inset:0; background:#1a1016; overflow:hidden; }
+    .dark .a1 { position:absolute; left:-10%; right:-10%; bottom:-560px; height:1100px; border-radius:50%;
+                background:radial-gradient(ellipse at 50% 50%, rgba(245,166,35,0.55) 0%, rgba(224,138,30,0.18) 35%, rgba(26,16,22,0) 62%); }
+    .dark .a2 { position:absolute; left:-300px; bottom:-500px; width:1300px; height:1000px; border-radius:50%;
+                background:radial-gradient(ellipse, rgba(138,95,120,0.65) 0%, rgba(138,95,120,0) 60%); }
+    .dark .grid { position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px); background-size:80px 80px; }
+    .stage { position:absolute; inset:0; perspective:2400px; }
+    .win { position:absolute; left:160px; top:110px; width:1600px; height:900px; border-radius:20px; overflow:hidden; background:#fff;
+           box-shadow:0 0 0 1.5px rgba(67,43,56,0.10), 0 50px 120px rgba(67,43,56,0.26); }
+    .cam { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; }
+    .rec { position:absolute; left:0; top:0; width:1920px; height:1080px; object-fit:cover; }
+    .poster { position:absolute; left:0; top:0; width:1920px; height:1080px; }
+    .dim { position:absolute; inset:0; background:#f6f2f7; opacity:0; }
+    .lift { position:absolute; overflow:hidden; border-radius:12px; background:#fff; opacity:0; }
+    .lift img { position:absolute; }
+    .ol { position:absolute; overflow:visible; }
+    .ol rect { fill:none; stroke-width:4; }
+    .oltag { position:absolute; font-weight:700; font-size:28px; color:#fff; padding:8px 16px; border-radius:12px; white-space:nowrap; opacity:0; }
+    .kin { position:absolute; left:0; right:0; text-align:center; font-weight:800; letter-spacing:-0.035em; color:#2b1b24; white-space:nowrap; }
+    .kin .w { display:inline-block; margin:0 0.13em; }
+    .acc { background:linear-gradient(100deg, #f5a623 0%, #e08a1e 35%, #8a5f78 70%, #f5a623 100%); background-size:220% 100%;
+           -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .label { position:absolute; left:160px; top:30px; height:58px; display:flex; align-items:center; gap:14px; padding:0 24px 0 12px;
+             background:#fff; border-radius:16px; box-shadow:0 10px 30px rgba(67,43,56,0.12), 0 0 0 1px rgba(67,43,56,0.06);
+             font-weight:800; font-size:30px; color:#2b1b24; white-space:nowrap; opacity:0; }
+    .label .n { font-family:'JetBrains Mono',monospace; font-size:28px; color:#fff; background:#432b38; border-radius:10px; padding:3px 10px; }
+    .cursor { position:absolute; left:0; top:0; width:76px; height:76px; opacity:0; z-index:50; filter:drop-shadow(0 8px 14px rgba(0,0,0,0.35)); }
+    .cursor .hand { transform-origin:30% 10%; }
+    .tag { position:absolute; display:flex; flex-direction:column; gap:4px; padding:16px 22px; background:#fff; border-radius:18px;
+           box-shadow:0 20px 50px rgba(67,43,56,0.20), 0 0 0 1px rgba(67,43,56,0.06); opacity:0; white-space:nowrap; }
+    .tag .k { font-size:28px; font-weight:600; color:#6b5a66; }
+    .tag .v { font-size:40px; font-weight:800; color:#2b1b24; letter-spacing:-0.02em; }
+    .tag .v.mono { font-family:'JetBrains Mono',monospace; font-size:36px; }
+    .chip { position:absolute; display:flex; align-items:center; gap:12px; padding:14px 22px; border-radius:999px; font-weight:800; font-size:30px;
+            white-space:nowrap; opacity:0; box-shadow:0 16px 40px rgba(67,43,56,0.20); }
+    .dot { width:16px; height:16px; border-radius:50%; display:inline-block; }
+    .star { position:absolute; left:860px; top:440px; width:200px; height:200px; opacity:0; }
+    .check { position:absolute; width:180px; height:180px; border-radius:50%; opacity:0;
+             background:radial-gradient(circle at 35% 30%, rgba(255,255,255,0.95), rgba(222,247,234,0.85) 60%, rgba(34,160,107,0.35));
+             box-shadow:0 20px 60px rgba(34,160,107,0.45), inset 0 0 0 3px rgba(255,255,255,0.9); }
+    .check svg { position:absolute; inset:0; }
+    .conf { position:absolute; width:16px; height:26px; border-radius:4px; opacity:0; }
+
+    #bil-card { position:absolute; left:540px; top:250px; width:840px; padding:44px 52px; background:#fff; border-radius:28px; z-index:30; opacity:0;
+                box-shadow:0 40px 120px rgba(67,43,56,0.30), 0 0 0 1px rgba(67,43,56,0.06); }
+    #bil-card .h { font-size:34px; font-weight:700; color:#2b1b24; }
+    #bil-n { font-size:110px; font-weight:800; letter-spacing:-0.04em; color:#2b1b24; margin:6px 0 22px; }
+    .bar { height:22px; border-radius:11px; background:#eee7ee; position:relative; overflow:hidden; }
+    .seg { position:absolute; top:0; bottom:0; }
+    .row { display:flex; justify-content:space-between; font-size:32px; font-weight:600; color:#6b5a66; margin-top:18px; opacity:0; }
+    .row b { color:#2b1b24; font-family:'JetBrains Mono',monospace; }
+    .sq { display:inline-block; width:20px; height:20px; border-radius:5px; margin-right:14px; vertical-align:-2px; }
+    
+  </style>
+  <div id="root" data-composition-id="billing" data-width="1920" data-height="1080">
+        <div class="light"><div class="o1" id="billing-o1"></div><div class="o2" id="billing-o2"></div><div class="o3"></div><div class="grid"></div></div>
+    <div class="stage" id="bil-win-stage"><div class="win" id="bil-win" style="left:160px;">
+      <div class="cam" id="bil-win-cam"><video id="bil-v" class="clip rec" src="assets/recordings/demo.mp4" muted playsinline data-start="0.0" data-duration="8.3" data-media-start="88.0" data-playback-rate="0.9" data-track-index="1"></video></div><div class="dim" id="bil-win-dim"></div></div></div>
+    <div class="label" id="billing-lab1"><span class="n">08</span>Billing</div>
+    <svg class="ol" id="billing-ol2" style="left:590.665px; top:337.332px; width:1148.662px; height:251.999px; z-index:15; filter:drop-shadow(0 0 10px #f5a623);" viewBox="0 0 1148.662 251.999"><rect x="2" y="2" width="1144.662" height="247.999" rx="12" stroke="#f5a623" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg>
+    <div class="oltag" id="billing-ol2t" style="left:590.665px; top:279.332px; background:#f5a623; z-index:16;">Invoices</div>
+    <div class="lift" id="billing-lift3" style="left:596.665px; top:509.998px; width:1136.662px; height:33.333px; z-index:20;"><img src="assets/stills/billing.png" alt="" style="width:1599.994px; height:899.996px; left:-436.665px; top:-399.998px;" /></div>
+    <div class="lift" id="billing-lift4" style="left:596.665px; top:544.998px; width:1136.662px; height:33.333px; z-index:20;"><img src="assets/stills/billing.png" alt="" style="width:1599.994px; height:899.996px; left:-436.665px; top:-434.998px;" /></div>
+    <div class="lift" id="billing-lift5" style="left:596.665px; top:441.665px; width:1136.662px; height:33.333px; z-index:20;"><img src="assets/stills/billing.png" alt="" style="width:1599.994px; height:899.996px; left:-436.665px; top:-331.665px;" /></div>
+    <div id="bil-card"><div class="h">Payments to collect</div><div id="bil-n">₹0</div>
+      <div class="bar"><div class="seg" id="bil-s1" style="left:0; width:0%; background:#f5a623;"></div><div class="seg" id="bil-s2" style="left:80%; width:0%; background:#e0473f;"></div></div>
+      <div class="row" id="bil-r0"><span><span class="sq" style="background:#22a06b"></span>0–30 days</span><b>₹0</b></div>
+      <div class="row" id="bil-r1"><span><span class="sq" style="background:#f5a623"></span>31–60 days</span><b>₹45,13,035</b></div>
+      <div class="row" id="bil-r2"><span><span class="sq" style="background:#e0473f"></span>60+ days</span><b>₹11,27,955</b></div></div>
+    <div class="star" id="bil-star" style="z-index:70;"><svg viewBox="-50 -50 100 100"><path d="M0-50C4-12 12-4 50 0C12 4 4 12 0 50C-4 12-12 4-50 0C-12-4-4-12 0-50Z" fill="url(#sg)"/><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5a623"/><stop offset="1" stop-color="#8a5f78"/></linearGradient></defs></svg></div>
+  </div>
+  <script>
+    function fmtIN(n){ const s=String(n); if(s.length<=3) return s; const last=s.slice(-3); let rest=s.slice(0,-3); const parts=[]; while(rest.length>2){ parts.unshift(rest.slice(-2)); rest=rest.slice(0,-2); } if(rest) parts.unshift(rest); return parts.join(",")+","+last; }
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#billing-o1", {x:0, y:0}, {x:120, y:60, duration:8.3, ease:"none"}, 0);
+    tl.fromTo("#billing-o2", {x:0, y:0}, {x:-140, y:-40, duration:8.3, ease:"none"}, 0);
+    tl.set("#bil-win-cam", {x:0.0, y:0.0, scale:0.83333}, 0);
+    tl.set("#bil-win", {x:0, y:0, scale:1, rotationY:0, rotationX:0, opacity:1}, 0);
+    tl.set("#bil-win", {x:2300, rotationY:-28, opacity:1}, 0.0);
+    tl.to("#bil-win", {x:0, rotationY:0, duration:0.5, ease:"expo.out"}, 0.0);
+    tl.fromTo("#billing-lab1", {opacity:0, clipPath:"inset(0 100% 0 0 round 16px)"}, {opacity:1, clipPath:"inset(0 0% 0 0 round 16px)", duration:0.5, ease:"expo.out"}, 0.2);
+    tl.to("#billing-lab1", {opacity:0, duration:0.18}, 7.9);
+    tl.set("#billing-ol2", {opacity:1}, 0);
+    tl.to("#billing-ol2 rect", {strokeDashoffset:0, duration:0.55, ease:"power2.out"}, 1.1);
+    tl.to("#billing-ol2", {opacity:0, duration:0.25}, 2.2);
+    tl.fromTo("#billing-ol2t", {opacity:0, y:12}, {opacity:1, y:0, duration:0.35, ease:"back.out(1.7)"}, 1.35);
+    tl.to("#billing-ol2t", {opacity:0, duration:0.2}, 2.2);
+    tl.to("#bil-win-dim", {opacity:0.72, duration:0.3, ease:"power2.inOut"}, 2.35);
+    tl.set("#billing-lift3", {opacity:0, x:0, y:0, scale:1, rotationY:0, boxShadow:"0 0px 0px rgba(67,43,56,0), 0 0 0 0px rgba(138,95,120,0)"}, 0);
+    tl.set("#billing-lift3", {opacity:1}, 2.44);
+    tl.to("#billing-lift3", {x:-204.996, y:-196.665, scale:1.12, rotationY:0, boxShadow:"0 30px 90px rgba(34,160,107,0.35), 0 0 0 2px rgba(34,160,107,0.8)", duration:0.7, ease:"expo.out"}, 2.44);
+    tl.to("#billing-lift3", {y:"-=60", scale:0.9520000000000001, opacity:0, duration:0.28, ease:"power3.in"}, 4.95);
+    tl.set("#billing-lift4", {opacity:0, x:0, y:0, scale:1, rotationY:0, boxShadow:"0 0px 0px rgba(67,43,56,0), 0 0 0 0px rgba(138,95,120,0)"}, 0);
+    tl.set("#billing-lift4", {opacity:1}, 3.22);
+    tl.to("#billing-lift4", {x:-204.996, y:-91.665, scale:1.12, rotationY:0, boxShadow:"0 30px 90px rgba(224,138,30,0.40), 0 0 0 2px rgba(245,166,35,0.85)", duration:0.7, ease:"expo.out"}, 3.22);
+    tl.to("#billing-lift4", {y:"-=60", scale:0.9520000000000001, opacity:0, duration:0.28, ease:"power3.in"}, 5.0);
+    tl.set("#billing-lift5", {opacity:0, x:0, y:0, scale:1, rotationY:0, boxShadow:"0 0px 0px rgba(67,43,56,0), 0 0 0 0px rgba(138,95,120,0)"}, 0);
+    tl.set("#billing-lift5", {opacity:1}, 3.92);
+    tl.to("#billing-lift5", {x:-204.996, y:151.668, scale:1.12, rotationY:0, boxShadow:"0 30px 90px rgba(224,71,63,0.38), 0 0 0 2px rgba(224,71,63,0.85)", duration:0.7, ease:"expo.out"}, 3.92);
+    tl.to("#billing-lift5", {y:"-=60", scale:0.9520000000000001, opacity:0, duration:0.28, ease:"power3.in"}, 5.05);
+    tl.fromTo("#bil-card", {opacity:0, y:60, scale:0.92}, {opacity:1, y:0, scale:1, duration:0.6, ease:"expo.out"}, 5.16);
+    (function(){ const o={v:0}; const el=document.getElementById("bil-n"); tl.to(o, {v:5640990, duration:1.3, ease:"power2.out", onUpdate:function(){ el.textContent="₹"+fmtIN(Math.round(o.v)); }}, 5.3); })();
+    tl.to("#bil-s1", {width:"80%", duration:0.7, ease:"power2.out"}, 6.4);
+    tl.to("#bil-s2", {width:"20%", duration:0.4, ease:"power2.out"}, 7.0);
+    tl.fromTo("#bil-r0", {opacity:0, x:-30}, {opacity:1, x:0, duration:0.35, ease:"expo.out"}, 6.9);
+    tl.fromTo("#bil-r1", {opacity:0, x:-30}, {opacity:1, x:0, duration:0.35, ease:"expo.out"}, 7.2);
+    tl.fromTo("#bil-r2", {opacity:0, x:-30}, {opacity:1, x:0, duration:0.35, ease:"expo.out"}, 7.5);
+    tl.fromTo("#bil-star", {opacity:1, scale:0, rotation:-40}, {scale:22, rotation:30, duration:0.42, ease:"power3.in", immediateRender:false}, 7.88);
+    window.__timelines["billing"] = tl;
+  </script>
+</template>
