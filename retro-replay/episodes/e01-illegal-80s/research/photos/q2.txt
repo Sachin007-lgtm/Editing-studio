@@ -1,0 +1,13 @@
+capitol: United States Capitol 1980s
+junkyard: wrecked cars junkyard 1973
+documerica: DOCUMERICA traffic
+gasline: gas station 1974 Documerica
+smogla: smog 1973 Documerica
+highway: Interstate highway 1972 Documerica
+freon: refrigerant R-12 can
+diner: diner neon sign night
+rustic: rusty pickup truck barn
+steer: 1983 dashboard interior car
+court: United States Supreme Court building
+doleeliz: Elizabeth Dole 1983
+babyold: infant car seat 1970s

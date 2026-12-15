@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset="UTF-8"></head><body><template>
+<style>@font-face{font-family:"Besley";src:url("assets/fonts/Besley.ttf");font-weight:400 900}
+@font-face{font-family:"Barlow Condensed";src:url("assets/fonts/BarlowCondensed-SemiBold.ttf");font-weight:400 700}
+@font-face{font-family:"Barlow Condensed";src:url("assets/fonts/BarlowCondensed-ExtraBold.ttf");font-weight:800 900}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;overflow:hidden;width:1920px;height:1080px;font-family:"Besley",serif;color:#1c1512}
+.shot{position:absolute;inset:0;overflow:hidden}
+video.v43{position:absolute;left:240px;top:0;width:1440px;height:1080px;object-fit:cover}
+video.vf{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.edge{z-index:2;position:absolute;left:234px;top:-10px;width:1452px;height:1100px;border:6px solid #f6e9cf}
+.ph{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover}
+.pr{position:absolute;background:#fbf3df;padding:22px;box-shadow:0 18px 50px rgba(28,21,18,.45)}
+.pr img{display:block;width:100%;height:100%;object-fit:cover}
+.cred{z-index:4;position:absolute;right:262px;top:22px;font:600 27px "Barlow Condensed",sans-serif;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9)}
+.cred.f{right:34px}
+.num{position:absolute;left:96px;bottom:84px;display:flex;align-items:stretch;background:#cd3726;box-shadow:0 12px 34px rgba(28,21,18,.4)}
+.num b{display:flex;align-items:center;justify-content:center;min-width:150px;padding:0 26px;background:#f2b73f;color:#1c1512;font-weight:900;font-size:104px;line-height:1}
+.num span{white-space:nowrap;display:flex;align-items:center;padding:24px 44px 28px 36px;color:#f6e9cf;font-weight:800;font-size:66px;line-height:1.05;}
+.lab{position:absolute;left:96px;bottom:84px;background:#cd3726;padding:20px 40px 24px 34px;box-shadow:0 12px 34px rgba(28,21,18,.4);font-weight:800;font-size:68px;line-height:1.05;color:#f2b73f}
+.lab small{display:block;font:600 42px "Barlow Condensed",sans-serif;color:#fff;margin-top:8px}
+.yr{z-index:5;position:absolute;left:0;top:0;width:330px;height:330px}
+.yr svg{position:absolute;inset:0}
+.st{position:absolute;right:120px;bottom:96px;background:#f6e9cf;padding:12px;box-shadow:0 12px 34px rgba(28,21,18,.4)}
+.st div{border:8px solid #cd3726;padding:14px 38px 20px;text-align:center;color:#cd3726;font-weight:900;font-size:92px;line-height:1}
+.st small{display:block;font:700 42px "Barlow Condensed",sans-serif;color:#1c1512;margin-top:10px}
+.bg{position:absolute;inset:0;width:1920px;height:1080px}
+.gs{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible}
+.gh{position:absolute;left:0;width:1920px;text-align:center;font-weight:900;line-height:1.1}
+.gsub{position:absolute;left:0;width:1920px;text-align:center;font:600 46px "Barlow Condensed",sans-serif}
+.gsrc{position:absolute;right:48px;bottom:34px;font:600 32px "Barlow Condensed",sans-serif}
+.fill{position:absolute;inset:0}
+.tiles{position:absolute;left:50px;top:46px;width:1820px;height:988px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);gap:18px}
+.tile{position:relative;overflow:hidden;background:#1c1512;border:5px solid #f6e9cf}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tn{position:absolute;left:0;top:0;min-width:62px;padding:2px 12px 6px;background:#f2b73f;color:#1c1512;font-weight:900;font-size:40px;text-align:center}
+.tt{position:absolute;left:0;right:0;bottom:0;padding:5px 12px 8px;background:#1c1512;color:#f6e9cf;font:700 35px "Barlow Condensed",sans-serif}
+.tx{position:absolute;left:68px;top:54px;width:220px;border:7px solid #cd3726;background:#f6e9cf;color:#cd3726;font-weight:900;font-size:54px;text-align:center;line-height:1.15;rotate:-9deg}
+.nope{position:absolute;left:0;width:1920px;text-align:center;font-weight:900;font-size:150px;line-height:1.2;color:#f6e9cf}
+.strike{position:absolute;left:380px;width:1160px;top:92px;height:20px;background:#cd3726}
+.bt{position:absolute;left:260px;width:1400px;display:flex;align-items:center;gap:50px}
+.bt b{background:#cd3726;color:#f6e9cf;font-weight:900;font-size:130px;line-height:1;padding:24px 40px 34px}
+.bt span{font-weight:700;font-size:70px;line-height:1.15}
+.tick{position:absolute;left:560px;top:90px;width:800px;height:900px;background:#fbf3df;border-top:60px solid #cd3726;padding:40px 60px;box-shadow:0 18px 50px rgba(28,21,18,.5)}
+.tk1{font-weight:900;font-size:110px;line-height:1.1;margin-bottom:26px}.tk2{font:600 40px "Barlow Condensed",sans-serif;color:#5a2f1b;margin-top:22px}.tk3{font-weight:700;font-size:54px;line-height:1.2;border-bottom:4px solid #1c1512;padding-bottom:12px}
+.tkst{position:absolute;left:150px;top:640px;border:9px solid #cd3726;color:#cd3726;background:#fbf3df;font-weight:900;font-size:56px;padding:8px 22px 14px;white-space:nowrap;rotate:-7deg}
+.rb{position:absolute;left:310px;width:1300px;background:#f6e9cf;color:#1c1512;font-weight:900;font-size:80px;line-height:1;padding:40px 40px 54px;text-align:center}
+.stw{position:absolute;top:330px;width:740px;height:560px;background:#cd3726;color:#f6e9cf;text-align:center;padding-top:40px}
+.stw b{display:block;color:#f2b73f;font-weight:900;font-size:290px;line-height:1.1}.stw span{font-weight:700;font-size:68px}
+.lb{position:absolute;left:0;top:300px;width:1920px;text-align:center;font-weight:900;font-size:330px;line-height:1;color:#f2b73f}
+.lbs{position:absolute;left:0;top:800px;width:1920px;text-align:center;font-weight:700;font-size:76px;color:#f6e9cf}
+.cm{position:absolute;left:410px;top:480px;width:1100px;height:290px;background:#fbf3df;box-shadow:0 18px 50px rgba(28,21,18,.4)}
+.cma{position:absolute;left:44px;top:48px;width:110px;height:110px;border-radius:55px;background:#0f4c50;color:#f6e9cf;font-weight:800;font-size:44px;line-height:104px;text-align:center}
+.cmt{position:absolute;left:190px;top:64px;width:860px;font:600 52px "Barlow Condensed",sans-serif;color:#5a2f1b;border-bottom:4px solid #1c1512;padding-bottom:14px}
+.cmb{position:absolute;right:50px;bottom:34px;background:#cd3726;color:#f6e9cf;font-weight:800;font-size:42px;padding:10px 30px 16px}
+.stripes{position:absolute;left:0;top:612px;width:1920px;height:96px}.stripes i{display:block;height:32px}
+.stripes i:nth-child(1){background:#cd3726}.stripes i:nth-child(2){background:#e8812f}.stripes i:nth-child(3){background:#f2b73f}
+.wm{position:absolute;left:0;top:330px;width:1920px;text-align:center;font-weight:900;font-size:210px;line-height:1.1;color:#f6e9cf}.wm span{color:#f2b73f}
+.sub{position:absolute;left:660px;top:780px;width:600px;background:#cd3726;color:#f6e9cf;font-weight:900;font-size:80px;line-height:1;text-align:center;padding:30px 0 42px}
+</style>
+<div id="root" data-composition-id="s2-c01" data-start="0" data-duration="30.0" data-width="1920" data-height="1080">
+<video id="s2-c01-0-v" class="clip v43" src="assets/clips/vette_1892_203_9-951.mp4" data-start="0.0" data-duration="2.033" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s2-c01-0-e" class="clip edge" data-start="0.0" data-duration="2.033" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s2-c01-0-oc" class="clip cred" data-start="0.0" data-duration="2.033" data-track-index="3">Q8Knight79 / YouTube</div>
+<video id="s2-c01-1-v" class="clip vf" src="assets/clips/pop_5912_140f_0-1280.mp4" data-start="2.033" data-duration="1.4" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s2-c01-1-oc" class="clip cred f" data-start="2.033" data-duration="1.4" data-track-index="3">Calvin MotorSport / YouTube</div>
+<div id="s2-c01-1-on" class="clip" style="position:absolute;inset:0;z-index:6" data-start="2.033" data-duration="3.167" data-track-index="4"><div class="num" id="s2-c01-1-onn"><b>5</b><span>Pop-up headlights</span></div></div>
+<div id="s2-c01-2-p" class="clip shot" data-start="3.433" data-duration="2.167" data-track-index="1"><img class="ph" id="s2-c01-2-i" src="assets/photos/c46.jpg" alt=""></div>
+<div id="s2-c01-2-oc" class="clip cred f" data-start="3.433" data-duration="2.167" data-track-index="3">Vauxford / Wikimedia</div>
+<video id="s2-c01-3-v" class="clip vf" src="assets/clips/pop_7750_120f_s80_139-965.mp4" data-start="5.6" data-duration="1.2" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s2-c01-3-oc" class="clip cred f" data-start="5.6" data-duration="1.2" data-track-index="3">Calvin MotorSport / YouTube</div>
+<video id="s2-c01-4-v" class="clip vf" src="assets/clips/pop_3611_143f_0-1280.mp4" data-start="6.8" data-duration="1.433" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s2-c01-4-oc" class="clip cred f" data-start="6.8" data-duration="1.433" data-track-index="3">Calvin MotorSport / YouTube</div>
+<video id="s2-c01-5-v" class="clip vf" src="assets/clips/pop_10392_229f_0-1280.mp4" data-start="8.233" data-duration="2.3" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s2-c01-5-oc" class="clip cred f" data-start="8.233" data-duration="2.3" data-track-index="3">Calvin MotorSport / YouTube</div>
+<video id="s2-c01-6-v" class="clip v43" src="assets/clips/vette_8322_76_9-951.mp4" data-start="10.533" data-duration="0.767" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s2-c01-6-e" class="clip edge" data-start="10.533" data-duration="0.767" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s2-c01-6-oc" class="clip cred" data-start="10.533" data-duration="0.767" data-track-index="3">Q8Knight79 / YouTube</div>
+<div id="s2-c01-6-ol" class="clip" style="position:absolute;inset:0;z-index:6" data-start="10.533" data-duration="0.733" data-track-index="4"><div class="lab" id="s2-c01-6-oll">Corvette<small>Chevrolet</small></div></div>
+<div id="s2-c01-7-p" class="clip shot" data-start="11.3" data-duration="1.0" data-track-index="1"><img class="ph" id="s2-c01-7-i" src="assets/photos/firebird3.jpg" alt=""></div>
+<div id="s2-c01-7-oc" class="clip cred f" data-start="11.3" data-duration="1.0" data-track-index="3">Xnatedawgx / Wikimedia</div>
+<div id="s2-c01-7-ol" class="clip" style="position:absolute;inset:0;z-index:6" data-start="11.3" data-duration="0.967" data-track-index="4"><div class="lab" id="s2-c01-7-oll">Firebird<small>Pontiac</small></div></div>
+<video id="s2-c01-8-v" class="clip v43" src="assets/clips/miata2_1364_110_0-352.mp4" data-start="12.3" data-duration="1.1" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s2-c01-8-e" class="clip edge" data-start="12.3" data-duration="1.1" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s2-c01-8-oc" class="clip cred" data-start="12.3" data-duration="1.1" data-track-index="3">coololds85 / YouTube</div>
+<div id="s2-c01-8-ol" class="clip" style="position:absolute;inset:0;z-index:6" data-start="12.3" data-duration="1.067" data-track-index="4"><div class="lab" id="s2-c01-8-oll">Miata<small>Mazda</small></div></div>
+<div id="s2-c01-9-p" class="clip shot" data-start="13.4" data-duration="1.9" data-track-index="1"><img class="bg" src="assets/tex/red.jpg" alt=""><svg class="gs" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><g id="s2-c01-9-g"><rect x="330" y="60" width="1260" height="1080" fill="#fbf6e6"/><line x1="330" x2="1590" y1="210" y2="210" stroke="#8fb3c9" stroke-width="3"/><line x1="330" x2="1590" y1="272" y2="272" stroke="#8fb3c9" stroke-width="3"/><line x1="330" x2="1590" y1="334" y2="334" stroke="#8fb3c9" stroke-width="3"/><line x1="330" x2="1590" y1="396" y2="396" stroke="#8fb3c9" stroke-width="3"/><line x1="330" x2="1590" y1="458" y2="458" stroke="#8fb3c9" stroke-width="3"/><line x1="330" x2="1590" y1="520" y2="520" stroke="#8fb3c9" stroke-width="3"/><line x1="330" x2="1590" y1="582" y2="582" stroke="#8fb3c9" stroke-width="3"/><line x1="330" x2="1590" y1="644" y2="644" stroke="#8fb3c9" stroke-width="3"/><line x1="330" x2="1590" y1="706" y2="706" stroke="#8fb3c9" stroke-width="3"/><line x1="330" x2="1590" y1="768" y2="768" stroke="#8fb3c9" stroke-width="3"/><line x1="330" x2="1590" y1="830" y2="830" stroke="#8fb3c9" stroke-width="3"/><line x1="330" x2="1590" y1="892" y2="892" stroke="#8fb3c9" stroke-width="3"/><line x1="330" x2="1590" y1="954" y2="954" stroke="#8fb3c9" stroke-width="3"/><line x1="330" x2="1590" y1="1016" y2="1016" stroke="#8fb3c9" stroke-width="3"/><line x1="330" x2="1590" y1="1078" y2="1078" stroke="#8fb3c9" stroke-width="3"/><line x1="450" x2="450" y1="60" y2="1080" stroke="#d46a5a" stroke-width="4"/><path id="s2-c01-9-d0" d="M560 700 Q580 560 760 520 L1160 520 Q1340 560 1360 700 L1360 760 Q1340 800 1280 800 L640 800 Q580 800 560 760Z" fill="none" stroke="#27418c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/><path id="s2-c01-9-d1" d="M640 540 Q700 430 800 400 L1120 400 Q1220 430 1280 540" fill="none" stroke="#27418c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/><path id="s2-c01-9-d2" d="M640 560 L640 450 L800 450 L800 535" fill="none" stroke="#27418c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/><path id="s2-c01-9-d3" d="M1120 535 L1120 450 L1280 450 L1280 560" fill="none" stroke="#27418c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/><path id="s2-c01-9-d4" d="M700 730 L1220 730" fill="none" stroke="#27418c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/><path id="s2-c01-9-d5" d="M850 620 L1070 620 L960 690Z" fill="none" stroke="#27418c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/><path id="s2-c01-9-d6" d="M590 810 L590 870 L690 870 L690 810" fill="none" stroke="#27418c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/><path id="s2-c01-9-d7" d="M1230 810 L1230 870 L1330 870 L1330 810" fill="none" stroke="#27418c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/><g id="s2-c01-9-e"><circle cx="720" cy="494" r="30" fill="#f2b73f" stroke="#27418c" stroke-width="7"/><circle cx="1200" cy="494" r="30" fill="#f2b73f" stroke="#27418c" stroke-width="7"/></g></g></svg></div>
+<video id="s2-c01-10-v" class="clip vf" src="assets/clips/pop_12_263f_0-1280.mp4" data-start="15.3" data-duration="2.633" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s2-c01-10-oc" class="clip cred f" data-start="15.3" data-duration="2.633" data-track-index="3">Calvin MotorSport / YouTube</div>
+<div id="s2-c01-11-p" class="clip shot" data-start="17.933" data-duration="3.967" data-track-index="1"><img class="bg" src="assets/tex/mustard.jpg" alt=""><div class="gh" id="s2-c01-11-h" style="color:#1c1512;top:90px;font-size:120px">The wink</div><svg class="gs" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><g id="s2-c01-11-g"><path d="M600 505 Q690 350 800 330 L1120 330 Q1230 350 1320 505Z" fill="#9fc3bd" stroke="#1c1512" stroke-width="12"/>
+<g id="s2-c01-11-a"><rect x="530" y="430" width="230" height="200" rx="16" fill="#cd3726" stroke="#1c1512" stroke-width="12"/><circle cx="645" cy="500" r="48" fill="#f6e9cf" stroke="#1c1512" stroke-width="9"/></g>
+<path d="M420 760 Q440 590 660 560 L1260 560 Q1480 590 1500 760 L1500 850 Q1480 900 1400 900 L520 900 Q440 900 420 850Z" fill="#cd3726" stroke="#1c1512" stroke-width="12"/>
+<path d="M1170 640 L1370 640" stroke="#1c1512" stroke-width="10" stroke-linecap="round"/><path id="s2-c01-11-b" d="M1170 600 Q1270 560 1370 600" fill="none" stroke="#1c1512" stroke-width="14" stroke-linecap="round"/>
+<path d="M700 770 Q960 860 1220 770" fill="none" stroke="#1c1512" stroke-width="16" stroke-linecap="round"/><rect x="470" y="700" width="150" height="46" rx="10" fill="#f2b73f" stroke="#1c1512" stroke-width="8"/><rect x="1300" y="700" width="150" height="46" rx="10" fill="#f2b73f" stroke="#1c1512" stroke-width="8"/></g></svg></div>
+<video id="s2-c01-12-v" class="clip vf" src="assets/clips/pop_6812_170f_0-1280.mp4" data-start="21.9" data-duration="1.7" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s2-c01-12-oc" class="clip cred f" data-start="21.9" data-duration="1.7" data-track-index="3">Calvin MotorSport / YouTube</div>
+<div id="s2-c01-13-p" class="clip shot" data-start="23.6" data-duration="1.167" data-track-index="1"><img class="ph" id="s2-c01-13-i" src="assets/photos/buick3.jpg" alt=""></div>
+<div id="s2-c01-13-oc" class="clip cred f" data-start="23.6" data-duration="1.167" data-track-index="3">Riley from Christchurch, New Zealand / Wikimedia</div>
+<div id="s2-c01-13-on" class="clip" style="position:absolute;inset:0;z-index:6" data-start="23.6" data-duration="3.167" data-track-index="4"><div class="num" id="s2-c01-13-onn"><b>6</b><span>Five-mph bumpers</span></div></div>
+<video id="s2-c01-14-v" class="clip v43" src="assets/clips/buickld_13102_140_12-938.mp4" data-start="24.767" data-duration="1.4" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s2-c01-14-e" class="clip edge" data-start="24.767" data-duration="1.4" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s2-c01-14-oc" class="clip cred" data-start="24.767" data-duration="1.4" data-track-index="3">TestDriveJunkie / YouTube</div>
+<div id="s2-c01-15-p" class="clip shot" data-start="26.167" data-duration="1.833" data-track-index="1"><img class="ph" id="s2-c01-15-i" src="assets/photos/caprice6.jpg" alt=""></div>
+<div id="s2-c01-15-oc" class="clip cred f" data-start="26.167" data-duration="1.833" data-track-index="3">Cutlass / Wikimedia</div>
+<video id="s2-c01-16-v" class="clip v43" src="assets/clips/bump90_4424_200_s86_0-640.mp4" data-start="28.0" data-duration="2.0" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s2-c01-16-e" class="clip edge" data-start="28.0" data-duration="2.0" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s2-c01-16-oc" class="clip cred" data-start="28.0" data-duration="2.0" data-track-index="3">00crashtest / YouTube</div>
+</div>
+<script>
+(() => { const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s2-c01-1-onn",{x:-1300},{x:0,duration:.4,ease:"power3.out"},2.15);
+tl.fromTo("#s2-c01-2-i",{scale:1.0},{scale:1.1,duration:2.167,ease:"none"},3.433);
+tl.fromTo("#s2-c01-6-oll",{y:60,opacity:0},{y:0,opacity:1,duration:.25,ease:"power3.out"},10.58);
+tl.fromTo("#s2-c01-7-i",{scale:1.0},{scale:1.1,duration:1.0,ease:"none"},11.3);
+tl.fromTo("#s2-c01-7-oll",{y:60,opacity:0},{y:0,opacity:1,duration:.25,ease:"power3.out"},11.35);
+tl.fromTo("#s2-c01-8-oll",{y:60,opacity:0},{y:0,opacity:1,duration:.25,ease:"power3.out"},12.35);
+tl.fromTo("#s2-c01-9-d0",{strokeDashoffset:1},{strokeDashoffset:0,duration:0.50,ease:'power2.inOut'},13.40);
+tl.fromTo("#s2-c01-9-d1",{strokeDashoffset:1},{strokeDashoffset:0,duration:0.50,ease:'power2.inOut'},13.47);
+tl.fromTo("#s2-c01-9-d2",{strokeDashoffset:1},{strokeDashoffset:0,duration:0.50,ease:'power2.inOut'},13.54);
+tl.fromTo("#s2-c01-9-d3",{strokeDashoffset:1},{strokeDashoffset:0,duration:0.50,ease:'power2.inOut'},13.61);
+tl.fromTo("#s2-c01-9-d4",{strokeDashoffset:1},{strokeDashoffset:0,duration:0.50,ease:'power2.inOut'},13.68);
+tl.fromTo("#s2-c01-9-d5",{strokeDashoffset:1},{strokeDashoffset:0,duration:0.50,ease:'power2.inOut'},13.75);
+tl.fromTo("#s2-c01-9-d6",{strokeDashoffset:1},{strokeDashoffset:0,duration:0.50,ease:'power2.inOut'},13.82);
+tl.fromTo("#s2-c01-9-d7",{strokeDashoffset:1},{strokeDashoffset:0,duration:0.50,ease:'power2.inOut'},13.89);
+tl.fromTo("#s2-c01-9-e",{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:0.3,ease:'back.out(1.8)',transformOrigin:'50% 50%'},14.20);
+tl.fromTo("#s2-c01-9-g",{scale:1,transformOrigin:'50% 50%'},{scale:1.045,duration:1.90,ease:'none',transformOrigin:'50% 50%'},13.40);
+tl.fromTo("#s2-c01-11-a",{y:170},{y:0,duration:.5,ease:'back.out(1.5)'},18.73);
+tl.fromTo("#s2-c01-11-b",{opacity:0},{opacity:1,duration:.15},21.11);
+tl.fromTo("#s2-c01-11-h",{scale:.3,opacity:0},{scale:1,opacity:1,duration:.35,ease:'back.out(2)'},20.63);
+tl.fromTo("#s2-c01-11-g",{scale:1,transformOrigin:'50% 50%'},{scale:1.045,duration:3.97,ease:'none',transformOrigin:'50% 50%'},17.93);
+tl.fromTo("#s2-c01-13-i",{scale:1.0},{scale:1.1,duration:1.167,ease:"none"},23.6);
+tl.fromTo("#s2-c01-13-onn",{x:-1300},{x:0,duration:.4,ease:"power3.out"},23.72);
+tl.fromTo("#s2-c01-15-i",{scale:1.0},{scale:1.1,duration:1.833,ease:"none"},26.167);
+window.__timelines = window.__timelines || {}; window.__timelines["s2-c01"] = tl; })();
+</script>
+</template></body></html>

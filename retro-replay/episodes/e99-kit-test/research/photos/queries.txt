@@ -1,0 +1,1 @@
+# key: Wikimedia Commons search   (then python tools/photo_hunt.py episodes/e99-kit-test/research/photos/queries.txt)

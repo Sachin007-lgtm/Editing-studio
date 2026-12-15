@@ -1,0 +1,103 @@
+<!doctype html><html><head><meta charset="UTF-8"></head><body><template>
+<style>@font-face{font-family:"Besley";src:url("assets/fonts/Besley.ttf");font-weight:400 900}
+@font-face{font-family:"Barlow Condensed";src:url("assets/fonts/BarlowCondensed-SemiBold.ttf");font-weight:400 700}
+@font-face{font-family:"Barlow Condensed";src:url("assets/fonts/BarlowCondensed-ExtraBold.ttf");font-weight:800 900}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;overflow:hidden;width:1920px;height:1080px;font-family:"Besley",serif;color:#1c1512}
+.shot{position:absolute;inset:0;overflow:hidden}
+video.v43{position:absolute;left:240px;top:0;width:1440px;height:1080px;object-fit:cover}
+video.vf{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.edge{z-index:2;position:absolute;left:234px;top:-10px;width:1452px;height:1100px;border:6px solid #f6e9cf}
+.ph{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover}
+.pr{position:absolute;background:#fbf3df;padding:22px;box-shadow:0 18px 50px rgba(28,21,18,.45)}
+.pr img{display:block;width:100%;height:100%;object-fit:cover}
+.cred{z-index:4;position:absolute;right:262px;top:22px;font:600 27px "Barlow Condensed",sans-serif;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9)}
+.cred.f{right:34px}
+.num{position:absolute;left:96px;bottom:84px;display:flex;align-items:stretch;background:#cd3726;box-shadow:0 12px 34px rgba(28,21,18,.4)}
+.num b{display:flex;align-items:center;justify-content:center;min-width:150px;padding:0 26px;background:#f2b73f;color:#1c1512;font-weight:900;font-size:104px;line-height:1}
+.num span{white-space:nowrap;display:flex;align-items:center;padding:24px 44px 28px 36px;color:#f6e9cf;font-weight:800;font-size:66px;line-height:1.05;}
+.lab{position:absolute;left:96px;bottom:84px;background:#cd3726;padding:20px 40px 24px 34px;box-shadow:0 12px 34px rgba(28,21,18,.4);font-weight:800;font-size:68px;line-height:1.05;color:#f2b73f}
+.lab small{display:block;font:600 42px "Barlow Condensed",sans-serif;color:#fff;margin-top:8px}
+.yr{z-index:5;position:absolute;left:0;top:0;width:330px;height:330px}
+.yr svg{position:absolute;inset:0}
+.st{position:absolute;right:120px;bottom:96px;background:#f6e9cf;padding:12px;box-shadow:0 12px 34px rgba(28,21,18,.4)}
+.st div{border:8px solid #cd3726;padding:14px 38px 20px;text-align:center;color:#cd3726;font-weight:900;font-size:92px;line-height:1}
+.st small{display:block;font:700 42px "Barlow Condensed",sans-serif;color:#1c1512;margin-top:10px}
+.bg{position:absolute;inset:0;width:1920px;height:1080px}
+.gs{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible}
+.gh{position:absolute;left:0;width:1920px;text-align:center;font-weight:900;line-height:1.1}
+.gsub{position:absolute;left:0;width:1920px;text-align:center;font:600 46px "Barlow Condensed",sans-serif}
+.gsrc{position:absolute;right:48px;bottom:34px;font:600 32px "Barlow Condensed",sans-serif}
+.fill{position:absolute;inset:0}
+.tiles{position:absolute;left:50px;top:46px;width:1820px;height:988px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);gap:18px}
+.tile{position:relative;overflow:hidden;background:#1c1512;border:5px solid #f6e9cf}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tn{position:absolute;left:0;top:0;min-width:62px;padding:2px 12px 6px;background:#f2b73f;color:#1c1512;font-weight:900;font-size:40px;text-align:center}
+.tt{position:absolute;left:0;right:0;bottom:0;padding:5px 12px 8px;background:#1c1512;color:#f6e9cf;font:700 35px "Barlow Condensed",sans-serif}
+.tx{position:absolute;left:68px;top:54px;width:220px;border:7px solid #cd3726;background:#f6e9cf;color:#cd3726;font-weight:900;font-size:54px;text-align:center;line-height:1.15;rotate:-9deg}
+.nope{position:absolute;left:0;width:1920px;text-align:center;font-weight:900;font-size:150px;line-height:1.2;color:#f6e9cf}
+.strike{position:absolute;left:380px;width:1160px;top:92px;height:20px;background:#cd3726}
+.bt{position:absolute;left:260px;width:1400px;display:flex;align-items:center;gap:50px}
+.bt b{background:#cd3726;color:#f6e9cf;font-weight:900;font-size:130px;line-height:1;padding:24px 40px 34px}
+.bt span{font-weight:700;font-size:70px;line-height:1.15}
+.tick{position:absolute;left:560px;top:90px;width:800px;height:900px;background:#fbf3df;border-top:60px solid #cd3726;padding:40px 60px;box-shadow:0 18px 50px rgba(28,21,18,.5)}
+.tk1{font-weight:900;font-size:110px;line-height:1.1;margin-bottom:26px}.tk2{font:600 40px "Barlow Condensed",sans-serif;color:#5a2f1b;margin-top:22px}.tk3{font-weight:700;font-size:54px;line-height:1.2;border-bottom:4px solid #1c1512;padding-bottom:12px}
+.tkst{position:absolute;left:150px;top:640px;border:9px solid #cd3726;color:#cd3726;background:#fbf3df;font-weight:900;font-size:56px;padding:8px 22px 14px;white-space:nowrap;rotate:-7deg}
+.rb{position:absolute;left:310px;width:1300px;background:#f6e9cf;color:#1c1512;font-weight:900;font-size:80px;line-height:1;padding:40px 40px 54px;text-align:center}
+.stw{position:absolute;top:330px;width:740px;height:560px;background:#cd3726;color:#f6e9cf;text-align:center;padding-top:40px}
+.stw b{display:block;color:#f2b73f;font-weight:900;font-size:290px;line-height:1.1}.stw span{font-weight:700;font-size:68px}
+.lb{position:absolute;left:0;top:300px;width:1920px;text-align:center;font-weight:900;font-size:330px;line-height:1;color:#f2b73f}
+.lbs{position:absolute;left:0;top:800px;width:1920px;text-align:center;font-weight:700;font-size:76px;color:#f6e9cf}
+.cm{position:absolute;left:410px;top:480px;width:1100px;height:290px;background:#fbf3df;box-shadow:0 18px 50px rgba(28,21,18,.4)}
+.cma{position:absolute;left:44px;top:48px;width:110px;height:110px;border-radius:55px;background:#0f4c50;color:#f6e9cf;font-weight:800;font-size:44px;line-height:104px;text-align:center}
+.cmt{position:absolute;left:190px;top:64px;width:860px;font:600 52px "Barlow Condensed",sans-serif;color:#5a2f1b;border-bottom:4px solid #1c1512;padding-bottom:14px}
+.cmb{position:absolute;right:50px;bottom:34px;background:#cd3726;color:#f6e9cf;font-weight:800;font-size:42px;padding:10px 30px 16px}
+.stripes{position:absolute;left:0;top:612px;width:1920px;height:96px}.stripes i{display:block;height:32px}
+.stripes i:nth-child(1){background:#cd3726}.stripes i:nth-child(2){background:#e8812f}.stripes i:nth-child(3){background:#f2b73f}
+.wm{position:absolute;left:0;top:330px;width:1920px;text-align:center;font-weight:900;font-size:210px;line-height:1.1;color:#f6e9cf}.wm span{color:#f2b73f}
+.sub{position:absolute;left:660px;top:780px;width:600px;background:#cd3726;color:#f6e9cf;font-weight:900;font-size:80px;line-height:1;text-align:center;padding:30px 0 42px}
+</style>
+<div id="root" data-composition-id="s7-c01" data-start="0" data-duration="24.367" data-width="1920" data-height="1080">
+<div id="s7-c01-0-p" class="clip shot" data-start="0.0" data-duration="7.567" data-track-index="1"><img class="bg" src="assets/tex/mustard.jpg" alt=""><div class="gh" id="s7-c01-0-h" style="color:#1c1512;top:60px;font-size:90px">Deaths per mile: less than half</div><div class="gsub" style="top:185px">Traffic deaths per 100 million vehicle miles</div><svg class="gs" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><g id="s7-c01-0-g"><rect x="270" y="880" width="1420" height="8" fill="#1c1512"/><path id="s7-c01-0-p" d="M330 416 L660 555 L990 606 L1320 664 L1617 656" fill="none" stroke="#cd3726" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/><g id="s7-c01-0-q0"><circle cx="330" cy="416" r="20" fill="#1c1512"/><text x="370" y="368" font-family="Besley" font-weight="900" font-size="76" fill="#1c1512" text-anchor="middle">2.47</text></g><text x="330" y="948" font-family="Barlow Condensed" font-weight="700" font-size="54" fill="#1c1512" text-anchor="middle">1985</text><g id="s7-c01-0-q1"><circle cx="660" cy="555" r="20" fill="#1c1512"/><text x="660" y="507" font-family="Besley" font-weight="900" font-size="54" fill="#1c1512" text-anchor="middle">1.73</text></g><text x="660" y="948" font-family="Barlow Condensed" font-weight="700" font-size="54" fill="#1c1512" text-anchor="middle">1995</text><g id="s7-c01-0-q2"><circle cx="990" cy="606" r="20" fill="#1c1512"/><text x="990" y="558" font-family="Besley" font-weight="900" font-size="54" fill="#1c1512" text-anchor="middle">1.46</text></g><text x="990" y="948" font-family="Barlow Condensed" font-weight="700" font-size="54" fill="#1c1512" text-anchor="middle">2005</text><g id="s7-c01-0-q3"><circle cx="1320" cy="664" r="20" fill="#1c1512"/><text x="1320" y="616" font-family="Besley" font-weight="900" font-size="54" fill="#1c1512" text-anchor="middle">1.15</text></g><text x="1320" y="948" font-family="Barlow Condensed" font-weight="700" font-size="54" fill="#1c1512" text-anchor="middle">2015</text><g id="s7-c01-0-q4"><circle cx="1617" cy="656" r="20" fill="#1c1512"/><text x="1617" y="608" font-family="Besley" font-weight="900" font-size="76" fill="#1c1512" text-anchor="middle">1.19</text></g><text x="1617" y="948" font-family="Barlow Condensed" font-weight="700" font-size="54" fill="#1c1512" text-anchor="middle">2024</text></g></svg><div class="gsrc" style="color:#1c1512">Source: NHTSA</div></div>
+<video id="s7-c01-1-v" class="clip vf" src="assets/clips/tex80_1858_123f_s93_8-623.mp4" data-start="7.567" data-duration="1.233" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s7-c01-1-oc" class="clip cred f" data-start="7.567" data-duration="1.233" data-track-index="3">EnergizerBunny2013 / YouTube</div>
+<video id="s7-c01-2-v" class="clip v43" src="assets/clips/buick85_1932_106_37-621.mp4" data-start="8.8" data-duration="1.067" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s7-c01-2-e" class="clip edge" data-start="8.8" data-duration="1.067" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s7-c01-2-oc" class="clip cred" data-start="8.8" data-duration="1.067" data-track-index="3">TapeHole / YouTube</div>
+<div id="s7-c01-3-p" class="clip shot" data-start="9.867" data-duration="1.533" data-track-index="1"><img class="ph" id="s7-c01-3-i" src="assets/photos/dice1.jpg" alt=""></div>
+<div id="s7-c01-3-oc" class="clip cred f" data-start="9.867" data-duration="1.533" data-track-index="3">Wikimedia Commons</div>
+<video id="s7-c01-4-v" class="clip v43" src="assets/clips/taurus_1102_133_7-628.mp4" data-start="11.4" data-duration="1.333" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s7-c01-4-e" class="clip edge" data-start="11.4" data-duration="1.333" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s7-c01-4-oc" class="clip cred" data-start="11.4" data-duration="1.333" data-track-index="3">MrClassicAds1980s / YouTube</div>
+<video id="s7-c01-5-v" class="clip v43" src="assets/clips/fw83_1711_273_s84_11-617.mp4" data-start="12.733" data-duration="2.733" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s7-c01-5-e" class="clip edge" data-start="12.733" data-duration="2.733" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s7-c01-5-oc" class="clip cred" data-start="12.733" data-duration="2.733" data-track-index="3">Beta MAX / YouTube</div>
+<video id="s7-c01-6-v" class="clip vf" src="assets/clips/sq85_12_123f_0-1280.mp4" data-start="15.467" data-duration="1.233" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s7-c01-6-oc" class="clip cred f" data-start="15.467" data-duration="1.233" data-track-index="3">nxamandeep / YouTube</div>
+<div id="s7-c01-7-p" class="clip shot" data-start="16.7" data-duration="1.667" data-track-index="1"><img class="bg" src="assets/tex/red.jpg" alt=""><div class="gh" id="s7-c01-7-h" style="color:#f6e9cf;top:230px;font-size:100px">Which one did you ride in?</div><div class="cm" id="s7-c01-7-c"><div class="cma">You</div><div class="cmt">Add a comment…</div><div class="cmb">Comment</div></div></div>
+<div id="s7-c01-8-p" class="clip shot" data-start="18.367" data-duration="1.5" data-track-index="1"><img class="ph" id="s7-c01-8-i" src="assets/photos/caprice2.jpg" alt=""></div>
+<div id="s7-c01-8-oc" class="clip cred f" data-start="18.367" data-duration="1.5" data-track-index="3">Cutlass / Wikimedia</div>
+<video id="s7-c01-9-v" class="clip vf" src="assets/clips/pop_10392_133f_0-1280.mp4" data-start="19.867" data-duration="1.333" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s7-c01-9-oc" class="clip cred f" data-start="19.867" data-duration="1.333" data-track-index="3">Calvin MotorSport / YouTube</div>
+<video id="s7-c01-10-v" class="clip v43" src="assets/clips/fordvan_5382_316_0-926.mp4" data-start="21.2" data-duration="3.167" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s7-c01-10-e" class="clip edge" data-start="21.2" data-duration="3.167" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s7-c01-10-oc" class="clip cred" data-start="21.2" data-duration="3.167" data-track-index="3">Classic Car Channel / YouTube</div>
+</div>
+<script>
+(() => { const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s7-c01-0-h",{y:40,opacity:0},{y:0,opacity:1,duration:.45,ease:"back.out(1.6)"},0.10);
+tl.fromTo("#s7-c01-0-p",{strokeDashoffset:1},{strokeDashoffset:0,duration:2.61,ease:'power2.inOut'},0.30);
+tl.fromTo("#s7-c01-0-q0",{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:0.3,ease:'back.out(1.8)',transformOrigin:'50% 50%'},0.30);
+tl.fromTo("#s7-c01-0-q1",{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:0.3,ease:'back.out(1.8)',transformOrigin:'50% 50%'},0.95);
+tl.fromTo("#s7-c01-0-q2",{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:0.3,ease:'back.out(1.8)',transformOrigin:'50% 50%'},1.61);
+tl.fromTo("#s7-c01-0-q3",{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:0.3,ease:'back.out(1.8)',transformOrigin:'50% 50%'},2.26);
+tl.fromTo("#s7-c01-0-q4",{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:0.3,ease:'back.out(1.8)',transformOrigin:'50% 50%'},2.91);
+tl.fromTo("#s7-c01-0-g",{scale:1,transformOrigin:'50% 50%'},{scale:1.045,duration:7.57,ease:'none',transformOrigin:'50% 50%'},0.00);
+tl.fromTo("#s7-c01-3-i",{scale:1.0},{scale:1.1,duration:1.533,ease:"none"},9.867);
+tl.fromTo("#s7-c01-7-h",{y:40,opacity:0},{y:0,opacity:1,duration:.45,ease:"back.out(1.6)"},16.80);
+tl.fromTo("#s7-c01-7-c",{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:0.4,ease:'back.out(1.8)',transformOrigin:'50% 50%'},16.90);
+tl.to("#s7-c01-7-c",{scale:1.04,duration:0.97,ease:"none"},17.35);
+tl.fromTo("#s7-c01-8-i",{scale:1.0},{scale:1.1,duration:1.5,ease:"none"},18.367);
+window.__timelines = window.__timelines || {}; window.__timelines["s7-c01"] = tl; })();
+</script>
+</template></body></html>

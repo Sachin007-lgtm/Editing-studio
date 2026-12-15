@@ -1,0 +1,105 @@
+<!doctype html><html><head><meta charset="UTF-8"></head><body><template>
+<style>@font-face{font-family:"Besley";src:url("assets/fonts/Besley.ttf");font-weight:400 900}
+@font-face{font-family:"Barlow Condensed";src:url("assets/fonts/BarlowCondensed-SemiBold.ttf");font-weight:400 700}
+@font-face{font-family:"Barlow Condensed";src:url("assets/fonts/BarlowCondensed-ExtraBold.ttf");font-weight:800 900}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;overflow:hidden;width:1920px;height:1080px;font-family:"Besley",serif;color:#1c1512}
+.shot{position:absolute;inset:0;overflow:hidden}
+video.v43{position:absolute;left:240px;top:0;width:1440px;height:1080px;object-fit:cover}
+video.vf{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.edge{z-index:2;position:absolute;left:234px;top:-10px;width:1452px;height:1100px;border:6px solid #f6e9cf}
+.ph{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover}
+.pr{position:absolute;background:#fbf3df;padding:22px;box-shadow:0 18px 50px rgba(28,21,18,.45)}
+.pr img{display:block;width:100%;height:100%;object-fit:cover}
+.cred{z-index:4;position:absolute;right:262px;top:22px;font:600 27px "Barlow Condensed",sans-serif;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9)}
+.cred.f{right:34px}
+.num{position:absolute;left:96px;bottom:84px;display:flex;align-items:stretch;background:#cd3726;box-shadow:0 12px 34px rgba(28,21,18,.4)}
+.num b{display:flex;align-items:center;justify-content:center;min-width:150px;padding:0 26px;background:#f2b73f;color:#1c1512;font-weight:900;font-size:104px;line-height:1}
+.num span{white-space:nowrap;display:flex;align-items:center;padding:24px 44px 28px 36px;color:#f6e9cf;font-weight:800;font-size:66px;line-height:1.05;}
+.lab{position:absolute;left:96px;bottom:84px;background:#cd3726;padding:20px 40px 24px 34px;box-shadow:0 12px 34px rgba(28,21,18,.4);font-weight:800;font-size:68px;line-height:1.05;color:#f2b73f}
+.lab small{display:block;font:600 42px "Barlow Condensed",sans-serif;color:#fff;margin-top:8px}
+.yr{z-index:5;position:absolute;left:0;top:0;width:330px;height:330px}
+.yr svg{position:absolute;inset:0}
+.st{position:absolute;right:120px;bottom:96px;background:#f6e9cf;padding:12px;box-shadow:0 12px 34px rgba(28,21,18,.4)}
+.st div{border:8px solid #cd3726;padding:14px 38px 20px;text-align:center;color:#cd3726;font-weight:900;font-size:92px;line-height:1}
+.st small{display:block;font:700 42px "Barlow Condensed",sans-serif;color:#1c1512;margin-top:10px}
+.bg{position:absolute;inset:0;width:1920px;height:1080px}
+.gs{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible}
+.gh{position:absolute;left:0;width:1920px;text-align:center;font-weight:900;line-height:1.1}
+.gsub{position:absolute;left:0;width:1920px;text-align:center;font:600 46px "Barlow Condensed",sans-serif}
+.gsrc{position:absolute;right:48px;bottom:34px;font:600 32px "Barlow Condensed",sans-serif}
+.fill{position:absolute;inset:0}
+.tiles{position:absolute;left:50px;top:46px;width:1820px;height:988px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);gap:18px}
+.tile{position:relative;overflow:hidden;background:#1c1512;border:5px solid #f6e9cf}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tn{position:absolute;left:0;top:0;min-width:62px;padding:2px 12px 6px;background:#f2b73f;color:#1c1512;font-weight:900;font-size:40px;text-align:center}
+.tt{position:absolute;left:0;right:0;bottom:0;padding:5px 12px 8px;background:#1c1512;color:#f6e9cf;font:700 35px "Barlow Condensed",sans-serif}
+.tx{position:absolute;left:68px;top:54px;width:220px;border:7px solid #cd3726;background:#f6e9cf;color:#cd3726;font-weight:900;font-size:54px;text-align:center;line-height:1.15;rotate:-9deg}
+.nope{position:absolute;left:0;width:1920px;text-align:center;font-weight:900;font-size:150px;line-height:1.2;color:#f6e9cf}
+.strike{position:absolute;left:380px;width:1160px;top:92px;height:20px;background:#cd3726}
+.bt{position:absolute;left:260px;width:1400px;display:flex;align-items:center;gap:50px}
+.bt b{background:#cd3726;color:#f6e9cf;font-weight:900;font-size:130px;line-height:1;padding:24px 40px 34px}
+.bt span{font-weight:700;font-size:70px;line-height:1.15}
+.tick{position:absolute;left:560px;top:90px;width:800px;height:900px;background:#fbf3df;border-top:60px solid #cd3726;padding:40px 60px;box-shadow:0 18px 50px rgba(28,21,18,.5)}
+.tk1{font-weight:900;font-size:110px;line-height:1.1;margin-bottom:26px}.tk2{font:600 40px "Barlow Condensed",sans-serif;color:#5a2f1b;margin-top:22px}.tk3{font-weight:700;font-size:54px;line-height:1.2;border-bottom:4px solid #1c1512;padding-bottom:12px}
+.tkst{position:absolute;left:150px;top:640px;border:9px solid #cd3726;color:#cd3726;background:#fbf3df;font-weight:900;font-size:56px;padding:8px 22px 14px;white-space:nowrap;rotate:-7deg}
+.rb{position:absolute;left:310px;width:1300px;background:#f6e9cf;color:#1c1512;font-weight:900;font-size:80px;line-height:1;padding:40px 40px 54px;text-align:center}
+.stw{position:absolute;top:330px;width:740px;height:560px;background:#cd3726;color:#f6e9cf;text-align:center;padding-top:40px}
+.stw b{display:block;color:#f2b73f;font-weight:900;font-size:290px;line-height:1.1}.stw span{font-weight:700;font-size:68px}
+.lb{position:absolute;left:0;top:300px;width:1920px;text-align:center;font-weight:900;font-size:330px;line-height:1;color:#f2b73f}
+.lbs{position:absolute;left:0;top:800px;width:1920px;text-align:center;font-weight:700;font-size:76px;color:#f6e9cf}
+.cm{position:absolute;left:410px;top:480px;width:1100px;height:290px;background:#fbf3df;box-shadow:0 18px 50px rgba(28,21,18,.4)}
+.cma{position:absolute;left:44px;top:48px;width:110px;height:110px;border-radius:55px;background:#0f4c50;color:#f6e9cf;font-weight:800;font-size:44px;line-height:104px;text-align:center}
+.cmt{position:absolute;left:190px;top:64px;width:860px;font:600 52px "Barlow Condensed",sans-serif;color:#5a2f1b;border-bottom:4px solid #1c1512;padding-bottom:14px}
+.cmb{position:absolute;right:50px;bottom:34px;background:#cd3726;color:#f6e9cf;font-weight:800;font-size:42px;padding:10px 30px 16px}
+.stripes{position:absolute;left:0;top:612px;width:1920px;height:96px}.stripes i{display:block;height:32px}
+.stripes i:nth-child(1){background:#cd3726}.stripes i:nth-child(2){background:#e8812f}.stripes i:nth-child(3){background:#f2b73f}
+.wm{position:absolute;left:0;top:330px;width:1920px;text-align:center;font-weight:900;font-size:210px;line-height:1.1;color:#f6e9cf}.wm span{color:#f2b73f}
+.sub{position:absolute;left:660px;top:780px;width:600px;background:#cd3726;color:#f6e9cf;font-weight:900;font-size:80px;line-height:1;text-align:center;padding:30px 0 42px}
+</style>
+<div id="root" data-composition-id="s3-c01" data-start="0" data-duration="28.933" data-width="1920" data-height="1080">
+<div id="s3-c01-0-p" class="clip shot" data-start="0.0" data-duration="3.933" data-track-index="1"><img class="ph" id="s3-c01-0-i" src="assets/photos/cat3.jpg" alt=""></div>
+<div id="s3-c01-0-oc" class="clip cred f" data-start="0.0" data-duration="3.933" data-track-index="3">Santeri Viinamäki / Wikimedia</div>
+<div id="s3-c01-0-ol" class="clip" style="position:absolute;inset:0;z-index:6" data-start="0.0" data-duration="3.9" data-track-index="4"><div class="lab" id="s3-c01-0-oll">Catalytic<small>converter</small></div></div>
+<div id="s3-c01-1-p" class="clip shot" data-start="3.933" data-duration="2.467" data-track-index="1"><img class="ph" id="s3-c01-1-i" src="assets/photos/cat4.jpg" alt=""></div>
+<div id="s3-c01-1-oc" class="clip cred f" data-start="3.933" data-duration="2.467" data-track-index="3">Oak Ridge National Laboratory / Wikimedia</div>
+<div id="s3-c01-2-p" class="clip shot" data-start="6.4" data-duration="1.567" data-track-index="1"><img class="bg" src="assets/tex/petrol.jpg" alt=""><div class="pr" id="s3-c01-2-i" style="left:578px;top:68px;width:764px;height:944px"><img src="assets/photos/cat5.jpg" alt=""></div></div>
+<div id="s3-c01-2-oc" class="clip cred f" data-start="6.4" data-duration="1.567" data-track-index="3">Oak Ridge National Laboratory / Wikimedia</div>
+<div id="s3-c01-3-p" class="clip shot" data-start="7.967" data-duration="5.667" data-track-index="1"><img class="bg" src="assets/tex/cream.jpg" alt=""><svg class="gs" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><g id="s3-c01-3-g"><g id="s3-c01-3-u"><rect x="518.0" y="250" width="84" height="290" fill="#b9b2a5" stroke="#1c1512" stroke-width="9"/><path d="M430 110 L690 110 L665 265 L455 265Z" fill="#2f7a3d" stroke="#1c1512" stroke-width="9"/><text x="560" y="205" font-family="Barlow Condensed" font-weight="800" font-size="50" fill="#f6e9cf" text-anchor="middle">UNLEADED</text></g><g id="s3-c01-3-l"><rect x="1276.0" y="250" width="168" height="290" fill="#b9b2a5" stroke="#1c1512" stroke-width="9"/><path d="M1230 110 L1490 110 L1465 265 L1255 265Z" fill="#cd3726" stroke="#1c1512" stroke-width="9"/><text x="1360" y="205" font-family="Barlow Condensed" font-weight="800" font-size="50" fill="#f6e9cf" text-anchor="middle">LEADED</text></g><path d="M300 760 L498 760 L498 930 M622 930 L622 760 L820 760" fill="none" stroke="#1c1512" stroke-width="20"/><text x="560" y="1005" font-family="Barlow Condensed" font-weight="700" font-size="48" fill="#1c1512" text-anchor="middle">filler neck</text><path d="M1100 760 L1298 760 L1298 930 M1422 930 L1422 760 L1620 760" fill="none" stroke="#1c1512" stroke-width="20"/><text x="1360" y="1005" font-family="Barlow Condensed" font-weight="700" font-size="48" fill="#1c1512" text-anchor="middle">filler neck</text></g><g id="s3-c01-3-ok"><text x="820" y="640" font-family="Besley" font-weight="900" font-size="90" fill="#2f7a3d" text-anchor="middle">Fits</text></g><g id="s3-c01-3-no"><text x="1690" y="600" font-family="Besley" font-weight="900" font-size="74" fill="#cd3726" text-anchor="middle">Won’t fit</text></g></svg></div>
+<div id="s3-c01-4-p" class="clip shot" data-start="13.633" data-duration="2.4" data-track-index="1"><img class="ph" id="s3-c01-4-i" src="assets/photos/waywagon1.jpg" alt=""></div>
+<div id="s3-c01-4-oc" class="clip cred f" data-start="13.633" data-duration="2.4" data-track-index="3">CZmarlin — Christopher Ziemnowicz, a p / Wikimedia</div>
+<div id="s3-c01-4-on" class="clip" style="position:absolute;inset:0;z-index:6" data-start="13.633" data-duration="2.367" data-track-index="4"><div class="num" id="s3-c01-4-onn"><b>2</b><span>Rear lap belts</span></div></div>
+<div id="s3-c01-5-p" class="clip shot" data-start="16.033" data-duration="6.267" data-track-index="1"><img class="bg" src="assets/tex/cream.jpg" alt=""><div class="gh" id="s3-c01-5-h" style="color:#1c1512;top:60px;font-size:84px">What a lap belt holds</div><svg class="gs" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><g id="s3-c01-5-g"><path d="M520 900 L520 720 Q520 690 560 690 L860 690 Q900 690 900 720 L900 900Z" fill="#5a2f1b"/><path d="M430 900 L470 330 Q476 290 520 290 Q560 290 560 330 L570 700 L540 900Z" fill="#5a2f1b"/><path d="M1180 900 L1210 400 Q1216 360 1260 360 Q1300 360 1300 400 L1320 900Z" fill="#5a2f1b"/>
+<path d="M640 640 L900 640 L1000 850" fill="none" stroke="#f2b73f" stroke-width="86" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="s3-c01-5-t"><path d="M640 630 L625 400" stroke="#f2b73f" stroke-width="112" stroke-linecap="round"/><circle cx="625" cy="262" r="72" fill="#f2b73f"/><circle cx="650" cy="262" r="20" fill="none" stroke="#1c1512" stroke-width="6"/><path d="M630 262 H670 M650 242 V282" stroke="#1c1512" stroke-width="5"/><path d="M640 420 L780 520" stroke="#1c1512" stroke-width="60" stroke-linecap="round"/><path d="M640 420 L780 520" stroke="#f2b73f" stroke-width="48" stroke-linecap="round"/></g>
+<path id="s3-c01-5-b" d="M545 720 Q640 560 760 690" fill="none" stroke="#cd3726" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/><rect x="300" y="900" width="1320" height="16" fill="#1c1512"/></g>
+<g id="s3-c01-5-ar"><path d="M760 250 Q1000 260 1080 440" fill="none" stroke="#cd3726" stroke-width="14" stroke-dasharray="26 20"/><path d="M1050 420 L1092 470 L1112 408Z" fill="#cd3726"/></g></svg></div>
+<video id="s3-c01-6-v" class="clip v43" src="assets/clips/lapkid_12_320_0-480.mp4" data-start="22.3" data-duration="3.2" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s3-c01-6-e" class="clip edge" data-start="22.3" data-duration="3.2" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s3-c01-6-oc" class="clip cred" data-start="22.3" data-duration="3.2" data-track-index="3">Harborview Injury Prevention Research Center ((HIPRC)) / YouTube</div>
+<video id="s3-c01-7-v" class="clip vf" src="assets/clips/restraints_8182_343f_0-853.mp4" data-start="25.5" data-duration="3.433" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s3-c01-7-oc" class="clip cred f" data-start="25.5" data-duration="3.433" data-track-index="3">AutoMotoTV / YouTube</div>
+<div id="s3-c01-7-ol" class="clip" style="position:absolute;inset:0;z-index:6" data-start="25.5" data-duration="3.4" data-track-index="4"><div class="lab" id="s3-c01-7-oll">“Seat-belt syndrome”<small>the name doctors gave it</small></div></div>
+</div>
+<script>
+(() => { const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s3-c01-0-i",{scale:1.0},{scale:1.1,duration:3.933,ease:"none"},0.0);
+tl.fromTo("#s3-c01-0-oll",{y:60,opacity:0},{y:0,opacity:1,duration:.25,ease:"power3.out"},0.05);
+tl.fromTo("#s3-c01-1-i",{scale:1.0},{scale:1.1,duration:2.467,ease:"none"},3.933);
+tl.fromTo("#s3-c01-2-i",{scale:1,rotation:-2},{scale:1.07,rotation:-.6,duration:1.567,ease:"none"},6.4);
+tl.fromTo("#s3-c01-3-u",{y:-40},{y:350,duration:.7,ease:'power2.inOut'},9.53);
+tl.fromTo("#s3-c01-3-ok",{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:0.4,ease:'back.out(1.8)',transformOrigin:'50% 50%'},10.23);
+tl.fromTo("#s3-c01-3-l",{y:-40},{y:206,duration:.5,ease:'power3.in'},11.37);
+tl.to("#s3-c01-3-l",{y:150,duration:.2,ease:"power2.out",yoyo:true,repeat:1},11.89);
+tl.fromTo("#s3-c01-3-no",{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:0.4,ease:'back.out(1.8)',transformOrigin:'50% 50%'},11.92);
+tl.fromTo("#s3-c01-4-i",{scale:1.0},{scale:1.1,duration:2.4,ease:"none"},13.633);
+tl.fromTo("#s3-c01-4-onn",{x:-1300},{x:0,duration:.4,ease:"power3.out"},13.75);
+tl.fromTo("#s3-c01-5-h",{y:40,opacity:0},{y:0,opacity:1,duration:.45,ease:"back.out(1.6)"},16.13);
+tl.fromTo("#s3-c01-5-b",{strokeDashoffset:1},{strokeDashoffset:0,duration:0.50,ease:'power2.inOut'},16.73);
+tl.fromTo("#s3-c01-5-t",{rotation:0,svgOrigin:'640 640'},{rotation:68,svgOrigin:'640 640',duration:.75,ease:'power3.in'},19.02);
+tl.fromTo("#s3-c01-5-ar",{opacity:0},{opacity:1,duration:.3},19.47);
+tl.fromTo("#s3-c01-5-g",{scale:1,transformOrigin:'50% 50%'},{scale:1.045,duration:6.27,ease:'none',transformOrigin:'50% 50%'},16.03);
+tl.fromTo("#s3-c01-7-oll",{y:60,opacity:0},{y:0,opacity:1,duration:.25,ease:"power3.out"},25.55);
+window.__timelines = window.__timelines || {}; window.__timelines["s3-c01"] = tl; })();
+</script>
+</template></body></html>

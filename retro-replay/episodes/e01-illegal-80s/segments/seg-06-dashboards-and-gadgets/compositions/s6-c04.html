@@ -1,0 +1,97 @@
+<!doctype html><html><head><meta charset="UTF-8"></head><body><template>
+<style>@font-face{font-family:"Besley";src:url("assets/fonts/Besley.ttf");font-weight:400 900}
+@font-face{font-family:"Barlow Condensed";src:url("assets/fonts/BarlowCondensed-SemiBold.ttf");font-weight:400 700}
+@font-face{font-family:"Barlow Condensed";src:url("assets/fonts/BarlowCondensed-ExtraBold.ttf");font-weight:800 900}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;overflow:hidden;width:1920px;height:1080px;font-family:"Besley",serif;color:#1c1512}
+.shot{position:absolute;inset:0;overflow:hidden}
+video.v43{position:absolute;left:240px;top:0;width:1440px;height:1080px;object-fit:cover}
+video.vf{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.edge{z-index:2;position:absolute;left:234px;top:-10px;width:1452px;height:1100px;border:6px solid #f6e9cf}
+.ph{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover}
+.pr{position:absolute;background:#fbf3df;padding:22px;box-shadow:0 18px 50px rgba(28,21,18,.45)}
+.pr img{display:block;width:100%;height:100%;object-fit:cover}
+.cred{z-index:4;position:absolute;right:262px;top:22px;font:600 27px "Barlow Condensed",sans-serif;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9)}
+.cred.f{right:34px}
+.num{position:absolute;left:96px;bottom:84px;display:flex;align-items:stretch;background:#cd3726;box-shadow:0 12px 34px rgba(28,21,18,.4)}
+.num b{display:flex;align-items:center;justify-content:center;min-width:150px;padding:0 26px;background:#f2b73f;color:#1c1512;font-weight:900;font-size:104px;line-height:1}
+.num span{white-space:nowrap;display:flex;align-items:center;padding:24px 44px 28px 36px;color:#f6e9cf;font-weight:800;font-size:66px;line-height:1.05;}
+.lab{position:absolute;left:96px;bottom:84px;background:#cd3726;padding:20px 40px 24px 34px;box-shadow:0 12px 34px rgba(28,21,18,.4);font-weight:800;font-size:68px;line-height:1.05;color:#f2b73f}
+.lab small{display:block;font:600 42px "Barlow Condensed",sans-serif;color:#fff;margin-top:8px}
+.yr{z-index:5;position:absolute;left:0;top:0;width:330px;height:330px}
+.yr svg{position:absolute;inset:0}
+.st{position:absolute;right:120px;bottom:96px;background:#f6e9cf;padding:12px;box-shadow:0 12px 34px rgba(28,21,18,.4)}
+.st div{border:8px solid #cd3726;padding:14px 38px 20px;text-align:center;color:#cd3726;font-weight:900;font-size:92px;line-height:1}
+.st small{display:block;font:700 42px "Barlow Condensed",sans-serif;color:#1c1512;margin-top:10px}
+.bg{position:absolute;inset:0;width:1920px;height:1080px}
+.gs{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible}
+.gh{position:absolute;left:0;width:1920px;text-align:center;font-weight:900;line-height:1.1}
+.gsub{position:absolute;left:0;width:1920px;text-align:center;font:600 46px "Barlow Condensed",sans-serif}
+.gsrc{position:absolute;right:48px;bottom:34px;font:600 32px "Barlow Condensed",sans-serif}
+.fill{position:absolute;inset:0}
+.tiles{position:absolute;left:50px;top:46px;width:1820px;height:988px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);gap:18px}
+.tile{position:relative;overflow:hidden;background:#1c1512;border:5px solid #f6e9cf}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tn{position:absolute;left:0;top:0;min-width:62px;padding:2px 12px 6px;background:#f2b73f;color:#1c1512;font-weight:900;font-size:40px;text-align:center}
+.tt{position:absolute;left:0;right:0;bottom:0;padding:5px 12px 8px;background:#1c1512;color:#f6e9cf;font:700 35px "Barlow Condensed",sans-serif}
+.tx{position:absolute;left:68px;top:54px;width:220px;border:7px solid #cd3726;background:#f6e9cf;color:#cd3726;font-weight:900;font-size:54px;text-align:center;line-height:1.15;rotate:-9deg}
+.nope{position:absolute;left:0;width:1920px;text-align:center;font-weight:900;font-size:150px;line-height:1.2;color:#f6e9cf}
+.strike{position:absolute;left:380px;width:1160px;top:92px;height:20px;background:#cd3726}
+.bt{position:absolute;left:260px;width:1400px;display:flex;align-items:center;gap:50px}
+.bt b{background:#cd3726;color:#f6e9cf;font-weight:900;font-size:130px;line-height:1;padding:24px 40px 34px}
+.bt span{font-weight:700;font-size:70px;line-height:1.15}
+.tick{position:absolute;left:560px;top:90px;width:800px;height:900px;background:#fbf3df;border-top:60px solid #cd3726;padding:40px 60px;box-shadow:0 18px 50px rgba(28,21,18,.5)}
+.tk1{font-weight:900;font-size:110px;line-height:1.1;margin-bottom:26px}.tk2{font:600 40px "Barlow Condensed",sans-serif;color:#5a2f1b;margin-top:22px}.tk3{font-weight:700;font-size:54px;line-height:1.2;border-bottom:4px solid #1c1512;padding-bottom:12px}
+.tkst{position:absolute;left:150px;top:640px;border:9px solid #cd3726;color:#cd3726;background:#fbf3df;font-weight:900;font-size:56px;padding:8px 22px 14px;white-space:nowrap;rotate:-7deg}
+.rb{position:absolute;left:310px;width:1300px;background:#f6e9cf;color:#1c1512;font-weight:900;font-size:80px;line-height:1;padding:40px 40px 54px;text-align:center}
+.stw{position:absolute;top:330px;width:740px;height:560px;background:#cd3726;color:#f6e9cf;text-align:center;padding-top:40px}
+.stw b{display:block;color:#f2b73f;font-weight:900;font-size:290px;line-height:1.1}.stw span{font-weight:700;font-size:68px}
+.lb{position:absolute;left:0;top:300px;width:1920px;text-align:center;font-weight:900;font-size:330px;line-height:1;color:#f2b73f}
+.lbs{position:absolute;left:0;top:800px;width:1920px;text-align:center;font-weight:700;font-size:76px;color:#f6e9cf}
+.cm{position:absolute;left:410px;top:480px;width:1100px;height:290px;background:#fbf3df;box-shadow:0 18px 50px rgba(28,21,18,.4)}
+.cma{position:absolute;left:44px;top:48px;width:110px;height:110px;border-radius:55px;background:#0f4c50;color:#f6e9cf;font-weight:800;font-size:44px;line-height:104px;text-align:center}
+.cmt{position:absolute;left:190px;top:64px;width:860px;font:600 52px "Barlow Condensed",sans-serif;color:#5a2f1b;border-bottom:4px solid #1c1512;padding-bottom:14px}
+.cmb{position:absolute;right:50px;bottom:34px;background:#cd3726;color:#f6e9cf;font-weight:800;font-size:42px;padding:10px 30px 16px}
+.stripes{position:absolute;left:0;top:612px;width:1920px;height:96px}.stripes i{display:block;height:32px}
+.stripes i:nth-child(1){background:#cd3726}.stripes i:nth-child(2){background:#e8812f}.stripes i:nth-child(3){background:#f2b73f}
+.wm{position:absolute;left:0;top:330px;width:1920px;text-align:center;font-weight:900;font-size:210px;line-height:1.1;color:#f6e9cf}.wm span{color:#f2b73f}
+.sub{position:absolute;left:660px;top:780px;width:600px;background:#cd3726;color:#f6e9cf;font-weight:900;font-size:80px;line-height:1;text-align:center;padding:30px 0 42px}
+</style>
+<div id="root" data-composition-id="s6-c04" data-start="0" data-duration="30.8" data-width="1920" data-height="1080">
+<video id="s6-c04-0-v" class="clip v43" src="assets/clips/carseat83_6022_193_2-636.mp4" data-start="0.0" data-duration="1.933" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s6-c04-0-e" class="clip edge" data-start="0.0" data-duration="1.933" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s6-c04-0-oc" class="clip cred" data-start="0.0" data-duration="1.933" data-track-index="3">WAVY TV 10 / YouTube</div>
+<div id="s6-c04-1-p" class="clip shot" data-start="1.933" data-duration="6.333" data-track-index="1"><img class="bg" src="assets/tex/mustard.jpg" alt=""><div class="gh" id="s6-c04-1-h" style="color:#1c1512;top:110px;font-size:110px">Child-seat laws</div><div id="s6-c04-1-g" class="fill"><div class="stw" id="s6-c04-1-a" style="left:170px"><b>1</b><span>Tennessee, 1978</span></div><div class="stw" id="s6-c04-1-b" style="left:1010px"><b>50</b><span>Every state, 1985</span></div></div></div>
+<video id="s6-c04-2-v" class="clip v43" src="assets/clips/carseat83_2602_350_2-636.mp4" data-start="8.267" data-duration="3.5" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s6-c04-2-e" class="clip edge" data-start="8.267" data-duration="3.5" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s6-c04-2-oc" class="clip cred" data-start="8.267" data-duration="3.5" data-track-index="3">WAVY TV 10 / YouTube</div>
+<video id="s6-c04-3-v" class="clip v43" src="assets/clips/seatlaw82_5859_390_s72_2-636.mp4" data-start="11.767" data-duration="3.9" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s6-c04-3-e" class="clip edge" data-start="11.767" data-duration="3.9" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s6-c04-3-oc" class="clip cred" data-start="11.767" data-duration="3.9" data-track-index="3">WAVY TV 10 / YouTube</div>
+<video id="s6-c04-4-v" class="clip v43" src="assets/clips/dummyad_352_180_160-959.mp4" data-start="15.667" data-duration="1.8" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s6-c04-4-e" class="clip edge" data-start="15.667" data-duration="1.8" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s6-c04-4-oc" class="clip cred" data-start="15.667" data-duration="1.8" data-track-index="3">JKCougar / YouTube</div>
+<div id="s6-c04-5-p" class="clip shot" data-start="17.467" data-duration="3.533" data-track-index="1"><img class="bg" src="assets/tex/petrol.jpg" alt=""><div class="lb" id="s6-c04-5-w">10 lb</div><div class="lbs" id="s6-c04-5-s">many times its own weight</div></div>
+<video id="s6-c04-6-v" class="clip v43" src="assets/clips/carseat84_6282_260_0-640.mp4" data-start="21.0" data-duration="2.6" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s6-c04-6-e" class="clip edge" data-start="21.0" data-duration="2.6" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s6-c04-6-oc" class="clip cred" data-start="21.0" data-duration="2.6" data-track-index="3">WAVY TV 10 / YouTube</div>
+<video id="s6-c04-7-v" class="clip v43" src="assets/clips/carseat84_7193_350_0-640.mp4" data-start="23.6" data-duration="3.5" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s6-c04-7-e" class="clip edge" data-start="23.6" data-duration="3.5" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s6-c04-7-oc" class="clip cred" data-start="23.6" data-duration="3.5" data-track-index="3">WAVY TV 10 / YouTube</div>
+<div id="s6-c04-7-os" class="clip" style="position:absolute;inset:0;z-index:6" data-start="23.6" data-duration="3.467" data-track-index="6"><div class="st" id="s6-c04-7-oss"><div>REQUIRED<small>child seats, every state</small></div></div></div>
+<video id="s6-c04-8-v" class="clip v43" src="assets/clips/carseat83_7033_370_2-636.mp4" data-start="27.1" data-duration="3.7" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s6-c04-8-e" class="clip edge" data-start="27.1" data-duration="3.7" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s6-c04-8-oc" class="clip cred" data-start="27.1" data-duration="3.7" data-track-index="3">WAVY TV 10 / YouTube</div>
+</div>
+<script>
+(() => { const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s6-c04-1-h",{y:40,opacity:0},{y:0,opacity:1,duration:.45,ease:"back.out(1.6)"},2.03);
+tl.fromTo("#s6-c04-1-a",{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:0.4,ease:'back.out(1.8)',transformOrigin:'50% 50%'},1.99);
+tl.fromTo("#s6-c04-1-b",{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:0.4,ease:'back.out(1.8)',transformOrigin:'50% 50%'},5.05);
+tl.fromTo("#s6-c04-1-g",{scale:1,transformOrigin:'50% 50%'},{scale:1.045,duration:6.33,ease:'none',transformOrigin:'50% 50%'},1.93);
+tl.fromTo("#s6-c04-5-w",{scale:.35},{scale:1.2,duration:.9,ease:'power3.in'},18.47);
+tl.fromTo("#s6-c04-5-s",{opacity:0,y:30},{opacity:1,y:0,duration:.3},19.37);
+tl.fromTo("#s6-c04-7-oss",{scale:2.2,opacity:0,rotation:-14},{scale:1,opacity:1,rotation:-5,duration:.22,ease:"power3.in"},24.15);
+window.__timelines = window.__timelines || {}; window.__timelines["s6-c04"] = tl; })();
+</script>
+</template></body></html>

@@ -91,3 +91,5 @@ spain-vlog/assets/
 !rare-car-generator/assets_shared/*.wav
 !rare-car-generator/assets_shared/sfx/*.wav
 !rare-car-generator/assets_shared/overlay_*.mp4
+!retro-replay/assets_shared/music/*.mp3
+!retro-replay/assets_shared/sfx/*.wav

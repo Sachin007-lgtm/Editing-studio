@@ -1,0 +1,11 @@
+episodes/*/cache/
+episodes/*/proof/
+episodes/*/research/sources/
+episodes/*/research/photos/img/
+episodes/*/research/*.mp3
+episodes/*/segments/*/assets/
+episodes/*/full/assets/
+**/.hyperframes/
+__pycache__/
+episodes/*/output/
+deliverables/

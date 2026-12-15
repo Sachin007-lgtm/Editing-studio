@@ -1,0 +1,107 @@
+<!doctype html><html><head><meta charset="UTF-8"></head><body><template>
+<style>@font-face{font-family:"Besley";src:url("assets/fonts/Besley.ttf");font-weight:400 900}
+@font-face{font-family:"Barlow Condensed";src:url("assets/fonts/BarlowCondensed-SemiBold.ttf");font-weight:400 700}
+@font-face{font-family:"Barlow Condensed";src:url("assets/fonts/BarlowCondensed-ExtraBold.ttf");font-weight:800 900}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;overflow:hidden;width:1920px;height:1080px;font-family:"Besley",serif;color:#1c1512}
+.shot{position:absolute;inset:0;overflow:hidden}
+video.v43{position:absolute;left:240px;top:0;width:1440px;height:1080px;object-fit:cover}
+video.vf{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.edge{z-index:2;position:absolute;left:234px;top:-10px;width:1452px;height:1100px;border:6px solid #f6e9cf}
+.ph{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover}
+.pr{position:absolute;background:#fbf3df;padding:22px;box-shadow:0 18px 50px rgba(28,21,18,.45)}
+.pr img{display:block;width:100%;height:100%;object-fit:cover}
+.cred{z-index:4;position:absolute;right:262px;top:22px;font:600 27px "Barlow Condensed",sans-serif;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9)}
+.cred.f{right:34px}
+.num{position:absolute;left:96px;bottom:84px;display:flex;align-items:stretch;background:#cd3726;box-shadow:0 12px 34px rgba(28,21,18,.4)}
+.num b{display:flex;align-items:center;justify-content:center;min-width:150px;padding:0 26px;background:#f2b73f;color:#1c1512;font-weight:900;font-size:104px;line-height:1}
+.num span{white-space:nowrap;display:flex;align-items:center;padding:24px 44px 28px 36px;color:#f6e9cf;font-weight:800;font-size:66px;line-height:1.05;}
+.lab{position:absolute;left:96px;bottom:84px;background:#cd3726;padding:20px 40px 24px 34px;box-shadow:0 12px 34px rgba(28,21,18,.4);font-weight:800;font-size:68px;line-height:1.05;color:#f2b73f}
+.lab small{display:block;font:600 42px "Barlow Condensed",sans-serif;color:#fff;margin-top:8px}
+.yr{z-index:5;position:absolute;left:0;top:0;width:330px;height:330px}
+.yr svg{position:absolute;inset:0}
+.st{position:absolute;right:120px;bottom:96px;background:#f6e9cf;padding:12px;box-shadow:0 12px 34px rgba(28,21,18,.4)}
+.st div{border:8px solid #cd3726;padding:14px 38px 20px;text-align:center;color:#cd3726;font-weight:900;font-size:92px;line-height:1}
+.st small{display:block;font:700 42px "Barlow Condensed",sans-serif;color:#1c1512;margin-top:10px}
+.bg{position:absolute;inset:0;width:1920px;height:1080px}
+.gs{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible}
+.gh{position:absolute;left:0;width:1920px;text-align:center;font-weight:900;line-height:1.1}
+.gsub{position:absolute;left:0;width:1920px;text-align:center;font:600 46px "Barlow Condensed",sans-serif}
+.gsrc{position:absolute;right:48px;bottom:34px;font:600 32px "Barlow Condensed",sans-serif}
+.fill{position:absolute;inset:0}
+.tiles{position:absolute;left:50px;top:46px;width:1820px;height:988px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);gap:18px}
+.tile{position:relative;overflow:hidden;background:#1c1512;border:5px solid #f6e9cf}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tn{position:absolute;left:0;top:0;min-width:62px;padding:2px 12px 6px;background:#f2b73f;color:#1c1512;font-weight:900;font-size:40px;text-align:center}
+.tt{position:absolute;left:0;right:0;bottom:0;padding:5px 12px 8px;background:#1c1512;color:#f6e9cf;font:700 35px "Barlow Condensed",sans-serif}
+.tx{position:absolute;left:68px;top:54px;width:220px;border:7px solid #cd3726;background:#f6e9cf;color:#cd3726;font-weight:900;font-size:54px;text-align:center;line-height:1.15;rotate:-9deg}
+.nope{position:absolute;left:0;width:1920px;text-align:center;font-weight:900;font-size:150px;line-height:1.2;color:#f6e9cf}
+.strike{position:absolute;left:380px;width:1160px;top:92px;height:20px;background:#cd3726}
+.bt{position:absolute;left:260px;width:1400px;display:flex;align-items:center;gap:50px}
+.bt b{background:#cd3726;color:#f6e9cf;font-weight:900;font-size:130px;line-height:1;padding:24px 40px 34px}
+.bt span{font-weight:700;font-size:70px;line-height:1.15}
+.tick{position:absolute;left:560px;top:90px;width:800px;height:900px;background:#fbf3df;border-top:60px solid #cd3726;padding:40px 60px;box-shadow:0 18px 50px rgba(28,21,18,.5)}
+.tk1{font-weight:900;font-size:110px;line-height:1.1;margin-bottom:26px}.tk2{font:600 40px "Barlow Condensed",sans-serif;color:#5a2f1b;margin-top:22px}.tk3{font-weight:700;font-size:54px;line-height:1.2;border-bottom:4px solid #1c1512;padding-bottom:12px}
+.tkst{position:absolute;left:150px;top:640px;border:9px solid #cd3726;color:#cd3726;background:#fbf3df;font-weight:900;font-size:56px;padding:8px 22px 14px;white-space:nowrap;rotate:-7deg}
+.rb{position:absolute;left:310px;width:1300px;background:#f6e9cf;color:#1c1512;font-weight:900;font-size:80px;line-height:1;padding:40px 40px 54px;text-align:center}
+.stw{position:absolute;top:330px;width:740px;height:560px;background:#cd3726;color:#f6e9cf;text-align:center;padding-top:40px}
+.stw b{display:block;color:#f2b73f;font-weight:900;font-size:290px;line-height:1.1}.stw span{font-weight:700;font-size:68px}
+.lb{position:absolute;left:0;top:300px;width:1920px;text-align:center;font-weight:900;font-size:330px;line-height:1;color:#f2b73f}
+.lbs{position:absolute;left:0;top:800px;width:1920px;text-align:center;font-weight:700;font-size:76px;color:#f6e9cf}
+.cm{position:absolute;left:410px;top:480px;width:1100px;height:290px;background:#fbf3df;box-shadow:0 18px 50px rgba(28,21,18,.4)}
+.cma{position:absolute;left:44px;top:48px;width:110px;height:110px;border-radius:55px;background:#0f4c50;color:#f6e9cf;font-weight:800;font-size:44px;line-height:104px;text-align:center}
+.cmt{position:absolute;left:190px;top:64px;width:860px;font:600 52px "Barlow Condensed",sans-serif;color:#5a2f1b;border-bottom:4px solid #1c1512;padding-bottom:14px}
+.cmb{position:absolute;right:50px;bottom:34px;background:#cd3726;color:#f6e9cf;font-weight:800;font-size:42px;padding:10px 30px 16px}
+.stripes{position:absolute;left:0;top:612px;width:1920px;height:96px}.stripes i{display:block;height:32px}
+.stripes i:nth-child(1){background:#cd3726}.stripes i:nth-child(2){background:#e8812f}.stripes i:nth-child(3){background:#f2b73f}
+.wm{position:absolute;left:0;top:330px;width:1920px;text-align:center;font-weight:900;font-size:210px;line-height:1.1;color:#f6e9cf}.wm span{color:#f2b73f}
+.sub{position:absolute;left:660px;top:780px;width:600px;background:#cd3726;color:#f6e9cf;font-weight:900;font-size:80px;line-height:1;text-align:center;padding:30px 0 42px}
+</style>
+<div id="root" data-composition-id="s5-c01" data-start="0" data-duration="26.533" data-width="1920" data-height="1080">
+<video id="s5-c01-0-v" class="clip vf" src="assets/clips/duitx_297_503f_s79_16-1260.mp4" data-start="0.0" data-duration="5.033" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s5-c01-0-oc" class="clip cred f" data-start="0.0" data-duration="5.033" data-track-index="3">FOX 7 Austin / YouTube</div>
+<div id="s5-c01-0-oy" class="clip yr" data-start="0.0" data-duration="5.0" data-track-index="5"><svg id="s5-c01-0-oyy" viewBox="0 0 330 330"><path d="M0 0 H320 L0 320Z" fill="#cd3726"/><path d="M320 0 H330 L0 330 V320Z" fill="#f2b73f"/><text x="104" y="132" transform="rotate(-45 104 112)" text-anchor="middle" font-family="Besley" font-weight="900" font-size="76" fill="#f6e9cf">1998</text></svg></div>
+<video id="s5-c01-1-v" class="clip v43" src="assets/clips/beer3_842_256_0-623.mp4" data-start="5.033" data-duration="2.567" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s5-c01-1-e" class="clip edge" data-start="5.033" data-duration="2.567" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s5-c01-1-oc" class="clip cred" data-start="5.033" data-duration="2.567" data-track-index="3">Ranger232 / YouTube</div>
+<video id="s5-c01-2-v" class="clip v43" src="assets/clips/duiva_3401_170_0-640.mp4" data-start="7.6" data-duration="1.7" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s5-c01-2-e" class="clip edge" data-start="7.6" data-duration="1.7" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s5-c01-2-oc" class="clip cred" data-start="7.6" data-duration="1.7" data-track-index="3">WAVY TV 10 / YouTube</div>
+<div id="s5-c01-2-os" class="clip" style="position:absolute;inset:0;z-index:6" data-start="7.6" data-duration="2.167" data-track-index="6"><div class="st" id="s5-c01-2-oss"><div>BANNED<small>in most states</small></div></div></div>
+<video id="s5-c01-3-v" class="clip v43" src="assets/clips/duiva_4291_166_0-640.mp4" data-start="9.3" data-duration="1.667" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s5-c01-3-e" class="clip edge" data-start="9.3" data-duration="1.667" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s5-c01-3-oc" class="clip cred" data-start="9.3" data-duration="1.667" data-track-index="3">WAVY TV 10 / YouTube</div>
+<video id="s5-c01-4-v" class="clip v43" src="assets/clips/duiva_4711_210_s68_0-640.mp4" data-start="10.967" data-duration="2.1" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s5-c01-4-e" class="clip edge" data-start="10.967" data-duration="2.1" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s5-c01-4-oc" class="clip cred" data-start="10.967" data-duration="2.1" data-track-index="3">WAVY TV 10 / YouTube</div>
+<video id="s5-c01-5-v" class="clip v43" src="assets/clips/duiva_3401_133_0-640.mp4" data-start="13.067" data-duration="1.333" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s5-c01-5-e" class="clip edge" data-start="13.067" data-duration="1.333" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s5-c01-5-oc" class="clip cred" data-start="13.067" data-duration="1.333" data-track-index="3">WAVY TV 10 / YouTube</div>
+<video id="s5-c01-6-v" class="clip v43" src="assets/clips/datsun81_1792_250_8-639.mp4" data-start="14.4" data-duration="2.5" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s5-c01-6-e" class="clip edge" data-start="14.4" data-duration="2.5" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s5-c01-6-oc" class="clip cred" data-start="14.4" data-duration="2.5" data-track-index="3">Classic Cars Today Online / YouTube</div>
+<div id="s5-c01-6-on" class="clip" style="position:absolute;inset:0;z-index:6" data-start="14.4" data-duration="3.167" data-track-index="4"><div class="num" id="s5-c01-6-onn"><b>14</b><span>Riding in the truck bed</span></div></div>
+<video id="s5-c01-7-v" class="clip v43" src="assets/clips/toyo85_1039_206_s73_2-638.mp4" data-start="16.9" data-duration="2.067" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s5-c01-7-e" class="clip edge" data-start="16.9" data-duration="2.067" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s5-c01-7-oc" class="clip cred" data-start="16.9" data-duration="2.067" data-track-index="3">Classic Cars Today Online / YouTube</div>
+<video id="s5-c01-8-v" class="clip v43" src="assets/clips/chevtrk85_16726_126_s79_3-957.mp4" data-start="18.967" data-duration="1.267" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s5-c01-8-e" class="clip edge" data-start="18.967" data-duration="1.267" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s5-c01-8-oc" class="clip cred" data-start="18.967" data-duration="1.267" data-track-index="3">Ken Dyk / YouTube</div>
+<video id="s5-c01-9-v" class="clip v43" src="assets/clips/parade80_952_180_164-951.mp4" data-start="20.233" data-duration="1.8" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s5-c01-9-e" class="clip edge" data-start="20.233" data-duration="1.8" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s5-c01-9-oc" class="clip cred" data-start="20.233" data-duration="1.8" data-track-index="3">Jeri Kropp / YouTube</div>
+<video id="s5-c01-10-v" class="clip v43" src="assets/clips/parade80_1312_253_164-951.mp4" data-start="22.033" data-duration="2.533" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s5-c01-10-e" class="clip edge" data-start="22.033" data-duration="2.533" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s5-c01-10-oc" class="clip cred" data-start="22.033" data-duration="2.533" data-track-index="3">Jeri Kropp / YouTube</div>
+<video id="s5-c01-11-v" class="clip v43" src="assets/clips/parade80_4963_196_164-951.mp4" data-start="24.567" data-duration="1.967" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s5-c01-11-e" class="clip edge" data-start="24.567" data-duration="1.967" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s5-c01-11-oc" class="clip cred" data-start="24.567" data-duration="1.967" data-track-index="3">Jeri Kropp / YouTube</div>
+</div>
+<script>
+(() => { const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s5-c01-0-oyy",{x:-330,y:-330},{x:0,y:0,duration:.35,ease:"power3.out"},0.05);
+tl.fromTo("#s5-c01-2-oss",{scale:2.2,opacity:0,rotation:-14},{scale:1,opacity:1,rotation:-5,duration:.22,ease:"power3.in"},8.11);
+tl.fromTo("#s5-c01-6-onn",{x:-1300},{x:0,duration:.4,ease:"power3.out"},14.52);
+window.__timelines = window.__timelines || {}; window.__timelines["s5-c01"] = tl; })();
+</script>
+</template></body></html>

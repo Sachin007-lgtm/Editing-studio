@@ -1,0 +1,103 @@
+<!doctype html><html><head><meta charset="UTF-8"></head><body><template>
+<style>@font-face{font-family:"Besley";src:url("assets/fonts/Besley.ttf");font-weight:400 900}
+@font-face{font-family:"Barlow Condensed";src:url("assets/fonts/BarlowCondensed-SemiBold.ttf");font-weight:400 700}
+@font-face{font-family:"Barlow Condensed";src:url("assets/fonts/BarlowCondensed-ExtraBold.ttf");font-weight:800 900}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;overflow:hidden;width:1920px;height:1080px;font-family:"Besley",serif;color:#1c1512}
+.shot{position:absolute;inset:0;overflow:hidden}
+video.v43{position:absolute;left:240px;top:0;width:1440px;height:1080px;object-fit:cover}
+video.vf{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.edge{z-index:2;position:absolute;left:234px;top:-10px;width:1452px;height:1100px;border:6px solid #f6e9cf}
+.ph{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover}
+.pr{position:absolute;background:#fbf3df;padding:22px;box-shadow:0 18px 50px rgba(28,21,18,.45)}
+.pr img{display:block;width:100%;height:100%;object-fit:cover}
+.cred{z-index:4;position:absolute;right:262px;top:22px;font:600 27px "Barlow Condensed",sans-serif;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9)}
+.cred.f{right:34px}
+.num{position:absolute;left:96px;bottom:84px;display:flex;align-items:stretch;background:#cd3726;box-shadow:0 12px 34px rgba(28,21,18,.4)}
+.num b{display:flex;align-items:center;justify-content:center;min-width:150px;padding:0 26px;background:#f2b73f;color:#1c1512;font-weight:900;font-size:104px;line-height:1}
+.num span{white-space:nowrap;display:flex;align-items:center;padding:24px 44px 28px 36px;color:#f6e9cf;font-weight:800;font-size:66px;line-height:1.05;}
+.lab{position:absolute;left:96px;bottom:84px;background:#cd3726;padding:20px 40px 24px 34px;box-shadow:0 12px 34px rgba(28,21,18,.4);font-weight:800;font-size:68px;line-height:1.05;color:#f2b73f}
+.lab small{display:block;font:600 42px "Barlow Condensed",sans-serif;color:#fff;margin-top:8px}
+.yr{z-index:5;position:absolute;left:0;top:0;width:330px;height:330px}
+.yr svg{position:absolute;inset:0}
+.st{position:absolute;right:120px;bottom:96px;background:#f6e9cf;padding:12px;box-shadow:0 12px 34px rgba(28,21,18,.4)}
+.st div{border:8px solid #cd3726;padding:14px 38px 20px;text-align:center;color:#cd3726;font-weight:900;font-size:92px;line-height:1}
+.st small{display:block;font:700 42px "Barlow Condensed",sans-serif;color:#1c1512;margin-top:10px}
+.bg{position:absolute;inset:0;width:1920px;height:1080px}
+.gs{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible}
+.gh{position:absolute;left:0;width:1920px;text-align:center;font-weight:900;line-height:1.1}
+.gsub{position:absolute;left:0;width:1920px;text-align:center;font:600 46px "Barlow Condensed",sans-serif}
+.gsrc{position:absolute;right:48px;bottom:34px;font:600 32px "Barlow Condensed",sans-serif}
+.fill{position:absolute;inset:0}
+.tiles{position:absolute;left:50px;top:46px;width:1820px;height:988px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);gap:18px}
+.tile{position:relative;overflow:hidden;background:#1c1512;border:5px solid #f6e9cf}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tn{position:absolute;left:0;top:0;min-width:62px;padding:2px 12px 6px;background:#f2b73f;color:#1c1512;font-weight:900;font-size:40px;text-align:center}
+.tt{position:absolute;left:0;right:0;bottom:0;padding:5px 12px 8px;background:#1c1512;color:#f6e9cf;font:700 35px "Barlow Condensed",sans-serif}
+.tx{position:absolute;left:68px;top:54px;width:220px;border:7px solid #cd3726;background:#f6e9cf;color:#cd3726;font-weight:900;font-size:54px;text-align:center;line-height:1.15;rotate:-9deg}
+.nope{position:absolute;left:0;width:1920px;text-align:center;font-weight:900;font-size:150px;line-height:1.2;color:#f6e9cf}
+.strike{position:absolute;left:380px;width:1160px;top:92px;height:20px;background:#cd3726}
+.bt{position:absolute;left:260px;width:1400px;display:flex;align-items:center;gap:50px}
+.bt b{background:#cd3726;color:#f6e9cf;font-weight:900;font-size:130px;line-height:1;padding:24px 40px 34px}
+.bt span{font-weight:700;font-size:70px;line-height:1.15}
+.tick{position:absolute;left:560px;top:90px;width:800px;height:900px;background:#fbf3df;border-top:60px solid #cd3726;padding:40px 60px;box-shadow:0 18px 50px rgba(28,21,18,.5)}
+.tk1{font-weight:900;font-size:110px;line-height:1.1;margin-bottom:26px}.tk2{font:600 40px "Barlow Condensed",sans-serif;color:#5a2f1b;margin-top:22px}.tk3{font-weight:700;font-size:54px;line-height:1.2;border-bottom:4px solid #1c1512;padding-bottom:12px}
+.tkst{position:absolute;left:150px;top:640px;border:9px solid #cd3726;color:#cd3726;background:#fbf3df;font-weight:900;font-size:56px;padding:8px 22px 14px;white-space:nowrap;rotate:-7deg}
+.rb{position:absolute;left:310px;width:1300px;background:#f6e9cf;color:#1c1512;font-weight:900;font-size:80px;line-height:1;padding:40px 40px 54px;text-align:center}
+.stw{position:absolute;top:330px;width:740px;height:560px;background:#cd3726;color:#f6e9cf;text-align:center;padding-top:40px}
+.stw b{display:block;color:#f2b73f;font-weight:900;font-size:290px;line-height:1.1}.stw span{font-weight:700;font-size:68px}
+.lb{position:absolute;left:0;top:300px;width:1920px;text-align:center;font-weight:900;font-size:330px;line-height:1;color:#f2b73f}
+.lbs{position:absolute;left:0;top:800px;width:1920px;text-align:center;font-weight:700;font-size:76px;color:#f6e9cf}
+.cm{position:absolute;left:410px;top:480px;width:1100px;height:290px;background:#fbf3df;box-shadow:0 18px 50px rgba(28,21,18,.4)}
+.cma{position:absolute;left:44px;top:48px;width:110px;height:110px;border-radius:55px;background:#0f4c50;color:#f6e9cf;font-weight:800;font-size:44px;line-height:104px;text-align:center}
+.cmt{position:absolute;left:190px;top:64px;width:860px;font:600 52px "Barlow Condensed",sans-serif;color:#5a2f1b;border-bottom:4px solid #1c1512;padding-bottom:14px}
+.cmb{position:absolute;right:50px;bottom:34px;background:#cd3726;color:#f6e9cf;font-weight:800;font-size:42px;padding:10px 30px 16px}
+.stripes{position:absolute;left:0;top:612px;width:1920px;height:96px}.stripes i{display:block;height:32px}
+.stripes i:nth-child(1){background:#cd3726}.stripes i:nth-child(2){background:#e8812f}.stripes i:nth-child(3){background:#f2b73f}
+.wm{position:absolute;left:0;top:330px;width:1920px;text-align:center;font-weight:900;font-size:210px;line-height:1.1;color:#f6e9cf}.wm span{color:#f2b73f}
+.sub{position:absolute;left:660px;top:780px;width:600px;background:#cd3726;color:#f6e9cf;font-weight:900;font-size:80px;line-height:1;text-align:center;padding:30px 0 42px}
+</style>
+<div id="root" data-composition-id="s6-c01" data-start="0" data-duration="28.167" data-width="1920" data-height="1080">
+<video id="s6-c01-0-v" class="clip v43" src="assets/clips/cress85_452_150_165-768.mp4" data-start="0.0" data-duration="1.5" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s6-c01-0-e" class="clip edge" data-start="0.0" data-duration="1.5" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s6-c01-0-oc" class="clip cred" data-start="0.0" data-duration="1.5" data-track-index="3">RetroTy: The Pulse of Nostalgia / YouTube</div>
+<video id="s6-c01-1-v" class="clip v43" src="assets/clips/taurus_1756_280_s71_7-628.mp4" data-start="1.5" data-duration="2.8" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s6-c01-1-e" class="clip edge" data-start="1.5" data-duration="2.8" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s6-c01-1-oc" class="clip cred" data-start="1.5" data-duration="2.8" data-track-index="3">MrClassicAds1980s / YouTube</div>
+<video id="s6-c01-2-v" class="clip v43" src="assets/clips/thamessmog_3622_190_12-499.mp4" data-start="4.3" data-duration="1.9" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s6-c01-2-e" class="clip edge" data-start="4.3" data-duration="1.9" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s6-c01-2-oc" class="clip cred" data-start="4.3" data-duration="1.9" data-track-index="3">ThamesTv / YouTube</div>
+<div id="s6-c01-3-p" class="clip shot" data-start="6.2" data-duration="1.967" data-track-index="1"><img class="ph" id="s6-c01-3-i" src="assets/photos/holley5.jpg" alt=""></div>
+<div id="s6-c01-3-oc" class="clip cred f" data-start="6.2" data-duration="1.967" data-track-index="3">Rich Niewiroski Jr. / Wikimedia</div>
+<div id="s6-c01-3-os" class="clip" style="position:absolute;inset:0;z-index:6" data-start="6.2" data-duration="2.167" data-track-index="6"><div class="st" id="s6-c01-3-oss"><div>OBSOLETE<small>by the early ’90s</small></div></div></div>
+<video id="s6-c01-4-v" class="clip v43" src="assets/clips/comps_26162_440_157-960.mp4" data-start="8.167" data-duration="4.4" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s6-c01-4-e" class="clip edge" data-start="8.167" data-duration="4.4" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s6-c01-4-oc" class="clip cred" data-start="8.167" data-duration="4.4" data-track-index="3">Retro Rabbit Ears / YouTube</div>
+<video id="s6-c01-5-v" class="clip vf" src="assets/clips/barn_36562_100f_0-1280.mp4" data-start="12.567" data-duration="1.0" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s6-c01-5-oc" class="clip cred f" data-start="12.567" data-duration="1.0" data-track-index="3">Oldsmob455 / YouTube</div>
+<video id="s6-c01-6-v" class="clip vf" src="assets/clips/barn_9022_203f_0-1280.mp4" data-start="13.567" data-duration="2.033" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s6-c01-6-oc" class="clip cred f" data-start="13.567" data-duration="2.033" data-track-index="3">Oldsmob455 / YouTube</div>
+<video id="s6-c01-7-v" class="clip v43" src="assets/clips/pintopony_1372_300_168-943.mp4" data-start="15.6" data-duration="3.0" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s6-c01-7-e" class="clip edge" data-start="15.6" data-duration="3.0" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s6-c01-7-oc" class="clip cred" data-start="15.6" data-duration="3.0" data-track-index="3">Bionic Disco / YouTube</div>
+<div id="s6-c01-7-on" class="clip" style="position:absolute;inset:0;z-index:6" data-start="15.6" data-duration="3.167" data-track-index="4"><div class="num" id="s6-c01-7-onn"><b>17</b><span>The rear gas tank</span></div></div>
+<video id="s6-c01-8-v" class="clip v43" src="assets/clips/pintopony_4682_310_168-943.mp4" data-start="18.6" data-duration="3.1" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s6-c01-8-e" class="clip edge" data-start="18.6" data-duration="3.1" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s6-c01-8-oc" class="clip cred" data-start="18.6" data-duration="3.1" data-track-index="3">Bionic Disco / YouTube</div>
+<div id="s6-c01-9-p" class="clip shot" data-start="21.7" data-duration="6.467" data-track-index="1"><img class="bg" src="assets/tex/cream.jpg" alt=""><div class="gh" id="s6-c01-9-h" style="color:#1c1512;top:90px;font-size:100px">Where the tank sat</div><svg class="gs" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><g id="s6-c01-9-g"><g transform="translate(330 400) scale(1.4)"><path d="M60 215 L62 178 Q66 160 95 154 L300 138 L405 66 Q425 54 455 54 L610 56 Q660 60 705 92 L800 148 Q835 156 838 180 L838 212 Q838 226 822 226 L745 226 A60 60 0 0 0 625 226 L325 226 A60 60 0 0 0 205 226 L75 226 Q60 226 60 215Z" fill="#f2b73f" stroke="#1c1512" stroke-width="7" stroke-linejoin="round"/><path d="M332 136 L428 76 L520 76 L520 136Z" fill="#9fc3bd" stroke="#1c1512" stroke-width="5"/><path d="M536 76 L612 78 Q650 82 690 108 L728 136 L536 136Z" fill="#9fc3bd" stroke="#1c1512" stroke-width="5"/><circle cx="265" cy="232" r="50" fill="#1c1512"/><circle cx="265" cy="232" r="25" fill="#f6e9cf"/><circle cx="685" cy="232" r="50" fill="#1c1512"/><circle cx="685" cy="232" r="25" fill="#f6e9cf"/></g><rect x="0" y="798" width="1920" height="12" fill="#1c1512"/><rect id="s6-c01-9-t" x="1390" y="610" width="92" height="120" rx="16" fill="#cd3726" stroke="#1c1512" stroke-width="9"/><path id="s6-c01-9-n" d="M1440 610 Q1440 560 1478 552" fill="none" stroke="#cd3726" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/><g id="s6-c01-9-l0"><text x="1230" y="915" font-family="Barlow Condensed" font-weight="800" font-size="60" fill="#1c1512" text-anchor="middle">rear axle</text><path d="M1285 860 V828" stroke="#1c1512" stroke-width="8"/></g><g id="s6-c01-9-l1"><text x="1400" y="1005" font-family="Barlow Condensed" font-weight="800" font-size="66" fill="#cd3726" text-anchor="middle">gas tank, inches from the bumper</text><path d="M1440 940 V750" stroke="#cd3726" stroke-width="8"/></g><g id="s6-c01-9-l2"><text x="1530" y="520" font-family="Barlow Condensed" font-weight="800" font-size="62" fill="#cd3726" text-anchor="start">filler neck</text></g></g></svg></div>
+</div>
+<script>
+(() => { const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s6-c01-3-i",{scale:1.0},{scale:1.1,duration:1.967,ease:"none"},6.2);
+tl.fromTo("#s6-c01-3-oss",{scale:2.2,opacity:0,rotation:-14},{scale:1,opacity:1,rotation:-5,duration:.22,ease:"power3.in"},6.75);
+tl.fromTo("#s6-c01-7-onn",{x:-1300},{x:0,duration:.4,ease:"power3.out"},15.72);
+tl.fromTo("#s6-c01-9-h",{y:40,opacity:0},{y:0,opacity:1,duration:.45,ease:"back.out(1.6)"},21.80);
+tl.fromTo("#s6-c01-9-l0",{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:0.4,ease:'back.out(1.8)',transformOrigin:'50% 50%'},22.27);
+tl.fromTo("#s6-c01-9-t",{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:0.4,ease:'back.out(1.8)',transformOrigin:'50% 50%'},22.57);
+tl.fromTo("#s6-c01-9-l1",{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:0.4,ease:'back.out(1.8)',transformOrigin:'50% 50%'},23.57);
+tl.fromTo("#s6-c01-9-n",{strokeDashoffset:1},{strokeDashoffset:0,duration:0.40,ease:'power2.inOut'},25.19);
+tl.fromTo("#s6-c01-9-l2",{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:0.4,ease:'back.out(1.8)',transformOrigin:'50% 50%'},25.49);
+tl.fromTo("#s6-c01-9-g",{scale:1,transformOrigin:'75% 60%'},{scale:1.05,duration:6.47,ease:'none',transformOrigin:'75% 60%'},21.70);
+window.__timelines = window.__timelines || {}; window.__timelines["s6-c01"] = tl; })();
+</script>
+</template></body></html>

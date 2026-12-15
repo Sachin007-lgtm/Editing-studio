@@ -1,0 +1,346 @@
+{
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.5,
+      "text": "Nobody called that a trade.",
+      "words": [
+        {
+          "id": "w0",
+          "word": "Nobody",
+          "start": 0.0,
+          "end": 0.48
+        },
+        {
+          "id": "w1",
+          "word": "called",
+          "start": 0.48,
+          "end": 0.86
+        },
+        {
+          "id": "w2",
+          "word": "that",
+          "start": 0.86,
+          "end": 1.08
+        },
+        {
+          "id": "w3",
+          "word": "a",
+          "start": 1.08,
+          "end": 1.2
+        },
+        {
+          "id": "w4",
+          "word": "trade.",
+          "start": 1.2,
+          "end": 1.5
+        }
+      ]
+    },
+    {
+      "start": 2.42,
+      "end": 4.16,
+      "text": "Meanwhile, the family wagon kept rolling.",
+      "words": [
+        {
+          "id": "w5",
+          "word": "Meanwhile,",
+          "start": 2.42,
+          "end": 2.42
+        },
+        {
+          "id": "w6",
+          "word": "the",
+          "start": 2.78,
+          "end": 2.86
+        },
+        {
+          "id": "w7",
+          "word": "family",
+          "start": 2.86,
+          "end": 3.16
+        },
+        {
+          "id": "w8",
+          "word": "wagon",
+          "start": 3.16,
+          "end": 3.5
+        },
+        {
+          "id": "w9",
+          "word": "kept",
+          "start": 3.5,
+          "end": 3.76
+        },
+        {
+          "id": "w10",
+          "word": "rolling.",
+          "start": 3.76,
+          "end": 4.16
+        }
+      ]
+    },
+    {
+      "start": 4.8,
+      "end": 8.6,
+      "text": "A fully loaded wagon, 6 people, a cooler, and a dog.",
+      "words": [
+        {
+          "id": "w11",
+          "word": "A",
+          "start": 4.8,
+          "end": 4.96
+        },
+        {
+          "id": "w12",
+          "word": "fully",
+          "start": 4.96,
+          "end": 5.28
+        },
+        {
+          "id": "w13",
+          "word": "loaded",
+          "start": 5.28,
+          "end": 5.6
+        },
+        {
+          "id": "w14",
+          "word": "wagon,",
+          "start": 5.6,
+          "end": 6.06
+        },
+        {
+          "id": "w15",
+          "word": "6",
+          "start": 6.4,
+          "end": 6.54
+        },
+        {
+          "id": "w16",
+          "word": "people,",
+          "start": 6.54,
+          "end": 7.0
+        },
+        {
+          "id": "w17",
+          "word": "a",
+          "start": 7.26,
+          "end": 7.4
+        },
+        {
+          "id": "w18",
+          "word": "cooler,",
+          "start": 7.4,
+          "end": 7.68
+        },
+        {
+          "id": "w19",
+          "word": "and",
+          "start": 8.04,
+          "end": 8.16
+        },
+        {
+          "id": "w20",
+          "word": "a",
+          "start": 8.16,
+          "end": 8.28
+        },
+        {
+          "id": "w21",
+          "word": "dog.",
+          "start": 8.28,
+          "end": 8.6
+        }
+      ]
+    },
+    {
+      "start": 9.1,
+      "end": 9.98,
+      "text": "Everyone was li-",
+      "words": [
+        {
+          "id": "w22",
+          "word": "Everyone",
+          "start": 9.1,
+          "end": 9.38
+        },
+        {
+          "id": "w23",
+          "word": "was",
+          "start": 9.38,
+          "end": 9.7
+        },
+        {
+          "id": "w24",
+          "word": "li",
+          "start": 9.7,
+          "end": 9.98
+        },
+        {
+          "id": "w25",
+          "word": "-",
+          "start": 9.98,
+          "end": 9.98
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "id": "w0",
+      "word": "Nobody",
+      "start": 0.0,
+      "end": 0.48
+    },
+    {
+      "id": "w1",
+      "word": "called",
+      "start": 0.48,
+      "end": 0.86
+    },
+    {
+      "id": "w2",
+      "word": "that",
+      "start": 0.86,
+      "end": 1.08
+    },
+    {
+      "id": "w3",
+      "word": "a",
+      "start": 1.08,
+      "end": 1.2
+    },
+    {
+      "id": "w4",
+      "word": "trade.",
+      "start": 1.2,
+      "end": 1.5
+    },
+    {
+      "id": "w5",
+      "word": "Meanwhile,",
+      "start": 2.42,
+      "end": 2.42
+    },
+    {
+      "id": "w6",
+      "word": "the",
+      "start": 2.78,
+      "end": 2.86
+    },
+    {
+      "id": "w7",
+      "word": "family",
+      "start": 2.86,
+      "end": 3.16
+    },
+    {
+      "id": "w8",
+      "word": "wagon",
+      "start": 3.16,
+      "end": 3.5
+    },
+    {
+      "id": "w9",
+      "word": "kept",
+      "start": 3.5,
+      "end": 3.76
+    },
+    {
+      "id": "w10",
+      "word": "rolling.",
+      "start": 3.76,
+      "end": 4.16
+    },
+    {
+      "id": "w11",
+      "word": "A",
+      "start": 4.8,
+      "end": 4.96
+    },
+    {
+      "id": "w12",
+      "word": "fully",
+      "start": 4.96,
+      "end": 5.28
+    },
+    {
+      "id": "w13",
+      "word": "loaded",
+      "start": 5.28,
+      "end": 5.6
+    },
+    {
+      "id": "w14",
+      "word": "wagon,",
+      "start": 5.6,
+      "end": 6.06
+    },
+    {
+      "id": "w15",
+      "word": "6",
+      "start": 6.4,
+      "end": 6.54
+    },
+    {
+      "id": "w16",
+      "word": "people,",
+      "start": 6.54,
+      "end": 7.0
+    },
+    {
+      "id": "w17",
+      "word": "a",
+      "start": 7.26,
+      "end": 7.4
+    },
+    {
+      "id": "w18",
+      "word": "cooler,",
+      "start": 7.4,
+      "end": 7.68
+    },
+    {
+      "id": "w19",
+      "word": "and",
+      "start": 8.04,
+      "end": 8.16
+    },
+    {
+      "id": "w20",
+      "word": "a",
+      "start": 8.16,
+      "end": 8.28
+    },
+    {
+      "id": "w21",
+      "word": "dog.",
+      "start": 8.28,
+      "end": 8.6
+    },
+    {
+      "id": "w22",
+      "word": "Everyone",
+      "start": 9.1,
+      "end": 9.38
+    },
+    {
+      "id": "w23",
+      "word": "was",
+      "start": 9.38,
+      "end": 9.7
+    },
+    {
+      "id": "w24",
+      "word": "li",
+      "start": 9.7,
+      "end": 9.98
+    },
+    {
+      "id": "w25",
+      "word": "-",
+      "start": 9.98,
+      "end": 9.98
+    }
+  ]
+}

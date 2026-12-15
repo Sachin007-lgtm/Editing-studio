@@ -1,0 +1,48 @@
+smog: Los Angeles smog 1973
+traffic: freeway Documerica
+trunk: trunk release handle
+montreal: Montreal Protocol
+drum: drum brake
+brakepad: brake pads
+mechanic: auto mechanic 1970s
+mbstar: Mercedes star ornament
+jaguar: Jaguar leaper
+spirit: Spirit of Ecstasy
+sealed: sealed beam headlamp
+taurus: Ford Taurus 1986
+caprice: Chevrolet Caprice 1986
+buick: Buick LeSabre 1985
+eurolamp: Audi 100 1983
+madd: Mothers Against Drunk Driving
+beer: beer can 1980s
+opencont: open container
+pickupkids: children back of pickup truck
+parade: parade pickup truck children
+dice: fuzzy dice
+carb: carburetor Rochester
+holley: Holley carburetor
+efi: fuel injection throttle body
+pinto: Ford Pinto
+radar: radar detector car
+radarva: radar detectors illegal
+radargun: radar gun police
+babycar: mother baby car 1970s
+childseat: child safety seat
+vanmural: van mural airbrush
+vaninside: van interior shag
+van70: Dodge Tradesman
+dash: 1980s car dashboard
+junkyard: automobile junkyard NARA
+capitol: United States Capitol 1980s
+doleeliz: Elizabeth Dole 1983
+courthouse: United States courthouse Fifth Circuit New Orleans
+gasline: gas station 1970s NARA
+rustic: old pickup truck barn
+highway: highway sunset Nebraska
+freon: refrigerant cylinder R-12
+airbag2: airbag crash test NHTSA
+bumperchrome: 1970s Chrome bumper car
+baby: infant car seat 1980s
+disco: disco ball
+tireiron: tire iron
+diner: diner neon sign night

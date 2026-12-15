@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="UTF-8"></head><body><template>
+<style>@font-face{font-family:"Besley";src:url("assets/fonts/Besley.ttf");font-weight:400 900}
+@font-face{font-family:"Barlow Condensed";src:url("assets/fonts/BarlowCondensed-SemiBold.ttf");font-weight:400 700}
+@font-face{font-family:"Barlow Condensed";src:url("assets/fonts/BarlowCondensed-ExtraBold.ttf");font-weight:800 900}
+*{margin:0;padding:0;box-sizing:border-box}
+#root{position:absolute;inset:0;overflow:hidden;width:1920px;height:1080px;font-family:"Besley",serif;color:#1c1512}
+.shot{position:absolute;inset:0;overflow:hidden}
+video.v43{position:absolute;left:240px;top:0;width:1440px;height:1080px;object-fit:cover}
+video.vf{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.edge{z-index:2;position:absolute;left:234px;top:-10px;width:1452px;height:1100px;border:6px solid #f6e9cf}
+.ph{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover}
+.pr{position:absolute;background:#fbf3df;padding:22px;box-shadow:0 18px 50px rgba(28,21,18,.45)}
+.pr img{display:block;width:100%;height:100%;object-fit:cover}
+.cred{z-index:4;position:absolute;right:262px;top:22px;font:600 27px "Barlow Condensed",sans-serif;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.95),0 0 2px rgba(0,0,0,.9)}
+.cred.f{right:34px}
+.num{position:absolute;left:96px;bottom:84px;display:flex;align-items:stretch;background:#cd3726;box-shadow:0 12px 34px rgba(28,21,18,.4)}
+.num b{display:flex;align-items:center;justify-content:center;min-width:150px;padding:0 26px;background:#f2b73f;color:#1c1512;font-weight:900;font-size:104px;line-height:1}
+.num span{white-space:nowrap;display:flex;align-items:center;padding:24px 44px 28px 36px;color:#f6e9cf;font-weight:800;font-size:66px;line-height:1.05;}
+.lab{position:absolute;left:96px;bottom:84px;background:#cd3726;padding:20px 40px 24px 34px;box-shadow:0 12px 34px rgba(28,21,18,.4);font-weight:800;font-size:68px;line-height:1.05;color:#f2b73f}
+.lab small{display:block;font:600 42px "Barlow Condensed",sans-serif;color:#fff;margin-top:8px}
+.yr{z-index:5;position:absolute;left:0;top:0;width:330px;height:330px}
+.yr svg{position:absolute;inset:0}
+.st{position:absolute;right:120px;bottom:96px;background:#f6e9cf;padding:12px;box-shadow:0 12px 34px rgba(28,21,18,.4)}
+.st div{border:8px solid #cd3726;padding:14px 38px 20px;text-align:center;color:#cd3726;font-weight:900;font-size:92px;line-height:1}
+.st small{display:block;font:700 42px "Barlow Condensed",sans-serif;color:#1c1512;margin-top:10px}
+.bg{position:absolute;inset:0;width:1920px;height:1080px}
+.gs{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible}
+.gh{position:absolute;left:0;width:1920px;text-align:center;font-weight:900;line-height:1.1}
+.gsub{position:absolute;left:0;width:1920px;text-align:center;font:600 46px "Barlow Condensed",sans-serif}
+.gsrc{position:absolute;right:48px;bottom:34px;font:600 32px "Barlow Condensed",sans-serif}
+.fill{position:absolute;inset:0}
+.tiles{position:absolute;left:50px;top:46px;width:1820px;height:988px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(4,1fr);gap:18px}
+.tile{position:relative;overflow:hidden;background:#1c1512;border:5px solid #f6e9cf}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tn{position:absolute;left:0;top:0;min-width:62px;padding:2px 12px 6px;background:#f2b73f;color:#1c1512;font-weight:900;font-size:40px;text-align:center}
+.tt{position:absolute;left:0;right:0;bottom:0;padding:5px 12px 8px;background:#1c1512;color:#f6e9cf;font:700 35px "Barlow Condensed",sans-serif}
+.tx{position:absolute;left:68px;top:54px;width:220px;border:7px solid #cd3726;background:#f6e9cf;color:#cd3726;font-weight:900;font-size:54px;text-align:center;line-height:1.15;rotate:-9deg}
+.nope{position:absolute;left:0;width:1920px;text-align:center;font-weight:900;font-size:150px;line-height:1.2;color:#f6e9cf}
+.strike{position:absolute;left:380px;width:1160px;top:92px;height:20px;background:#cd3726}
+.bt{position:absolute;left:260px;width:1400px;display:flex;align-items:center;gap:50px}
+.bt b{background:#cd3726;color:#f6e9cf;font-weight:900;font-size:130px;line-height:1;padding:24px 40px 34px}
+.bt span{font-weight:700;font-size:70px;line-height:1.15}
+.tick{position:absolute;left:560px;top:90px;width:800px;height:900px;background:#fbf3df;border-top:60px solid #cd3726;padding:40px 60px;box-shadow:0 18px 50px rgba(28,21,18,.5)}
+.tk1{font-weight:900;font-size:110px;line-height:1.1;margin-bottom:26px}.tk2{font:600 40px "Barlow Condensed",sans-serif;color:#5a2f1b;margin-top:22px}.tk3{font-weight:700;font-size:54px;line-height:1.2;border-bottom:4px solid #1c1512;padding-bottom:12px}
+.tkst{position:absolute;left:150px;top:640px;border:9px solid #cd3726;color:#cd3726;background:#fbf3df;font-weight:900;font-size:56px;padding:8px 22px 14px;white-space:nowrap;rotate:-7deg}
+.rb{position:absolute;left:310px;width:1300px;background:#f6e9cf;color:#1c1512;font-weight:900;font-size:80px;line-height:1;padding:40px 40px 54px;text-align:center}
+.stw{position:absolute;top:330px;width:740px;height:560px;background:#cd3726;color:#f6e9cf;text-align:center;padding-top:40px}
+.stw b{display:block;color:#f2b73f;font-weight:900;font-size:290px;line-height:1.1}.stw span{font-weight:700;font-size:68px}
+.lb{position:absolute;left:0;top:300px;width:1920px;text-align:center;font-weight:900;font-size:330px;line-height:1;color:#f2b73f}
+.lbs{position:absolute;left:0;top:800px;width:1920px;text-align:center;font-weight:700;font-size:76px;color:#f6e9cf}
+.cm{position:absolute;left:410px;top:480px;width:1100px;height:290px;background:#fbf3df;box-shadow:0 18px 50px rgba(28,21,18,.4)}
+.cma{position:absolute;left:44px;top:48px;width:110px;height:110px;border-radius:55px;background:#0f4c50;color:#f6e9cf;font-weight:800;font-size:44px;line-height:104px;text-align:center}
+.cmt{position:absolute;left:190px;top:64px;width:860px;font:600 52px "Barlow Condensed",sans-serif;color:#5a2f1b;border-bottom:4px solid #1c1512;padding-bottom:14px}
+.cmb{position:absolute;right:50px;bottom:34px;background:#cd3726;color:#f6e9cf;font-weight:800;font-size:42px;padding:10px 30px 16px}
+.stripes{position:absolute;left:0;top:612px;width:1920px;height:96px}.stripes i{display:block;height:32px}
+.stripes i:nth-child(1){background:#cd3726}.stripes i:nth-child(2){background:#e8812f}.stripes i:nth-child(3){background:#f2b73f}
+.wm{position:absolute;left:0;top:330px;width:1920px;text-align:center;font-weight:900;font-size:210px;line-height:1.1;color:#f6e9cf}.wm span{color:#f2b73f}
+.sub{position:absolute;left:660px;top:780px;width:600px;background:#cd3726;color:#f6e9cf;font-weight:900;font-size:80px;line-height:1;text-align:center;padding:30px 0 42px}
+</style>
+<div id="root" data-composition-id="s3-c02" data-start="0" data-duration="33.567" data-width="1920" data-height="1080">
+<video id="s3-c02-0-v" class="clip vf" src="assets/clips/restraints_4541_283f_0-853.mp4" data-start="0.0" data-duration="2.833" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s3-c02-0-oc" class="clip cred f" data-start="0.0" data-duration="2.833" data-track-index="3">AutoMotoTV / YouTube</div>
+<video id="s3-c02-1-v" class="clip vf" src="assets/clips/restraints_7162_313f_0-853.mp4" data-start="2.833" data-duration="3.133" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s3-c02-1-oc" class="clip cred f" data-start="2.833" data-duration="3.133" data-track-index="3">AutoMotoTV / YouTube</div>
+<div id="s3-c02-1-os" class="clip" style="position:absolute;inset:0;z-index:6" data-start="2.833" data-duration="3.1" data-track-index="6"><div class="st" id="s3-c02-1-oss"><div>REQUIRED<small>from late 1989</small></div></div></div>
+<div id="s3-c02-2-p" class="clip shot" data-start="5.967" data-duration="1.8" data-track-index="1"><img class="ph" id="s3-c02-2-i" src="assets/photos/waywagon5.jpg" alt=""></div>
+<div id="s3-c02-2-oc" class="clip cred f" data-start="5.967" data-duration="1.8" data-track-index="3">CZmarlin — Christopher Ziemnowicz, a p / Wikimedia</div>
+<div id="s3-c02-2-on" class="clip" style="position:absolute;inset:0;z-index:6" data-start="5.967" data-duration="3.167" data-track-index="4"><div class="num" id="s3-c02-2-onn"><b>3</b><span>The way-back seat</span></div></div>
+<div id="s3-c02-3-p" class="clip shot" data-start="7.767" data-duration="2.567" data-track-index="1"><img class="ph" id="s3-c02-3-i" src="assets/photos/waywagon0.jpg" alt=""></div>
+<div id="s3-c02-3-oc" class="clip cred f" data-start="7.767" data-duration="2.567" data-track-index="3">CZmarlin — Christopher Ziemnowicz, a p / Wikimedia</div>
+<video id="s3-c02-4-v" class="clip v43" src="assets/clips/bump90b_2672_196_8-640.mp4" data-start="10.333" data-duration="1.967" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s3-c02-4-e" class="clip edge" data-start="10.333" data-duration="1.967" data-track-index="2" data-layout-allow-overflow></div>
+<div id="s3-c02-4-oc" class="clip cred" data-start="10.333" data-duration="1.967" data-track-index="3">mrpiocalles / YouTube</div>
+<div id="s3-c02-5-p" class="clip shot" data-start="12.3" data-duration="11.6" data-track-index="1"><img class="bg" src="assets/tex/mustard.jpg" alt=""><div class="gh" id="s3-c02-5-h" style="color:#1c1512;top:90px;font-size:90px">Where the way-back seat sat</div><svg class="gs" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><g id="s3-c02-5-g"><g transform="translate(330 430) scale(1.18)"><path d="M40 215 L45 172 Q50 157 75 152 L290 132 L395 55 Q405 45 425 44 L880 44 Q905 46 915 65 L955 150 Q965 162 965 185 L965 215 Q965 228 950 228 L865 228 A62 62 0 0 0 741 228 L325 228 A62 62 0 0 0 201 228 L55 228 Q40 228 40 215Z" fill="#f6e9cf" stroke="#1c1512" stroke-width="7" stroke-linejoin="round"/><path d="M322 130 L415 66 L520 66 L520 130Z" fill="#9fc3bd" stroke="#1c1512" stroke-width="5"/><path d="M536 66 L690 66 L690 130 L536 130Z" fill="#9fc3bd" stroke="#1c1512" stroke-width="5"/><path d="M706 66 L874 66 L905 130 L706 130Z" fill="#9fc3bd" stroke="#1c1512" stroke-width="5"/><path d="M60 168 L955 168 L958 208 L868 208 A66 66 0 0 0 738 208 L328 208 A66 66 0 0 0 198 208 L58 208Z" fill="#5a2f1b" opacity=".85"/><circle cx="263" cy="232" r="50" fill="#1c1512"/><circle cx="263" cy="232" r="25" fill="#f6e9cf"/><circle cx="803" cy="232" r="50" fill="#1c1512"/><circle cx="803" cy="232" r="25" fill="#f6e9cf"/><path d="M830 128 L840 92 Q842 84 852 84 Q862 84 862 92 L866 128 L882 176 L820 176Z" fill="#f2b73f" stroke="#1c1512" stroke-width="5"/></g><rect x="0" y="765" width="1920" height="12" fill="#1c1512"/><rect id="s3-c02-5-z" x="1290" y="455" width="190" height="300" fill="#cd3726" opacity=".6"/><g id="s3-c02-5-n"><g transform="translate(1452 452) scale(1.1)"><path d="M40 215 L45 172 Q50 157 75 152 L290 132 L395 55 Q405 45 425 44 L880 44 Q905 46 915 65 L955 150 Q965 162 965 185 L965 215 Q965 228 950 228 L865 228 A62 62 0 0 0 741 228 L325 228 A62 62 0 0 0 201 228 L55 228 Q40 228 40 215Z" fill="#0f4c50" stroke="#1c1512" stroke-width="7" stroke-linejoin="round"/><path d="M322 130 L415 66 L520 66 L520 130Z" fill="#9fc3bd" stroke="#1c1512" stroke-width="5"/><path d="M536 66 L690 66 L690 130 L536 130Z" fill="#9fc3bd" stroke="#1c1512" stroke-width="5"/><path d="M706 66 L874 66 L905 130 L706 130Z" fill="#9fc3bd" stroke="#1c1512" stroke-width="5"/><circle cx="263" cy="232" r="50" fill="#1c1512"/><circle cx="263" cy="232" r="25" fill="#f6e9cf"/><circle cx="803" cy="232" r="50" fill="#1c1512"/><circle cx="803" cy="232" r="25" fill="#f6e9cf"/></g></g></g><g id="s3-c02-5-l1"><line x1="1278" y1="360" x2="1278" y2="690" stroke="#1c1512" stroke-width="8" stroke-dasharray="22 14"/><text x="1278" y="335" font-family="Barlow Condensed" font-weight="800" font-size="56" fill="#1c1512" text-anchor="middle">rear axle</text></g><g id="s3-c02-5-l2"><text x="1330" y="880" font-family="Barlow Condensed" font-weight="800" font-size="64" fill="#cd3726" text-anchor="middle">no crumple zone</text></g></svg></div>
+<video id="s3-c02-6-v" class="clip vf" src="assets/clips/mbwagon_7552_250f_0-1280.mp4" data-start="23.9" data-duration="2.5" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s3-c02-6-oc" class="clip cred f" data-start="23.9" data-duration="2.5" data-track-index="3">MaxMerc / YouTube</div>
+<video id="s3-c02-7-v" class="clip vf" src="assets/clips/mbwagon_3211_280f_0-1280.mp4" data-start="26.4" data-duration="2.8" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s3-c02-7-oc" class="clip cred f" data-start="26.4" data-duration="2.8" data-track-index="3">MaxMerc / YouTube</div>
+<video id="s3-c02-8-v" class="clip vf" src="assets/clips/mbwagon_6522_200f_0-1280.mp4" data-start="29.2" data-duration="2.0" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s3-c02-8-oc" class="clip cred f" data-start="29.2" data-duration="2.0" data-track-index="3">MaxMerc / YouTube</div>
+<video id="s3-c02-9-v" class="clip vf" src="assets/clips/restraints_1494_236f_0-853.mp4" data-start="31.2" data-duration="2.367" data-track-index="1" muted playsinline preload="metadata"></video>
+<div id="s3-c02-9-oc" class="clip cred f" data-start="31.2" data-duration="2.367" data-track-index="3">AutoMotoTV / YouTube</div>
+</div>
+<script>
+(() => { const tl = gsap.timeline({ paused: true });
+tl.fromTo("#s3-c02-1-oss",{scale:2.2,opacity:0,rotation:-14},{scale:1,opacity:1,rotation:-5,duration:.22,ease:"power3.in"},3.38);
+tl.fromTo("#s3-c02-2-i",{scale:1.12},{scale:1.02,duration:1.8,ease:"none"},5.967);
+tl.fromTo("#s3-c02-2-onn",{x:-1300},{x:0,duration:.4,ease:"power3.out"},6.09);
+tl.fromTo("#s3-c02-3-i",{scale:1.0},{scale:1.1,duration:2.567,ease:"none"},7.767);
+tl.fromTo("#s3-c02-5-h",{y:40,opacity:0},{y:0,opacity:1,duration:.45,ease:"back.out(1.6)"},12.40);
+tl.fromTo("#s3-c02-5-l1",{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:0.4,ease:'back.out(1.8)',transformOrigin:'50% 50%'},12.83);
+tl.fromTo("#s3-c02-5-z",{opacity:0},{opacity:.6,duration:.3},13.89);
+tl.fromTo("#s3-c02-5-l2",{scale:0,opacity:0,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:0.4,ease:'back.out(1.8)',transformOrigin:'50% 50%'},14.61);
+tl.fromTo("#s3-c02-5-n",{x:900},{x:0,duration:1.1,ease:'power3.in'},16.41);
+tl.to("#s3-c02-5-z",{opacity:.9,duration:.25,yoyo:true,repeat:5},21.19);
+tl.fromTo("#s3-c02-5-g",{scale:1,transformOrigin:'50% 50%'},{scale:1.045,duration:11.60,ease:'none',transformOrigin:'50% 50%'},12.30);
+window.__timelines = window.__timelines || {}; window.__timelines["s3-c02"] = tl; })();
+</script>
+</template></body></html>
