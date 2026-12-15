@@ -1,0 +1,17 @@
+# key youtube_id   (one per line; then python tools/fetch_sources.py)
+armor89 MuTNhxZPQto
+buick85 boDqT7pLixM
+buickld PsPEuBIf3Jg
+cap80 fPPgU3H-J94
+comps a5pTwO241J0
+hm3 hGDs-boQKD0
+leadban 3NEKOR3CXDY
+olds84 7p95ddG_LyU
+olds86 r6WCCmZ3C54
+pop zY9ZfjLxC7g
+taurus n12lyKTAa50
+taurus2 8AuDr9wiSqU
+tex80 heuwM3tGSfs
+texnews 1TwwhUBA2zM
+thamessmog i6CRcO32-Xs
+voyager HnW_L__YqIE

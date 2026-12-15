@@ -1,8 +1,13 @@
 episodes/*/cache/
 episodes/*/proof/
-episodes/*/research/sources/
+episodes/*/research/sources/*
+!episodes/*/research/sources/all.txt
+!episodes/*/research/sources/yt_meta.txt
+!episodes/*/research/sources/*.shots.json
 episodes/*/research/photos/img/
+!episodes/e01-illegal-80s/research/photos/img/
 episodes/*/research/*.mp3
+!episodes/e01-illegal-80s/research/master_vo.mp3
 episodes/*/segments/*/assets/
 episodes/*/full/assets/
 **/.hyperframes/
